@@ -5,7 +5,6 @@ import { environment } from 'src/environments/environment.prod';
 import { IGrupoArticulo } from 'src/app/modulos/modulo-gestion/interfaces/sap/definiciones/inventario/grupo-articulo-sap.interface';
 
 
-
 @Injectable({providedIn: 'root'})
 export class GrupoArticuloService {
   constructor(

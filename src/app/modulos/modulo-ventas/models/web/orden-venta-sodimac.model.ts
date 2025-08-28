@@ -74,12 +74,12 @@ export class OrdenVentaSodimacUpdateModel {
 }
 export class OrdenVentaSodimacDetalleUpdateModel {
   id                        : number;
-  line2                     : number;
+  line1                     : number;
   isOriente                 : boolean;
 
   constructor(){
     this.id                 = 0;
-    this.line2              = 0;
+    this.line1              = 0;
     this.isOriente          = false;
       }
 }
@@ -97,12 +97,12 @@ export class OrdenVentaSodimacLpnUpdateModel {
 }
 export class OrdenVentaDetalleSodimacLpnUpdateModel {
   id                      : number;
-  line1                   : number;
+  line2                   : number;
   numLocal                : number;
 
   constructor(){
       this.id             = 0;
-      this.line1          = 0;
+      this.line2          = 0;
       this.numLocal       = 0;
   }
 }

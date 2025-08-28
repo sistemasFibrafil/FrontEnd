@@ -65,8 +65,8 @@ export class PanelSerieNumeracionCreateComponent implements OnInit {
   ngOnInit() {
     this.onBuildForm();
     this.onBuildColumn()
-    this.getListSede();
     this.getListContextMenu();
+    this.getListSede();
     this.onListar();
 
     this.buttonAcces = this.accesoOpcionesService.getObtieneOpciones('app-ges-panel-sede-create');
@@ -114,22 +114,27 @@ export class PanelSerieNumeracionCreateComponent implements OnInit {
     });
   }
 
-  getParams()
+  setParams()
   {
     let codSede: number = 0;
+
     this.params = this.modeloForm.getRawValue();
     if (this.modeloForm.controls['sede'].value) {
       let itemSede = this.modeloForm.controls['sede'].value;
       codSede = Number(itemSede.value);
     }
+
     this.params.id1 = codSede;
     this.params.id2 = 0;
+    this.params.text1 = '';
   }
 
   onListar() {
+    this.setParams();
+    if(this.params.id1 ===0) return;
+
     this.isDisplay = true;
     this.listSerieNumeracion = [];
-    this.getParams();
     this.serieNumeracionService.getListByFiltro(this.params)
     .subscribe({next:(data: ISerieNumeracion[]) =>{
         this.listSerieNumeracion = data;

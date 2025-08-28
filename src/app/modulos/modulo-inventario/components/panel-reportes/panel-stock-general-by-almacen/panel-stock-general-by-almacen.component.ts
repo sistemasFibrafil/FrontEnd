@@ -178,7 +178,9 @@ export class PanelStockGeneralByAlmacenComponent implements OnInit {
   }
 
   onToRowSelectView(modelo: IArticuloSap) {
-    this.whsCode = this.almacenSelected.map(x=> x.whsCode).join(",");
+    this.whsCode = (this.almacenSelected && this.almacenSelected.length > 0)
+      ? this.almacenSelected.map(x => x.whsCode).join(",")
+      : '';
     this.itemCode = modelo.itemCode;
     this.isVisualizarAlmacen = true;
   }

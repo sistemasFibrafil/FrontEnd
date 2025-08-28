@@ -23,7 +23,7 @@ export class PanelPersonaComponent implements OnInit, OnDestroy {
   globalConstants: GlobalsConstantsForm = new GlobalsConstantsForm();
 
   // Opcion Buscar
-  descripcionFind = '';
+  filtroFind = '';
   modeloFind: PersonaModel;
   listModelo: PersonaModel[];
 
@@ -48,9 +48,9 @@ export class PanelPersonaComponent implements OnInit, OnDestroy {
     this.columnas = [
       { header: 'Usuario' },
       { header: 'Apellidos y Nombres' },
-      { header: 'Nro Documento' },
+      { header: 'N° Documento' },
       { header: 'Perfil' },
-      { header: 'Activo' }
+      { header: 'Activo' },
     ];
 
     if(!this.buttonAcces.btnBuscar){this.onListar();}
@@ -62,7 +62,7 @@ export class PanelPersonaComponent implements OnInit, OnDestroy {
 
   onListar() {
 
-    this.modeloFind = {nombre: this.descripcionFind};
+    this.modeloFind = {nombre: this.filtroFind};
     this.subscription = new Subscription();
     this.subscription = this.seguridadService.getPersona(this.modeloFind)
     .subscribe((resp: PersonaModel[]) => {

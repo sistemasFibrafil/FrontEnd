@@ -569,7 +569,7 @@ a {
 }
 
 .layout-topbar {
-    margin-bottom: 2rem;
+    margin-bottom: 1rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -712,7 +712,10 @@ a {
 }
 
 .layout-content-wrapper {
-    padding: 2rem;
+    padding-left  : 2rem;
+    padding-right : 2rem;
+    padding-top   : 4rem;
+    padding-bottom: 2rem;
 }
 
 h1,

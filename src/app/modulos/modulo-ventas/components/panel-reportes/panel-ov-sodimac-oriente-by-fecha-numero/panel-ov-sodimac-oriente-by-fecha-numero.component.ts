@@ -69,7 +69,7 @@ export class PanelOrdenVentaSodimacOrienteByFechaNumeroComponent implements OnIn
     });
 
     this.columnas = [
-      { field: 'numAtCard',         header: 'Número OC' },
+      { field: 'numOrdenCompra',    header: 'Número OC' },
       { field: 'taxDate',           header: 'Fecha esperada' },
       { field: 'docDueDate',        header: 'Fecha vencimiento' },
       { field: 'ean',               header: 'EAN' },

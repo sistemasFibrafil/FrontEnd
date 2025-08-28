@@ -10,6 +10,7 @@ export class PersonaModel {
     nroTelefono?: string;
     codSede?: number;
     nomSede?: string
+    isNotRestAlmacen?: boolean;
     flgActivo?: boolean;
     codCentroCosto?: string;
     desCentroCosto?: string;

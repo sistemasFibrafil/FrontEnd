@@ -707,6 +707,6 @@ export class PanelEntregaUpdateComponent implements OnInit {
   }
 
   back() {
-    this.router.navigate(['/main/modulo-ve/panel-entrega-list']);
+    this.router.navigate(['/main/modulo-ven/panel-entrega-list']);
   }
 }

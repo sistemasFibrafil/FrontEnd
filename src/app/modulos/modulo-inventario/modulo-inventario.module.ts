@@ -19,6 +19,13 @@ import { PanelPanelTransferenciaStockCreateComponent } from './components/panel-
 import { PanelPanelTransferenciaStockUpdateComponent } from './components/panel-operaciones-stock/panel-transferencia-stock/panel-transferencia-stock-update/panel-transferencia-stock-update.component';
 import { PanelPanelTransferenciaStockViewComponent } from './components/panel-operaciones-stock/panel-transferencia-stock/panel-transferencia-stock-view/panel-transferencia-stock-view.component';
 
+import { PanelSkuComercialListComponent } from './components/panel-sku/panel-sku-comercial/panel-sku-comercial-list/panel-sku-comercial-list.component';
+import { PanelSkuComercialCreateComponent } from './components/panel-sku/panel-sku-comercial/panel-sku-comercial-create/panel-sku-comercial-create.component';
+import { PanelSkuComercialUpdateComponent } from './components/panel-sku/panel-sku-comercial/panel-sku-comercial-update/panel-sku-comercial-update.component';
+import { PanelSkuProduccionListComponent } from './components/panel-sku/panel-sku-produccion/panel-sku-produccion-list/panel-sku-produccion-list.component';
+import { PanelSkuProduccionCreateComponent } from './components/panel-sku/panel-sku-produccion/panel-sku-produccion-create/panel-sku-produccion-create.component';
+import { PanelSkuProduccionUpdateComponent } from './components/panel-sku/panel-sku-produccion/panel-sku-produccion-update/panel-sku-produccion-update.component';
+
 import { PanelStockGeneralByAlmacenComponent } from './components/panel-reportes/panel-stock-general-by-almacen/panel-stock-general-by-almacen.component';
 import { PanelMovimientoStockByFechaSedeComponent } from './components/panel-reportes/panel-movimiento-stock-by-fecha-sede/panel-movimiento-stock-by-fecha-sede.component';
 import { PanelArticuloByGrupoSubGrupoFiltroComponent } from './components/panel-reportes/panel-articulo-by-grupo-sub-grupo-filtro/panel-articulo-by-grupo-sub-grupo-filtro.component';
@@ -42,6 +49,12 @@ import { PanelStockGeneralDetalladoAlmacenByAlmacenComponent } from './component
       PanelPanelTransferenciaStockCreateComponent,
       PanelPanelTransferenciaStockUpdateComponent,
       PanelPanelTransferenciaStockViewComponent,
+      PanelSkuComercialListComponent,
+      PanelSkuComercialCreateComponent,
+      PanelSkuComercialUpdateComponent,
+      PanelSkuProduccionListComponent,
+      PanelSkuProduccionCreateComponent,
+      PanelSkuProduccionUpdateComponent,
 
       PanelStockGeneralByAlmacenComponent,
       PanelMovimientoStockByFechaSedeComponent,
@@ -49,6 +62,7 @@ import { PanelStockGeneralDetalladoAlmacenByAlmacenComponent } from './component
       PanelStockArticuloVentaByGrupoSubGrupoComponent,
       PanelArticuloVentaByGrupoSubGrupoEstadoComponent,
       PanelStockGeneralDetalladoAlmacenByAlmacenComponent,
+
     ],
     imports:
     [

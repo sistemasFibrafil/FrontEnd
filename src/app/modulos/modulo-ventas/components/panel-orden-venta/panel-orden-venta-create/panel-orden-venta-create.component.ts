@@ -222,7 +222,7 @@ export class PanelOrdenVentaCreateComponent implements OnInit {
   }
 
   getTipoCambio() {
-    const params: any = { dat1: this.fecha, cod1: this.modeloFormCab1.controls['docCur'].value };
+    const params: any = { rateDate: this.fecha, currency: this.modeloFormCab1.controls['docCur'].value };
     this.tipoCambioSapService.getByFechaCode(params)
     .subscribe({next:(data: ITipoCambioSap) =>{
       this.modeloFormCab1.patchValue({ 'docRate': data.rate });

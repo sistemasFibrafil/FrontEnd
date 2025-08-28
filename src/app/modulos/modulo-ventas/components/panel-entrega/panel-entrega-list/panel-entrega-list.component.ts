@@ -109,7 +109,7 @@ export class PanelEntregaListComponent implements OnInit {
   }
 
   onToCreate() {
-    this.router.navigate(['/main/modulo-ve/panel-entrega-create','', 0]);
+    this.router.navigate(['/main/modulo-ven/panel-entrega-create','', 0]);
   }
 
   onToItemSelected(modelo: IPickingVentaByFiltro) {
@@ -128,11 +128,11 @@ export class PanelEntregaListComponent implements OnInit {
   }
 
   ver(){
-    this.router.navigate(['/main/modulo-ve/panel-entrega-view', this.modeloSelected.idPicking]);
+    this.router.navigate(['/main/modulo-ven/panel-entrega-view', this.modeloSelected.idPicking]);
   }
 
   editar(){
-    this.router.navigate(['/main/modulo-ve/panel-entrega-update', this.modeloSelected.idPicking]);
+    this.router.navigate(['/main/modulo-ven/panel-entrega-update', this.modeloSelected.idPicking]);
   }
 
   onToDelete() {

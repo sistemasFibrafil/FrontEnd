@@ -31,7 +31,7 @@ export class TopbarComponent implements OnDestroy {
     private sessionService: SessionService,
     private readonly router: Router,
     private readonly swaCustomService: SwaCustomService,
-    private readonly userContextService: UserContextService) { 
+    private readonly userContextService: UserContextService) {
       this.onInicializar();
     }
 
@@ -54,7 +54,7 @@ export class TopbarComponent implements OnDestroy {
     let items: any[] = [];
     this.groupedMenus = [];
     for (let iterator of menu) {
-      
+
       items = [];
 
       let listItems = iterator.items === undefined || iterator.items === null ? [] : iterator.items;
@@ -64,14 +64,14 @@ export class TopbarComponent implements OnDestroy {
       }
 
       this.groupedMenus.push({
-        label: iterator.label, 
+        label: iterator.label,
         value: '/',
         items: items
       })
     }
   }
-  
-  filterGroupedCity(event) {
+
+  filterGroupedMenu(event) {
     let query = event.query;
     let filteredGroups = [];
 

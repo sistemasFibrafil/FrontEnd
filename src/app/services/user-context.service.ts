@@ -38,6 +38,10 @@ export class UserContextService {
     return Number(this.sessionService.getItemDecrypt('sede-cod'));
   }
 
+  public getIsNotRestAlmacen(): boolean {
+    return Boolean(this.sessionService.getItemDecrypt('isNotRestAlmacen'));
+  }
+
   public getIdSalesSAP(): number {
     return Number(this.sessionService.getItemDecrypt('sales-sap-id'));
   }

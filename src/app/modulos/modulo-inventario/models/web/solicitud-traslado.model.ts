@@ -16,6 +16,8 @@ export class SolicitudTrasladoCreateModel {
   slpCode                     : number;
   jrnlMemo                    : string;
   comments                    : string;
+  isNotRestAlmacen            : boolean;
+  codSede                     : number;
   idUsuarioCreate             : number;
   linea                       : SolicitudTrasladoDetalleCreateModel[];
 
@@ -37,6 +39,8 @@ export class SolicitudTrasladoCreateModel {
     this.slpCode              = -1;
     this.jrnlMemo             = '';
     this.comments             = '';
+    this.isNotRestAlmacen     = false;
+    this.codSede              = 0;
     this.idUsuarioCreate      = 0;
     this.linea                = [];
   }
@@ -86,6 +90,8 @@ export class SolicitudTrasladoUpdateModel {
   slpCode                     : number;
   jrnlMemo                    : string;
   comments                    : string;
+  codSede                     : number;
+  isNotRestAlmacen            : boolean;
   idUsuarioUpdate             : number;
   linea                       : SolicitudTrasladoDetalleUpdateModel[];
 
@@ -104,6 +110,8 @@ export class SolicitudTrasladoUpdateModel {
     this.slpCode              = -1;
     this.jrnlMemo             = '';
     this.comments             = '';
+    this.isNotRestAlmacen     = false;
+    this.codSede              = 0;
     this.idUsuarioUpdate      = 0;
     this.linea                = [];
   }

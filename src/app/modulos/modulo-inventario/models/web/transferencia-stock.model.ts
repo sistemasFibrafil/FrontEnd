@@ -36,6 +36,8 @@ export class TransferenciaStockCreateModel {
   jrnlMemo                : string;
   comments                : string;
 
+  codSede                 : number;
+  isNotRestAlmacen        : boolean;
   idUsuarioCreate         : number;
   linea                   : TransferenciaStockDetalleCreateModel[];
 
@@ -75,6 +77,8 @@ export class TransferenciaStockCreateModel {
     this.totKilo                  = 0;
     this.jrnlMemo                 = '';
     this.comments                 = '';
+    this.codSede                  = 0;
+    this.isNotRestAlmacen         = false;
     this.idUsuarioCreate          = 0;
     this.linea                    = [];
   }
@@ -147,6 +151,8 @@ export class TransferenciaStockUpdateModel {
   totKilo                     : number;
   jrnlMemo                    : string;
   comments                    : string;
+  codSede                     : number;
+  isNotRestAlmacen            : boolean;
   idUsuarioUpdate             : number;
   linea                       : TransferenciaStockDetalleUpdateModel[];
 
@@ -180,6 +186,8 @@ export class TransferenciaStockUpdateModel {
     this.totKilo                  = 0;
     this.jrnlMemo                 = '';
     this.comments                 = '';
+    this.codSede                  = 0;
+    this.isNotRestAlmacen         = false;
     this.idUsuarioUpdate          = 0;
     this.linea                    = [];
   }

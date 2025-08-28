@@ -4,7 +4,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { environment } from 'src/environments/environment.prod';
 
 import { ITipoCambioSap } from '../../interfaces/sap/tipo-cambio-sap.interface';
-import { FilterRequestModel } from 'src/app/models/filter-request.model';
+import { TipoCambioFindModel } from '../../models/sap/tipo-cambio-sap.model';
 
 
 @Injectable({providedIn: 'root'})
@@ -15,11 +15,11 @@ export class TipoCambioSapService {
     private datePipe: DatePipe
   ) { }
 
-  getByFechaCode(value: FilterRequestModel) {
+  getByFechaCode(value: TipoCambioFindModel) {
     debugger
     let params = new HttpParams();
-    params = params.append('dat1', this.datePipe.transform(value.dat1, 'yyyy-MM-dd'));
-    params = params.append('cod1', value.cod1);
+    params = params.append('rateDate', this.datePipe.transform(value.rateDate, 'yyyy-MM-dd'));
+    params = params.append('currency', value.currency);
     return this.http.get<ITipoCambioSap>(`${environment.url_api_fib}TipoCambioSap/GetByFechaCode/`, { params: params });
   }
 }

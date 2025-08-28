@@ -32,9 +32,10 @@ export interface IOrdenVentaSeguimientoByFecha {
 }
 
 
-export interface IOrdenVentaSeguimientoDetalladoByFecha {
+export interface IOrdenVentaSeguimientoDetallado {
   docEntry                  : number;
   lineNum                   : number;
+  codTipDocumento           : string;
   nomTipDocumento           : string;
   numeroDocumento           : number;
   numeroPedido              : number;
@@ -46,13 +47,18 @@ export interface IOrdenVentaSeguimientoDetalladoByFecha {
   nomStatus                 : string;
   cardCode                  : string;
   cardName                  : string;
-  origenCliente             : string;
+  codOriCliente             : string;
+  nomOriCliente             : string;
   slpCode                   : number;
   slpName                   : string;
+  codConPago                : number;
+  nomConPago                : string;
   itemCode                  : string;
   itemName                  : string;
+  codLinNegocio             : string;
   nomLinNegocio             : string;
-  nomGrupoArticulo          : string;
+  codGpoArticulo            : number;
+  nomGpoArticulo            : string;
   whsCode                   : string;
   whsName                   : string;
   salUnitMsr                : string;
@@ -66,6 +72,7 @@ export interface IOrdenVentaSeguimientoDetalladoByFecha {
   disponibleProduccion      : number;
   quantity                  : number;
   rolloPedido               : number;
+  peso                      : number;
   kgPedido                  : number;
   toneladaPedida            : number;
   openQty                   : number;
@@ -77,6 +84,7 @@ export interface IOrdenVentaSeguimientoDetalladoByFecha {
   price                     : number;
   lineTotEarring            : number;
   totalSumSy                : number;
+  sede                      : string;
 }
 
 
@@ -116,7 +124,8 @@ export interface IOrdenVentaPendienteByFecha {
   totalSumSy                : number;
 }
 
-export interface IOrdenVentaSapPendienteByFiltro {
+export interface IOrdenVentaSapPendienteByFiltro
+{
   docEntry                  : number;
   docNum                    : number;
   numOrdenCompra            : string;

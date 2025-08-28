@@ -19,7 +19,7 @@ import { EntregaVentaCreateModel } from '../../../models/entrega.model';
 import { MonedaSapService } from 'src/app/modulos/modulo-gestion/services/sap/definiciones/finanzas/moneda-sap.service';
 import { EntregaSapService } from '../../../services/sap/entrega-sap.service';
 import { PickingVentaService } from '../../../services/web/picking-venta.service';
-import { EmpleadoVentaSapService } from 'src/app/modulos/modulo-gestion/services/sap/definiciones/general/empleado-venta-sap.service';
+import { SalesEmployeeSapService } from 'src/app/modulos/modulo-gestion/services/sap/definiciones/general/empleado-venta-sap.service';
 import { CondicionPagoSapService } from 'src/app/modulos/modulo-gestion/services/sap/definiciones/socio-negocios/condicion-pago-sap.service';
 import { TablaDefinidaUsuarioSapService } from 'src/app/modulos/modulo-gestion/services/sap/definiciones/general/tabla-definida-usuario-sap.service';
 import { SerieNumeracionSapService } from 'src/app/modulos/modulo-gestion/services/sap/inicializacion-sistema/serie-numeracion-sap.service';
@@ -46,6 +46,7 @@ export class PanelEntregaCreateComponent implements OnInit {
   modeloFormLog: FormGroup;
   modeloFormFin: FormGroup;
   modeloFormExp: FormGroup;
+  modeloFormAge: FormGroup;
   modeloFormTra: FormGroup;
   modeloFormPie1: FormGroup;
   modeloFormPie2: FormGroup;
@@ -119,7 +120,7 @@ export class PanelEntregaCreateComponent implements OnInit {
     private entregaSapService: EntregaSapService,
     private pickingVentaService: PickingVentaService,
     private condicionPagoSapService: CondicionPagoSapService,
-    private empleadoVentaSapService: EmpleadoVentaSapService,
+    private SalesEmployeeSapService: SalesEmployeeSapService,
     private tablaDefinidaUsuarioSapService: TablaDefinidaUsuarioSapService,
   ) {}
 
@@ -194,26 +195,29 @@ export class PanelEntregaCreateComponent implements OnInit {
       'numPrecinto04'             : new FormControl(''),
     });
 
-    this.modeloFormTra = this.fb.group(
+    this.modeloFormAge = this.fb.group(
     {
-    'tipTransporte'           : new FormControl(''),
-    'manTransportista1'       : new FormControl(''),
-    'tipDocIdeTransportista1' : new FormControl(''),
-    'rucTransportista1'       : new FormControl(''),
-    'nomTransportista1'       : new FormControl(''),
-    'numPlaca1'               : new FormControl(''),
-    'tipDocIdeConductor1'     : new FormControl(''),
-    'numDocIdeConductor1'     : new FormControl(''),
-    'denConductor1'           : new FormControl(''),
-    'nomConductor1'           : new FormControl(''),
-    'apeConductor1'           : new FormControl(''),
-    'licConductor1'           : new FormControl(''),
-
-    'manTransportista2'       : new FormControl(''),
-    'rucTransportista2'       : new FormControl(''),
-    'nomTransportista2'       : new FormControl(''),
-    'dirTransportista2'       : new FormControl(''),
+      'manTransportista2'       : new FormControl(''),
+      'rucTransportista2'       : new FormControl(''),
+      'nomTransportista2'       : new FormControl(''),
+      'dirTransportista2'       : new FormControl(''),
     });
+
+    this.modeloFormTra = this.fb.group(
+      {
+        'tipTransporte'           : new FormControl(''),
+        'manTransportista1'       : new FormControl(''),
+        'tipDocIdeTransportista1' : new FormControl(''),
+        'rucTransportista1'       : new FormControl(''),
+        'nomTransportista1'       : new FormControl(''),
+        'numPlaca1'               : new FormControl(''),
+        'tipDocIdeConductor1'     : new FormControl(''),
+        'numDocIdeConductor1'     : new FormControl(''),
+        'denConductor1'           : new FormControl(''),
+        'nomConductor1'           : new FormControl(''),
+        'apeConductor1'           : new FormControl(''),
+        'licConductor1'           : new FormControl(''),
+      });
 
     this.modeloFormPie1 = this.fb.group(
     {
@@ -355,7 +359,7 @@ export class PanelEntregaCreateComponent implements OnInit {
   }
 
   getListEmpleadoVenta() {
-    this.empleadoVentaSapService.getList()
+    this.SalesEmployeeSapService.getList()
     .subscribe({next:(data: IEmpleadoVentaSap[]) =>{
         this.listEmleadoVenta = [];
         for (let item of data) {
@@ -698,13 +702,6 @@ export class PanelEntregaCreateComponent implements OnInit {
   }
 
   back() {
-    if(this.type === 'Entrega')
-    {
-      this.router.navigate(['/main/modulo-ve/panel-entrega-list']);
-    }
-    else
-    {
-      this.router.navigate(['/main/modulo-ve/panel-picking-list']);
-    }
+    this.router.navigate(['/main/modulo-ven/panel-entrega-list']);
   }
 }

@@ -3,7 +3,7 @@ import { Subscription } from 'rxjs';
 import { SelectItem } from 'primeng/api';
 import { Router } from '@angular/router';
 import { DatePipe } from '@angular/common';
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewEncapsulation } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ButtonAcces } from 'src/app/models/acceso-button.model';
 import { GlobalsConstantsForm } from 'src/app/constants/globals-constants-form';
@@ -13,9 +13,9 @@ import { AccesoOpcionesService } from 'src/app/services/acceso-opciones.service'
 
 import { ISedeSap } from 'src/app/modulos/modulo-gestion/interfaces/sap/definiciones/inventario/sede-sap.interface';
 import { IMovimientoStockByFechaSede } from '../../../interfaces/sap/articulo-sap.interface';
-import { FilterRequestModel } from 'src/app/models/filter-request.model';
 import { SedeSapService } from 'src/app/modulos/modulo-gestion/services/sap/definiciones/inventario/sede-sap.service';
 import { ArticuloSapService } from '../../../services/sap/articulo-sap.service';
+import { MovimientoStokByFechaSedeFindModel } from '../../../models/sap/articulo.model';
 
 
 
@@ -45,16 +45,16 @@ export class PanelMovimientoStockByFechaSedeComponent implements OnInit, OnDestr
   // Opcion Buscar
   isDisplay: boolean = false;
 
-  sedeList: SelectItem[];
-  tipoMovimientoList: SelectItem[];
+  locationList: SelectItem[];
+  typeMovementList: SelectItem[];
 
-  sedeSelected: ISedeSap[];
-  tipoMovimientoSelected: ITipoMovimiento[];
+  locationSelected: ISedeSap[];
+  typeMovementSelected: ITipoMovimiento[];
 
   lista: ITipoMovimiento[];
   reporteList: IMovimientoStockByFechaSede[];
 
-  params: FilterRequestModel = new FilterRequestModel();
+  params: MovimientoStokByFechaSedeFindModel = new MovimientoStokByFechaSedeFindModel();
 
   columnas: any[];
 
@@ -77,11 +77,12 @@ export class PanelMovimientoStockByFechaSedeComponent implements OnInit, OnDestr
 
     this.modeloForm = this.fb.group(
       {
-        'dat1'              : new FormControl(new Date(new Date()), Validators.compose([Validators.required])),
-        'dat2'              : new FormControl(new Date(new Date()), Validators.compose([Validators.required])),
-        'msSede'            : new FormControl('', Validators.compose([Validators.required])),
-        'msTipoMovimiento'  : new FormControl('', Validators.compose([Validators.required])),
-        'text1'             : new FormControl(''),
+        'startDate'         : new FormControl(new Date(new Date()), Validators.compose([Validators.required])),
+        'endDate'           : new FormControl(new Date(new Date()), Validators.compose([Validators.required])),
+        'mslocation'        : new FormControl('', Validators.compose([Validators.required])),
+        'mstypeMovement'    : new FormControl('', Validators.compose([Validators.required])),
+        'customer'          : new FormControl(''),
+        'item'              : new FormControl(''),
       }
     );
 
@@ -136,12 +137,12 @@ export class PanelMovimientoStockByFechaSedeComponent implements OnInit, OnDestr
     const params: any = { text1: '' };
     this.sedeSapService.getListByFiltro(params)
     .subscribe({next:(data: ISedeSap[]) =>{
-        this.sedeList = [];
-        this.sedeSelected = [];
+        this.locationList = [];
+        this.locationSelected = [];
 
         for (let item of data) {
-          this.sedeSelected.push({ code: item.code, location: item.location });
-          this.sedeList.push({ label: item.location, value: { code: item.code, location: item.location } });
+          this.locationSelected.push({ code: item.code, location: item.location });
+          this.locationList.push({ label: item.location, value: { code: item.code, location: item.location } });
         }
       },error:(e)=>{
         this.isDisplay = false;
@@ -151,12 +152,12 @@ export class PanelMovimientoStockByFechaSedeComponent implements OnInit, OnDestr
   }
 
   getListTipoMovimiento() {
-    this.tipoMovimientoList = [];
-    this.tipoMovimientoSelected = [];
+    this.typeMovementList = [];
+    this.typeMovementSelected = [];
 
     for (let item of this.lista) {
-      this.tipoMovimientoSelected.push({ codTipoMovimiento: item.codTipoMovimiento, nomTipoMovimiento: item.nomTipoMovimiento });
-      this.tipoMovimientoList.push({ label: item.nomTipoMovimiento, value: { codTipoMovimiento: item.codTipoMovimiento, nomTipoMovimiento: item.nomTipoMovimiento } });
+      this.typeMovementSelected.push({ codTipoMovimiento: item.codTipoMovimiento, nomTipoMovimiento: item.nomTipoMovimiento });
+      this.typeMovementList.push({ label: item.nomTipoMovimiento, value: { codTipoMovimiento: item.codTipoMovimiento, nomTipoMovimiento: item.nomTipoMovimiento } });
     }
   }
 
@@ -167,8 +168,8 @@ export class PanelMovimientoStockByFechaSedeComponent implements OnInit, OnDestr
   onSetParametro()
   {
     this.params = this.modeloForm.getRawValue();
-    this.params.cod1 = this.sedeSelected.map(x=> x.code).join(",");;
-    this.params.cod2 = this.tipoMovimientoSelected.map(x=> x.codTipoMovimiento).join(",");
+    this.params.location = this.locationSelected.map(x=> x.code).join(",");
+    this.params.typeMovement = this.typeMovementSelected.map(x=> x.codTipoMovimiento).join(",");
   }
 
   onListar() {

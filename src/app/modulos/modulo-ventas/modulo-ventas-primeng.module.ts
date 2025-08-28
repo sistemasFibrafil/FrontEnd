@@ -61,7 +61,8 @@ import { MessageService } from 'primeng/api';
     ProgressBarModule,
     DialogModule,
     MultiSelectModule,
-    ContextMenuModule
+    ContextMenuModule,
+
   ],
   providers: [MessageService, ConfirmationService],
 })

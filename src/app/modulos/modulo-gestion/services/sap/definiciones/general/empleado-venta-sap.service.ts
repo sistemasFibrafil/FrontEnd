@@ -8,7 +8,7 @@ import { FilterRequestModel } from 'src/app/models/filter-request.model';
 
 
 @Injectable({providedIn: 'root'})
-export class EmpleadoVentaSapService {
+export class SalesEmployeeSapService {
   constructor
   (
     private http: HttpClient
@@ -20,7 +20,7 @@ export class EmpleadoVentaSapService {
 
   getListByFiltro(value: FilterRequestModel) {
     let params = new HttpParams();
-    params = params.append('text1', value.text1);
+    params = params.append('slpName', value.text1);
     return this.http.get<IEmpleadoVentaSap[]>(`${environment.url_api_fib}EmpleadoVentaSap/GetListByFiltro/`, {params: params});
   }
 

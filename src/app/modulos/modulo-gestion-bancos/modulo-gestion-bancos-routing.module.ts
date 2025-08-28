@@ -1,11 +1,11 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 
-import { PanelCobranzaCarteraVencidaByFechaComponent } from './components/panel-reportes/panel-cobranza-cartera-vencida-by-fecha-corte/panel-cobranza-cartera-vencida-by-fecha-corte.component';
+import { PanelCobranzaCarteraVencidaByFilterComponent } from './components/panel-reportes/panel-cobranza-cartera-vencida-by-filter/panel-cobranza-cartera-vencida-by-filter.component';
 
 
 const ROUTES: Routes = [
-  { path: 'panel-cobranza-cartera-vencida-by-fecha-corte', data: { breadcrumb: 'Reporte - Cobranza de Carteras Vencidas' }, component: PanelCobranzaCarteraVencidaByFechaComponent },
+  { path: 'panel-cobranza-cartera-vencida-by-filter', data: { breadcrumb: 'Reporte - Cobranza de Carteras Vencidas' }, component: PanelCobranzaCarteraVencidaByFilterComponent },
 ];
 
 @NgModule({

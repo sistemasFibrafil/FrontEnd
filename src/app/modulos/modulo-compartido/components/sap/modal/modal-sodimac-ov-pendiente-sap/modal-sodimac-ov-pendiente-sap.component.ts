@@ -41,8 +41,6 @@ export class ModalSodimacOvPendienteSapComponent implements OnInit, OnChanges {
   ) { }
 
   ngOnChanges(changes: SimpleChanges): void {
-    debugger
-    console.log("DOCENTRY: ", this.doEntry);
     if (this.doEntry === undefined || this.doEntry === null || this.doEntry === 0) {
       return;
     }

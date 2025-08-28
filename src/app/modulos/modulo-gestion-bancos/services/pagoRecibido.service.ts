@@ -3,8 +3,9 @@ import { Injectable } from '@angular/core';
 import { environment } from 'src/environments/environment.prod';
 import { HttpClient, HttpParams } from '@angular/common/http';
 
-import { ICobranzaCarteraVencidaSapByFecha } from '../interfaces/pagoRecibido.interface';
+import { ICobranzaCarteraVencidaSapByFilter } from '../interfaces/pago-recibido.interface';
 import { FilterRequestModel } from 'src/app/models/filter-request.model';
+import { PagoRecibidoByFilterFindModel } from '../models/pago-recibido.model';
 
 
 
@@ -14,21 +15,21 @@ export class PagoRecibidoSapService {
     private http: HttpClient,
     private datePipe: DatePipe) { }
 
-  getListCobranzaCarteraVencidaByFechaCorte(value: FilterRequestModel) {
+  getListCobranzaCarteraVencidaByFilter(value: PagoRecibidoByFilterFindModel) {
     let params = new HttpParams();
-    params = params.append('dat1', this.datePipe.transform(value.dat1, 'yyyy-MM-dd'));
-    params = params.append('cod1', value.cod1);
-    params = params.append('text1', value.text1);
+    params = params.append('courtDate', this.datePipe.transform(value.courtDate, 'yyyy-MM-dd'));
+    params = params.append('businessPartnerGroup', value.businessPartnerGroup);
+    params = params.append('customer', value.customer || '');
 
-    return this.http.get<ICobranzaCarteraVencidaSapByFecha[]>(`${environment.url_api_fib}PagoRecibidoSap/GetListCobranzaCarteraVencidaByFechaCorte/`,{params: params});
+    return this.http.get<ICobranzaCarteraVencidaSapByFilter[]>(`${environment.url_api_fib}PagoRecibidoSap/GetListCobranzaCarteraVencidaByFilter/`,{params: params});
   }
 
-  getListCobranzaCarteraVencidaExcelByFechaCorte(value: FilterRequestModel){
+  getCobranzaCarteraVencidaByFilterExcel(value: PagoRecibidoByFilterFindModel){
     let params = new HttpParams();
-    params = params.append('dat1', this.datePipe.transform(value.dat1, 'yyyy-MM-dd'));
-    params = params.append('cod1', value.cod1);
-    params = params.append('text1', value.text1);
+    params = params.append('courtDate', this.datePipe.transform(value.courtDate, 'yyyy-MM-dd'));
+    params = params.append('businessPartnerGroup', value.businessPartnerGroup);
+    params = params.append('customer', value.customer || '');
 
-    return this.http.get(`${environment.url_api_fib}PagoRecibidoSap/GetListCobranzaCarteraVencidaExcelByFechaCorte/`,{params: params, responseType: 'arraybuffer'});
+    return this.http.get(`${environment.url_api_fib}PagoRecibidoSap/GetCobranzaCarteraVencidaByFilterExcel/`,{params: params, responseType: 'arraybuffer'});
   }
 }

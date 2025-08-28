@@ -40,18 +40,18 @@
     <!-- Grilla de Datos     -->
     <p-panel header="Lista de {{titulo}}">
         <p-table
-          [value] = "listSolicitud"
-          [columns] = "columnas"
-          [paginator] = "true"
-          [rows] = "globalConstants.sizePage"
-          editMode="row"
+          [value]="listSolicitud"
+          [columns]="columnas"
+          [paginator]="true"
           dataKey="idSolicitudTraslado"
-          [autoLayout] = "true"
-          [responsive] = "true"
-          [showCurrentPageReport] = "true"
+          editMode="row"
+          [rowHover] = "true"
+          [autoLayout]="true"
+          [responsive]="true"
+          [showCurrentPageReport]="true"
+          [rows]="globalConstants.sizePage"
           styleClass="{{globalConstants.cStyleTableGridLines}}"
-          currentPageReportTemplate="{{globalConstants.currentPageReportTemplate}}"
-          [rowHover] = "true">
+          currentPageReportTemplate="{{globalConstants.currentPageReportTemplate}}">
           <!-- Header -->
           <ng-template pTemplate="header" let-columns>
             <tr>

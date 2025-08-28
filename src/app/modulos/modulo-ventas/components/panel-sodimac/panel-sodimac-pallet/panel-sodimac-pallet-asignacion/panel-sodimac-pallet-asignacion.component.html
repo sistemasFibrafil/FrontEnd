@@ -30,7 +30,6 @@
           <p-table
             [value]="detail"
             [columns]="columnas"
-            dataKey="line"
             editMode="row"
             [rowHover]="true"
             [autoLayout]="true"
@@ -51,7 +50,7 @@
             <ng-template pTemplate="body" let-modelo let-ri="rowIndex">
               <tr>
                 <td class="custom-td-4">
-                  <span class="p-column-title">Línea: </span>{{modelo.line}}
+                  <span class="p-column-title">Línea: </span>{{modelo.line2}}
                 </td>
                 <td class="p-fluid">
                   <span class="p-column-title">Sku: </span> {{modelo.sku}}
@@ -141,7 +140,7 @@
       <ng-template pTemplate="body" let-modelo let-editing="editing">
         <tr class="p-selectable-row" [pSelectableRow]="modelo">
           <td class="custom-td-4">
-            <span class="p-column-title">Línea: </span>{{modelo.line}}
+            <span class="p-column-title">Línea: </span>{{modelo.line2}}
           </td>
           <td class="custom-td-5">
             <span class="p-column-title">Sku: </span> {{modelo.sku}}

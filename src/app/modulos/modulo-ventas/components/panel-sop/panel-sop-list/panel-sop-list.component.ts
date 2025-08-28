@@ -40,7 +40,7 @@ export class PanelSopListComponent implements OnInit {
   isDisplayGenerandoVisor: boolean = false;
 
   columnas: any[];
-  opciones: any = [];
+  opciones: any[];
 
   modeloDelete    : ISop;
   modeloSelected  : ISop;
@@ -120,16 +120,16 @@ export class PanelSopListComponent implements OnInit {
     } else {
       this.opciones.find(x => x.label == "Eliminar").visible = false;
     }
-    if(!this.buttonAcces.btnImprimir1){
-      this.opciones.find(x => x.label == "Imprimir").visible = true;
+    if(!this.buttonAcces.btnEXCEL){
+      this.opciones.find(x => x.label == "Exportar").visible = true;
     } else {
-      this.opciones.find(x => x.label == "Imprimir").visible = false;
+      this.opciones.find(x => x.label == "Exportar").visible = false;
     }
-    if(!this.buttonAcces.btnVizualizar){
-      this.opciones.find(x => x.label == "Visualizar").visible = true;
-    } else {
-      this.opciones.find(x => x.label == "Visualizar").visible = false;
-    }
+    // if(!this.buttonAcces.btnVizualizar){
+    //   this.opciones.find(x => x.label == "Visualizar").visible = true;
+    // } else {
+    //   this.opciones.find(x => x.label == "Visualizar").visible = false;
+    // }
   }
 
   getListAnio() {

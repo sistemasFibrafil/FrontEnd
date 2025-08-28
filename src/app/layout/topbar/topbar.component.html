@@ -14,7 +14,7 @@
       <li class="topbar-search">
         <span class="p-input-icon-left">
           <i class="pi pi-search"></i>
-          <p-autoComplete [group]="true" [(ngModel)]="selectedItem" [suggestions]="filteredGroups" placeholder="Buscar menu" (onSelect) ="goSelectMenu()" class="w-12rem sm:w-full"(completeMethod)="filterGroupedCity($event)" field="label">
+          <p-autoComplete [group]="true" [(ngModel)]="selectedItem" [suggestions]="filteredGroups" placeholder="Buscar menu" (onSelect) ="goSelectMenu()" class="w-12rem sm:w-full"(completeMethod)="filterGroupedMenu($event)" field="label">
             <ng-template let-group pTemplate="group">
               <div class="flex align-items-center">
                 <span>{{group.label}}</span>

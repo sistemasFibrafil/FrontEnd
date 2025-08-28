@@ -11,7 +11,7 @@
           <div class="col-12 md:col-2">
             <p-multiSelect [options]="estadoList2" [(ngModel)]="estadoSelected" formControlName="msEstado" defaultLabel="Seleccione el Estado" selectedItemsLabel="{0} regitros seleccionadas"></p-multiSelect>
           </div>
-          <div class="col-12 md:col-3">
+          <div class="col-12 md:col-8">
             <input id="float-input-text1" type="text" placeholder="Buscar por código, RUC o nombre" maxlength="100" size="50" formControlName="text1" autocomplete="off" pInputText (keyup.enter)="onToBuscar()">
           </div>
         </div>

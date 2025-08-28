@@ -16,7 +16,7 @@ describe('PanelStockGeneralByAlmacenComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(PanelStockGeneralByAlmacenComponent);
     component = fixture.componentInstance;
-    fixture.detectChanges();
+    fixture.detectChanges()
   });
 
   it('should create', () => {

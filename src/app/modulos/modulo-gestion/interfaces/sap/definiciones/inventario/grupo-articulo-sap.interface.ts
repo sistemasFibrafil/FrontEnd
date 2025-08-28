@@ -1,5 +1,5 @@
 export interface IGrupoArticulo {
-  itmsGrpCod: number;
+  itmsGrpCod: string;
   itmsGrpNam: string;
 }
 

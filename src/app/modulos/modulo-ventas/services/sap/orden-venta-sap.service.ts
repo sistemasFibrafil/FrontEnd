@@ -3,11 +3,10 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { environment } from 'src/environments/environment.prod';
 
-
-
 import { FilterRequestModel } from 'src/app/models/filter-request.model';
 import { IPickingVentaItem } from '../../interfaces/picking-venta.interface';
-import { IOrdenVentaPendienteByFecha, IOrdenVentaSapPendienteByFiltro, IOrdenVentaSeguimientoByFecha, IOrdenVentaSeguimientoDetalladoByFecha } from '../../interfaces/sap/orden-venta-sap.interface';
+import { IOrdenVentaPendienteByFecha, IOrdenVentaSapPendienteByFiltro, IOrdenVentaSeguimientoByFecha, IOrdenVentaSeguimientoDetallado } from '../../interfaces/sap/orden-venta-sap.interface';
+import { OrdenVentaSeguimientoFindModel } from '../../models/sap/orden-venta-sap.model';
 
 
 @Injectable({providedIn: 'root'})
@@ -37,56 +36,82 @@ export class OrdenVentaSapService {
     return this.http.get<IPickingVentaItem>(`${environment.url_api_fib}OrdenVentaSap/GetOrdenVentaItemPendienteForPickingByBarCode/`,{params: params});
   }
 
-  getListOrdenVentaSeguimientoByFecha(value: FilterRequestModel) {
+  getListSeguimientoByFilter(value: OrdenVentaSeguimientoFindModel) {
     let params = new HttpParams();
-    params = params.append('dat1', this.datePipe.transform(value.dat1, 'yyyy-MM-dd'));
-    params = params.append('dat2', this.datePipe.transform(value.dat2, 'yyyy-MM-dd'));
-    params = params.append('cod1', value.cod1);
-    params = params.append('cod2', value.cod2);
-    params = params.append('cod3', value.cod3);
-    params = params.append('cod4', value.cod4);
-    params = params.append('text1', value.text1);
+    params = params.append('startDate', this.datePipe.transform(value.startDate, 'yyyy-MM-dd'));
+    params = params.append('endDate', this.datePipe.transform(value.endDate, 'yyyy-MM-dd'));
+    params = params.append('businessPartnerGroup', value.businessPartnerGroup);
+    params = params.append('salesEmployee', value.salesEmployee);
+    params = params.append('documentType', value.documentType);
+    params = params.append('status', value.status);
+    params = params.append('customer', value.customer);
 
-    return this.http.get<IOrdenVentaSeguimientoByFecha[]>(`${environment.url_api_fib}OrdenVentaSap/GetListOrdenVentaSeguimientoByFecha/`,{params: params});
+    return this.http.get<IOrdenVentaSeguimientoByFecha[]>(`${environment.url_api_fib}OrdenVentaSap/GetListSeguimientoByFilter/`,{params: params});
   }
 
-  getOrdenVentaSeguimientoExcelByFecha(value: FilterRequestModel){
+  getSeguimientoByFilterExcel(value: OrdenVentaSeguimientoFindModel){
     let params = new HttpParams();
-    params = params.append('dat1', this.datePipe.transform(value.dat1, 'yyyy-MM-dd'));
-    params = params.append('dat2', this.datePipe.transform(value.dat2, 'yyyy-MM-dd'));
-    params = params.append('cod1', value.cod1);
-    params = params.append('cod2', value.cod2);
-    params = params.append('cod3', value.cod3);
-    params = params.append('cod4', value.cod4);
-    params = params.append('text1', value.text1);
+    params = params.append('startDate', this.datePipe.transform(value.startDate, 'yyyy-MM-dd'));
+    params = params.append('endDate', this.datePipe.transform(value.endDate, 'yyyy-MM-dd'));
+    params = params.append('businessPartnerGroup', value.businessPartnerGroup);
+    params = params.append('salesEmployee', value.salesEmployee);
+    params = params.append('documentType', value.documentType);
+    params = params.append('status', value.status);
+    params = params.append('customer', value.customer);
 
-    return this.http.get(`${environment.url_api_fib}OrdenVentaSap/GetOrdenVentaSeguimientoExcelByFecha/`,{params: params, responseType: 'arraybuffer'});
+    return this.http.get(`${environment.url_api_fib}OrdenVentaSap/GetSeguimientoByFilterExcel/`,{params: params, responseType: 'arraybuffer'});
   }
 
-  getListOrdenVentaSeguimientoDetalladoByFecha(value: FilterRequestModel) {
+  getListSeguimientoDetalladoDireccionFiscalByFilter(value: OrdenVentaSeguimientoFindModel) {
     let params = new HttpParams();
-    params = params.append('dat1', this.datePipe.transform(value.dat1, 'yyyy-MM-dd'));
-    params = params.append('dat2', this.datePipe.transform(value.dat2, 'yyyy-MM-dd'));
-    params = params.append('cod1', value.cod1);
-    params = params.append('cod2', value.cod2);
-    params = params.append('cod3', value.cod3);
-    params = params.append('cod4', value.cod4);
-    params = params.append('text1', value.text1);
+    params = params.append('startDate', this.datePipe.transform(value.startDate, 'yyyy-MM-dd'));
+    params = params.append('endDate', this.datePipe.transform(value.endDate, 'yyyy-MM-dd'));
+    params = params.append('businessPartnerGroup', value.businessPartnerGroup);
+    params = params.append('salesEmployee', value.salesEmployee);
+    params = params.append('documentType', value.documentType);
+    params = params.append('status', value.status);
+    params = params.append('customer', value.customer);
 
-    return this.http.get<IOrdenVentaSeguimientoDetalladoByFecha[]>(`${environment.url_api_fib}OrdenVentaSap/GetListOrdenVentaSeguimientoDetalladoByFecha/`,{params: params});
+    return this.http.get<IOrdenVentaSeguimientoDetallado[]>(`${environment.url_api_fib}OrdenVentaSap/GetListSeguimientoDetalladoDireccionFiscalByFilter/`,{params: params});
   }
 
-  getOrdenVentaSeguimientoDetalladoExcelByFecha(value: FilterRequestModel){
+  getSeguimientoDetalladoDireccionFiscalByFilterExcel(value: OrdenVentaSeguimientoFindModel){
     let params = new HttpParams();
-    params = params.append('dat1', this.datePipe.transform(value.dat1, 'yyyy-MM-dd'));
-    params = params.append('dat2', this.datePipe.transform(value.dat2, 'yyyy-MM-dd'));
-    params = params.append('cod1', value.cod1);
-    params = params.append('cod2', value.cod2);
-    params = params.append('cod3', value.cod3);
-    params = params.append('cod4', value.cod4);
-    params = params.append('text1', value.text1);
+    params = params.append('startDate', this.datePipe.transform(value.startDate, 'yyyy-MM-dd'));
+    params = params.append('endDate', this.datePipe.transform(value.endDate, 'yyyy-MM-dd'));
+    params = params.append('businessPartnerGroup', value.businessPartnerGroup);
+    params = params.append('salesEmployee', value.salesEmployee);
+    params = params.append('documentType', value.documentType);
+    params = params.append('status', value.status);
+    params = params.append('customer', value.customer);
 
-    return this.http.get(`${environment.url_api_fib}OrdenVentaSap/GetOrdenVentaSeguimientoDetalladoExcelByFecha/`,{params: params, responseType: 'arraybuffer'});
+    return this.http.get(`${environment.url_api_fib}OrdenVentaSap/GetSeguimientoDetalladoDireccionFiscalByFilterExcel/`,{params: params, responseType: 'arraybuffer'});
+  }
+
+  getListSeguimientoDetalladoDireccionDespachoByFilter(value: OrdenVentaSeguimientoFindModel) {
+    let params = new HttpParams();
+    params = params.append('startDate', this.datePipe.transform(value.startDate, 'yyyy-MM-dd'));
+    params = params.append('endDate', this.datePipe.transform(value.endDate, 'yyyy-MM-dd'));
+    params = params.append('businessPartnerGroup', value.businessPartnerGroup);
+    params = params.append('salesEmployee', value.salesEmployee);
+    params = params.append('documentType', value.documentType);
+    params = params.append('status', value.status);
+    params = params.append('customer', value.customer);
+
+    return this.http.get<IOrdenVentaSeguimientoDetallado[]>(`${environment.url_api_fib}OrdenVentaSap/GetListSeguimientoDetalladoDireccionDespachoByFilter/`,{params: params});
+  }
+
+  getSeguimientoDetalladoDireccionDespachoByFilterExcel(value: OrdenVentaSeguimientoFindModel){
+    let params = new HttpParams();
+    params = params.append('startDate', this.datePipe.transform(value.startDate, 'yyyy-MM-dd'));
+    params = params.append('endDate', this.datePipe.transform(value.endDate, 'yyyy-MM-dd'));
+    params = params.append('businessPartnerGroup', value.businessPartnerGroup);
+    params = params.append('salesEmployee', value.salesEmployee);
+    params = params.append('documentType', value.documentType);
+    params = params.append('status', value.status);
+    params = params.append('customer', value.customer);
+
+    return this.http.get(`${environment.url_api_fib}OrdenVentaSap/GetSeguimientoDetalladoDireccionDespachoByFilterExcel/`,{params: params, responseType: 'arraybuffer'});
   }
 
   getListOrdenVentaPendienteStockAlmacenProduccionByFecha(value: FilterRequestModel) {
@@ -133,9 +158,30 @@ export class OrdenVentaSapService {
   }
 
   getOrdenVentaSodimacPendienteByDocEntry(docEntry: number) {
-    debugger
     let params = new HttpParams();
     params = params.append('id1', docEntry.toString());
     return this.http.get<IOrdenVentaSapPendienteByFiltro>(`${environment.url_api_fib}OrdenVentaSap/GetOrdenVentaSodimacPendienteById/`,{params: params});
+  }
+
+  getListOrdenVentaPreliminarPendienteByFecha(value: FilterRequestModel) {
+    let params = new HttpParams();
+    params = params.append('dat1', this.datePipe.transform(value.dat1, 'yyyy-MM-dd'));
+    params = params.append('dat2', this.datePipe.transform(value.dat2, 'yyyy-MM-dd'));
+    params = params.append('cod1', value.cod1);
+    params = params.append('cod2', value.cod2);
+    params = params.append('text1', value.text1);
+
+    return this.http.get<IOrdenVentaSeguimientoDetallado[]>(`${environment.url_api_fib}OrdenVentaSap/GetListOrdenVentaPreliminarPendienteByFecha/`,{params: params});
+  }
+
+  getListOrdenVentaPreliminarPendienteExcelByFecha(value: FilterRequestModel){
+    let params = new HttpParams();
+    params = params.append('dat1', this.datePipe.transform(value.dat1, 'yyyy-MM-dd'));
+    params = params.append('dat2', this.datePipe.transform(value.dat2, 'yyyy-MM-dd'));
+    params = params.append('cod1', value.cod1);
+    params = params.append('cod2', value.cod2);
+    params = params.append('text1', value.text1);
+
+    return this.http.get(`${environment.url_api_fib}OrdenVentaSap/GetListOrdenVentaPreliminarPendienteExcelByFecha/`,{params: params, responseType: 'arraybuffer'});
   }
 }

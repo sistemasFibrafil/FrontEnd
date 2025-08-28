@@ -5,7 +5,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 
 import { FilterRequestModel } from 'src/app/models/filter-request.model';
 import { IArticuloDocumentoSap, IArticuloSap, IArticuloVentaByGrupoSubGrupoEstado, IArticuloVentaStockByGrupoSubGrupo, IMovimientoStockByFechaSede } from '../../interfaces/sap/articulo-sap.interface';
-import { ArticuloSapForSodimacBySkuModel } from '../../models/sap/articulo.model';
+import { ArticuloSapForSodimacBySkuModel, MovimientoStokByFechaSedeFindModel } from '../../models/sap/articulo.model';
 
 
 @Injectable({providedIn: 'root'})
@@ -138,24 +138,26 @@ export class ArticuloSapService {
     return this.http.get(`${environment.url_api_fib}ArticuloSap/GetListArticuloExcelByGrupoSubGrupoFiltro/`,{params: params, responseType: 'arraybuffer'});
   }
 
-  getListMovimientoStockByFechaSede(value: FilterRequestModel) {
+  getListMovimientoStockByFechaSede(value: MovimientoStokByFechaSedeFindModel) {
     let params = new HttpParams();
-    params = params.append('dat1', this.datePipe.transform(value.dat1, 'yyyy-MM-dd'));
-    params = params.append('dat2', this.datePipe.transform(value.dat2, 'yyyy-MM-dd'));
-    params = params.append('cod1', value.cod1);
-    params = params.append('cod2', value.cod2);
-    params = params.append('text1', value.text1);
+    params = params.append('startDate', this.datePipe.transform(value.startDate, 'yyyy-MM-dd'));
+    params = params.append('endDate', this.datePipe.transform(value.endDate, 'yyyy-MM-dd'));
+    params = params.append('location', value.location);
+    params = params.append('typeMovement', value.typeMovement);
+    params = params.append('customer', value.customer);
+    params = params.append('item', value.item);
 
     return this.http.get<IMovimientoStockByFechaSede[]>(`${environment.url_api_fib}ArticuloSap/GetListMovimientoStockByFechaSede/`,{params: params});
   }
 
-  getMovimientoStockExcelByFechaSede(value: FilterRequestModel){
+  getMovimientoStockExcelByFechaSede(value: MovimientoStokByFechaSedeFindModel){
     let params = new HttpParams();
-    params = params.append('dat1', this.datePipe.transform(value.dat1, 'yyyy-MM-dd'));
-    params = params.append('dat2', this.datePipe.transform(value.dat2, 'yyyy-MM-dd'));
-    params = params.append('cod1', value.cod1);
-    params = params.append('cod2', value.cod2);
-    params = params.append('text1', value.text1);
+    params = params.append('startDate', this.datePipe.transform(value.startDate, 'yyyy-MM-dd'));
+    params = params.append('endDate', this.datePipe.transform(value.endDate, 'yyyy-MM-dd'));
+    params = params.append('location', value.location);
+    params = params.append('typeMovement', value.typeMovement);
+    params = params.append('customer', value.customer);
+    params = params.append('item', value.item);
 
     return this.http.get(`${environment.url_api_fib}ArticuloSap/GetMovimientoStockExcelByFechaSede/`,{params: params, responseType: 'arraybuffer'});
   }

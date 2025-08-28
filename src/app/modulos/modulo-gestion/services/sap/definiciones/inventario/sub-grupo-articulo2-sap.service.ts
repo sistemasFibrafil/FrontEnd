@@ -1,8 +1,9 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { environment } from 'src/environments/environment.prod';
 
 import { ISubGrupoArticulo2 } from 'src/app/modulos/modulo-gestion/interfaces/sap/definiciones/inventario/grupo-articulo-sap.interface';
+import { SubGrupoArticuloModel } from 'src/app/modulos/modulo-gestion/models/sap/definiciones/inventario/sub-grupo-articulo.model';
 
 
 

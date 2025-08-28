@@ -26,56 +26,63 @@ import { PanelForcastUpdateComponent } from './components/panel-forcast/panel-fo
 import { PanelSopListComponent } from './components/panel-sop/panel-sop-list/panel-sop-list.component';
 import { PanelSopUpdateComponent } from './components/panel-sop/panel-sop-update/panel-sop-update.component';
 
+import { PanelOrdenVentaPreliminarByFechaComponent } from './components/panel-reportes/panel-ov-preliminar-by-fecha/panel-ov-preliminar-by-fecha.component';
 import { PanelOrdenVentaProgramcionByFechaComponent } from './components/panel-reportes/panel-ov-programacion-by-fecha/panel-ov-programacion-by-fecha.component';
-import { PanelOrdenVentaSeguimientoByFechaComponent } from './components/panel-reportes/panel-ov-seguimiento-by-fecha/panel-ov-seguimiento-by-fecha.component';
-import { PanelOrdenVentaSeguimientoDetalladoByFechaComponent } from './components/panel-reportes/panel-ov-seguimiento-detallado-by-fecha/panel-ov-seguimiento-detallado-by-fecha.component';
+import { PanelOrdenVentaSeguimientoByFilterComponent } from './components/panel-reportes/panel-ov-seguimiento-by-filter/panel-ov-seguimiento-by-filter.component';
 import { PanelOrdenVentaPendienteStockAlmaProdByFechaComponent } from './components/panel-reportes/panel-ov-pendiente-stock-alma-prod-by-fecha/panel-ov-pendiente-stock-alma-prod-by-fecha.component';
+import { PanelOrdenVentaSeguimientoDetalladoDirecionFiscalByFilterComponent } from './components/panel-reportes/panel-ov-seguimiento-detallado-direccion-fiscal-by-filter/panel-ov-seguimiento-detallado-direccion-fiscal-by-filter.component';
+import { PanelOrdenVentaSeguimientoDetalladoDirecionDespachoByFilterComponent } from './components/panel-reportes/panel-ov-seguimiento-detallado-direccion-despacho-by-filter/panel-ov-seguimiento-detallado-direccion-despacho-by-filter.component';
 
 import { PanelOrdenVentaSodimacByFechaNumeroComponent } from './components/panel-reportes/panel-ov-sodimac-by-fecha-numero/panel-ov-sodimac-by-fecha-numero.component';
 import { PanelOrdenVentaSodimacOrienteByFechaNumeroComponent } from './components/panel-reportes/panel-ov-sodimac-oriente-by-fecha-numero/panel-ov-sodimac-oriente-by-fecha-numero.component';
 
-import { PanelVentaByFechaComponent } from './components/panel-reportes/panel-venta-by-fecha/panel-venta-by-fecha.component';
-import { PanelFacturaVentaByFechaComponent } from './components/panel-reportes/panel-fv-venta-by-fecha/panel-factura-venta-by-fecha.component';
+import { PanelVentaByFilterComponent } from './components/panel-reportes/panel-venta-by-filter/panel-venta-by-filter.component';
+import { PanelFacturaVentaByFilterComponent } from './components/panel-reportes/panel-factura-venta-by-filter/panel-factura-venta-by-filter.component';
 import { PanelVentaResumenByFechaGrupoComponent } from './components/panel-reportes/panel-venta-resumen-by-fecha-grupo/panel-venta-resumen-by-fecha-grupo.component';
+
+import { PanelGuiaByFechaComponent } from './components/panel-reportes/panel-guia-by-fecha/panel-guia-by-fecha.component';
 
 
 const routes: Routes = [
-  { path: 'panel-orden-venta-list',                             data: { breadcrumb: 'Órden de Venta' }, component: PanelOrdenVentaListComponent },
-  { path: 'panel-orden-venta-create',                           data: { breadcrumb: 'Órden de Venta' }, component: PanelOrdenVentaCreateComponent },
+  { path: 'panel-orden-venta-list',                                         data: { breadcrumb: 'Órden de Venta' }, component: PanelOrdenVentaListComponent },
+  { path: 'panel-orden-venta-create',                                       data: { breadcrumb: 'Órden de Venta' }, component: PanelOrdenVentaCreateComponent },
 
-  { path: 'panel-sodimac-ov-list',                              data: { breadcrumb: 'Orden de Venta' }, component: PanelSodimacOrdenVentaListComponent },
-  { path: 'panel-sodimac-ov-create',                            data: { breadcrumb: 'Orden de Venta' }, component: PanelSodimacOrdenVentaCreateComponent },
-  { path: 'panel-sodimac-ov-update/:id',                        data: { breadcrumb: 'Orden de Venta' }, component: PanelSodimacOrdenVentaUpdateComponent },
-  { path: 'panel-sodimac-ov-view/:id',                          data: { breadcrumb: 'Orden de Venta' }, component: PanelSodimacOrdenVentaViewComponent },
+  { path: 'panel-sodimac-ov-list',                                          data: { breadcrumb: 'Orden de Venta' }, component: PanelSodimacOrdenVentaListComponent },
+  { path: 'panel-sodimac-ov-create',                                        data: { breadcrumb: 'Orden de Venta' }, component: PanelSodimacOrdenVentaCreateComponent },
+  { path: 'panel-sodimac-ov-update/:id',                                    data: { breadcrumb: 'Orden de Venta' }, component: PanelSodimacOrdenVentaUpdateComponent },
+  { path: 'panel-sodimac-ov-view/:id',                                      data: { breadcrumb: 'Orden de Venta' }, component: PanelSodimacOrdenVentaViewComponent },
 
-  { path: 'panel-sodimac-pallet-list',                          data: { breadcrumb: 'Pallet' }, component: PanelSodimacPalletListComponent },
-  { path: 'panel-sodimac-pallet-asignacion',                    data: { breadcrumb: 'Pallet' }, component: PanelSodimacPalletAsignacionComponent },
-  { path: 'panel-sodimac-detallado-pallet-view/:id',            data: { breadcrumb: 'Detallado - Pallet' }, component: PanelSodimacDetalladoPalletViewComponent },
-  { path: 'panel-sodimac-detallado-ean-view/:id',               data: { breadcrumb: 'Detallado - Ean' }, component: PanelSodimacDetalladoEanViewComponent },
+  { path: 'panel-sodimac-pallet-list',                                      data: { breadcrumb: 'Pallet' }, component: PanelSodimacPalletListComponent },
+  { path: 'panel-sodimac-pallet-asignacion',                                data: { breadcrumb: 'Pallet' }, component: PanelSodimacPalletAsignacionComponent },
+  { path: 'panel-sodimac-detallado-pallet-view/:id',                        data: { breadcrumb: 'Detallado - Pallet' }, component: PanelSodimacDetalladoPalletViewComponent },
+  { path: 'panel-sodimac-detallado-ean-view/:id',                           data: { breadcrumb: 'Detallado - Ean' }, component: PanelSodimacDetalladoEanViewComponent },
 
-  { path: 'panel-entrega-list',                                 data: { breadcrumb: 'Entrega' }, component: PanelEntregaListComponent },
-  { path: 'panel-entrega-view/:id',                             data: { breadcrumb: 'Entrega' }, component: PanelEntregaViewComponent },
-  { path: 'panel-entrega-create/:type/:id',                     data: { breadcrumb: 'Entrega' }, component: PanelEntregaCreateComponent },
-  { path: 'panel-entrega-update/:id',                           data: { breadcrumb: 'Entrega' }, component: PanelEntregaUpdateComponent },
+  { path: 'panel-guia-by-fecha',                                            data: { breadcrumb: 'Entrega' }, component: PanelGuiaByFechaComponent },
+  { path: 'panel-entrega-list',                                             data: { breadcrumb: 'Entrega' }, component: PanelEntregaListComponent },
+  { path: 'panel-entrega-view/:id',                                         data: { breadcrumb: 'Entrega' }, component: PanelEntregaViewComponent },
+  { path: 'panel-entrega-create/:type/:id',                                 data: { breadcrumb: 'Entrega' }, component: PanelEntregaCreateComponent },
+  { path: 'panel-entrega-update/:id',                                       data: { breadcrumb: 'Entrega' }, component: PanelEntregaUpdateComponent },
 
-  { path: 'panel-forcast-list',                                 data: { breadcrumb: 'Proyección de Venta' }, component: PanelForcastListComponent },
-  { path: 'panel-forcast-create',                               data: { breadcrumb: 'Proyección de Venta' }, component: PanelForcastCreateComponent },
-  { path: 'panel-forcast-update/:id',                           data: { breadcrumb: 'Proyección de Venta' }, component: PanelForcastUpdateComponent },
+  { path: 'panel-forcast-list',                                             data: { breadcrumb: 'Proyección de Venta' }, component: PanelForcastListComponent },
+  { path: 'panel-forcast-create',                                           data: { breadcrumb: 'Proyección de Venta' }, component: PanelForcastCreateComponent },
+  { path: 'panel-forcast-update/:id',                                       data: { breadcrumb: 'Proyección de Venta' }, component: PanelForcastUpdateComponent },
 
-  { path: 'panel-sop-list',                                     data: { breadcrumb: 'S&OP' }, component: PanelSopListComponent },
-  { path: 'panel-sop-update/:id',                               data: { breadcrumb: 'S&OP' }, component: PanelSopUpdateComponent },
+  { path: 'panel-sop-list',                                                 data: { breadcrumb: 'S&OP' }, component: PanelSopListComponent },
+  { path: 'panel-sop-update/:id',                                           data: { breadcrumb: 'S&OP' }, component: PanelSopUpdateComponent },
 
-  { path: 'panel-ov-seguimiento-by-fecha',                      data: { breadcrumb: 'Reporte - Órdenes de Venta - Seguimiento' }, component: PanelOrdenVentaSeguimientoByFechaComponent },
-  { path: 'panel-ov-programacion-by-fecha',                     data: { breadcrumb: 'Reporte - Órdenes de Venta - Programación' }, component: PanelOrdenVentaProgramcionByFechaComponent },
-  { path: 'panel-ov-seguimiento-detallado-by-fecha',            data: { breadcrumb: 'Reporte - Órdenes de Venta - Seguimiento Detallado' }, component: PanelOrdenVentaSeguimientoDetalladoByFechaComponent },
-  { path: 'panel-ov-pendiente-stock-alma-prod-by-fecha',        data: { breadcrumb: 'Reporte - Órdenes de Venta - Pendientes - Stock de Almacenes de Produccíon' }, component: PanelOrdenVentaPendienteStockAlmaProdByFechaComponent },
+  { path: 'panel-ov-preliminar-by-fecha',                                   data: { breadcrumb: 'Reporte - OV - Preliminar' }, component: PanelOrdenVentaPreliminarByFechaComponent },
+  { path: 'panel-ov-programacion-by-fecha',                                 data: { breadcrumb: 'Reporte - OV - Programación' }, component: PanelOrdenVentaProgramcionByFechaComponent },
+  { path: 'panel-ov-seguimiento-by-filter',                                 data: { breadcrumb: 'Reporte - OV - Seguimiento' }, component: PanelOrdenVentaSeguimientoByFilterComponent },
+  { path: 'panel-ov-seguimiento-detallado-direccion-fiscal-by-filter',      data: { breadcrumb: 'Reporte - OV - Seguimiento Detallado - Dirección Fiscal' }, component: PanelOrdenVentaSeguimientoDetalladoDirecionFiscalByFilterComponent },
+  { path: 'panel-ov-seguimiento-detallado-direccion-despacho-by-filter',    data: { breadcrumb: 'Reporte - OV - Seguimiento Detallado - Direción Despacho' }, component: PanelOrdenVentaSeguimientoDetalladoDirecionDespachoByFilterComponent },
+  { path: 'panel-ov-pendiente-stock-alma-prod-by-fecha',                    data: { breadcrumb: 'Reporte - OV - Pendientes - Stock de Almacenes de Produccíon' }, component: PanelOrdenVentaPendienteStockAlmaProdByFechaComponent },
 
-  { path: 'panel-ov-sodimac-by-fecha-numero',                   data: { breadcrumb: 'Reporte - Despacho de Sodimac- Fecha - Número' }, component: PanelOrdenVentaSodimacByFechaNumeroComponent },
-  { path: 'panel-ov-sodimac-oriente-by-fecha-numero',             data: { breadcrumb: 'Reporte - Despacho de Sodimac Selva- Fecha - Número' }, component: PanelOrdenVentaSodimacOrienteByFechaNumeroComponent },
+  { path: 'panel-ov-sodimac-by-fecha-numero',                               data: { breadcrumb: 'Reporte - Despacho de Sodimac- Fecha - Número' }, component: PanelOrdenVentaSodimacByFechaNumeroComponent },
+  { path: 'panel-ov-sodimac-oriente-by-fecha-numero',                       data: { breadcrumb: 'Reporte - Despacho de Sodimac Selva- Fecha - Número' }, component: PanelOrdenVentaSodimacOrienteByFechaNumeroComponent },
 
-  { path: 'panel-venta-by-fecha',                               data: { breadcrumb: 'Reporte - Ventas-fecha' }, component: PanelVentaByFechaComponent },
-  { path: 'panel-factura-venta-by-fecha',                       data: { breadcrumb: 'Reporte - Facturas de Venta' }, component: PanelFacturaVentaByFechaComponent },
-  { path: 'panel-venta-resumen-by-fecha-grupo',                 data: { breadcrumb: 'Reporte - Ventas - Resumido' }, component: PanelVentaResumenByFechaGrupoComponent },
+  { path: 'panel-venta-by-filter',                                          data: { breadcrumb: 'Reporte - Ventas-fecha' }, component: PanelVentaByFilterComponent },
+  { path: 'panel-factura-venta-by-filter',                                  data: { breadcrumb: 'Reporte - Facturas de Venta' }, component: PanelFacturaVentaByFilterComponent },
+  { path: 'panel-venta-resumen-by-fecha-grupo',                             data: { breadcrumb: 'Reporte - Ventas - Resumido' }, component: PanelVentaResumenByFechaGrupoComponent },
 ];
 
 @NgModule({

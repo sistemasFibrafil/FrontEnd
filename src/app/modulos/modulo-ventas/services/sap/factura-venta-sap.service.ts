@@ -6,6 +6,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { FilterRequestModel } from 'src/app/models/filter-request.model';
 import { IFacturaVentaByFecha, IFacturaVentaSap, IVentaByFecha, IVentaProyeccionByFecha } from '../../interfaces/factura-venta.interface';
 import { IPickingVentaItem } from '../../interfaces/picking-venta.interface';
+import { FacturaVentaByFilterFindModel, VentaByFilterFindModel } from '../../models/factura-venta.model';
 
 
 @Injectable({providedIn: 'root'})
@@ -60,41 +61,43 @@ export class FacturaVentaService {
     return this.http.get(`${environment.url_api_fib}FacturaVentaSap/GetVentaResumenExcelByFechaGrupo/`,{params: params, responseType: 'arraybuffer'});
   }
 
-  getListVentaByFechaAndSlpCode(value: FilterRequestModel) {
+  getListVentaByFilter(value: VentaByFilterFindModel) {
     let params = new HttpParams();
-    params = params.append('dat1', this.datePipe.transform(value.dat1, 'yyyy-MM-dd'));
-    params = params.append('dat2', this.datePipe.transform(value.dat2, 'yyyy-MM-dd'));
-    params = params.append('cod1', value.cod1);
-    params = params.append('text1', value.text1);
+    params = params.append('startDate', this.datePipe.transform(value.startDate, 'yyyy-MM-dd'));
+    params = params.append('endDate', this.datePipe.transform(value.endDate, 'yyyy-MM-dd'));
+    params = params.append('salesEmployee', value.salesEmployee);
+    params = params.append('customer', value.customer || '');
+    params = params.append('item', value.item || '');
 
-    return this.http.get<IVentaByFecha[]>(`${environment.url_api_fib}FacturaVentaSap/GetListVentaByFechaAndSlpCode/`,{params: params});
+    return this.http.get<IVentaByFecha[]>(`${environment.url_api_fib}FacturaVentaSap/GetListVentaByFilter/`,{params: params});
   }
 
-  getListVentaExcelByFechaAndSlpCode(value: FilterRequestModel){
+  getListVentaByFilterExcel(value: VentaByFilterFindModel){
     var params = new HttpParams();
-    params = params.append('dat1', this.datePipe.transform(value.dat1, 'yyyy-MM-dd'));
-    params = params.append('dat2', this.datePipe.transform(value.dat2, 'yyyy-MM-dd'));
-    params = params.append('cod1', value.cod1);
-    params = params.append('text1', value.text1);
+    params = params.append('startDate', this.datePipe.transform(value.startDate, 'yyyy-MM-dd'));
+    params = params.append('endDate', this.datePipe.transform(value.endDate, 'yyyy-MM-dd'));
+    params = params.append('salesEmployee', value.salesEmployee);
+    params = params.append('customer', value.customer || '');
+    params = params.append('item', value.item || '');
 
-    return this.http.get(`${environment.url_api_fib}FacturaVentaSap/GetListVentaExcelByFechaAndSlpCode/`,{params: params, responseType: 'arraybuffer'});
+    return this.http.get(`${environment.url_api_fib}FacturaVentaSap/GetVentaByFilterExcel/`,{params: params, responseType: 'arraybuffer'});
   }
 
-  getListFacturaVentaByFecha(value: FilterRequestModel){
+  getListFacturaVentaByFilter(value: FacturaVentaByFilterFindModel){
     var params = new HttpParams();
-    params = params.append('dat1', this.datePipe.transform(value.dat1, 'yyyy-MM-dd'));
-    params = params.append('dat2', this.datePipe.transform(value.dat2, 'yyyy-MM-dd'));
-    params = params.append('text1', value.text1);
+    params = params.append('startDate', this.datePipe.transform(value.startDate, 'yyyy-MM-dd'));
+    params = params.append('endDate', this.datePipe.transform(value.endDate, 'yyyy-MM-dd'));
+    params = params.append('customer', value.customer || '');
 
-    return this.http.get<IFacturaVentaByFecha[]>(`${environment.url_api_fib}FacturaVentaSap/GetListFacturaVentaByFecha/`,{params: params});
+    return this.http.get<IFacturaVentaByFecha[]>(`${environment.url_api_fib}FacturaVentaSap/GetListFacturaVentaByFilter/`,{params: params});
   }
 
-  getListFacturaVentaExcelByFecha(value: FilterRequestModel){
+  getFacturaVentaByFilterExcel(value: FacturaVentaByFilterFindModel){
     var params = new HttpParams();
-    params = params.append('dat1', this.datePipe.transform(value.dat1, 'yyyy-MM-dd'));
-    params = params.append('dat2', this.datePipe.transform(value.dat2, 'yyyy-MM-dd'));
-    params = params.append('text1', value.text1);
+    params = params.append('startDate', this.datePipe.transform(value.startDate, 'yyyy-MM-dd'));
+    params = params.append('endDate', this.datePipe.transform(value.endDate, 'yyyy-MM-dd'));
+    params = params.append('customer', value.customer || '');
 
-    return this.http.get(`${environment.url_api_fib}FacturaVentaSap/GetListFacturaVentaExcelByFecha/`,{params: params, responseType: 'arraybuffer'});
+    return this.http.get(`${environment.url_api_fib}FacturaVentaSap/GetFacturaVentaByFilterExcel/`,{params: params, responseType: 'arraybuffer'});
   }
 }

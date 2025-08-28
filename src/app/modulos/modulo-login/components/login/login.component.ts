@@ -66,7 +66,6 @@ export class LoginComponent implements OnInit, OnDestroy {
 
     this.modeloLogin = new LoginModel();
     this.instanciarFormulario();
-    //this.onDeshabilitarControlesLogin(true);
   }
 
   instanciarFormulario() {
@@ -199,6 +198,7 @@ export class LoginComponent implements OnInit, OnDestroy {
     this.sessionService.setItemEncrypt('usuario-id', res.idUsuario);
     this.sessionService.setItemEncrypt('empleado-id', res.idPersona);
     this.sessionService.setItemEncrypt('sede-cod', res.codSede);
+    this.sessionService.setItemEncrypt('isNotRestAlmacen', res.isNotRestAlmacen);
     this.sessionService.setItemEncrypt('perfil-id', res.idPerfil);
     this.sessionService.setItemEncrypt('imagen', res.imagen);
     this.sessionService.setItemEncrypt('nombre', res.nombre);

@@ -41,6 +41,18 @@ import { ModalPersonaContactoSapComponent } from './components/sap/modal/modal-p
 import { ModalSodimacOvPendienteSapComponent } from './components/sap/modal/modal-sodimac-ov-pendiente-sap/modal-sodimac-ov-pendiente-sap.component';
 import { ModalTablaDefinidaUsuarioSapComponent } from './components/sap/modal/modal-tabla-definida-usuario-sap/modal-tabla-definida-usuario-sap.component';
 import { ModalDireccionSocioNegocioSapComponent } from './components/sap/modal/modal-socio-negocio-direccion-sap/modal-socio-negocio-direccion-sap.component';
+import { BusquedaEmpleadoVentaSapComponent } from './components/sap/busqueda/busqueda-empleado-venta-sap/busqueda-empleado-venta-sap.component';
+import { BusquedaSocioNegocioSapComponent } from './components/sap/busqueda/busqueda-socio-negocio-sap/busqueda-socio-negocio-sap.component';
+import { BusquedaCampoDefinidaUsuarioSapComponent } from './components/sap/busqueda/busqueda-campo-definido-usuario/busqueda-campo-definido-usuario.component';
+import { BusquedaSubGrupoComponent } from './components/sap/busqueda/busqueda-sub-grupo/busqueda-sub-grupo.component';
+import { BusquedaUnidadMedidaComponent } from './components/sap/busqueda/busqueda-unidad-medida/busqueda-unidad-medida.component';
+import { BusquedaTpoLaminadoComponent } from './components/sap/busqueda/busqueda-tipo-laminado/busqueda-tipo-laminado.component';
+import { BusquedaColorImpresionComponent } from './components/sap/busqueda/busqueda-color-impresion/busqueda-color-impresion.component';
+import { BusquedaTiempoVidaComponent } from './components/sap/busqueda/busqueda-tiempo-vida/busqueda-tiempo-vida.component';
+import { ModalSkuComercialComponent } from './components/sap/modal/modal-sku-comercial/modal-sku-comercial.component';
+import { BusquedaProcesoComponent } from './components/sap/busqueda/busqueda-proceso/busqueda-proceso.component';
+import { ModalArticuloDescripcionComponent } from './components/sap/modal/modal-articulo-descripcion/modal-articulo-descripcion.component';
+
 
 
 
@@ -60,6 +72,7 @@ import { ModalDireccionSocioNegocioSapComponent } from './components/sap/modal/m
       ModalTipoDocumentoComponent,
       ModalSerieDocumentoComponent,
       ModalSodimacOvPendienteComponent,
+      ModalSkuComercialComponent,
 
       BusquedaSedeSapComponent,
       BusquedaAlmacenSapComponent,
@@ -68,6 +81,15 @@ import { ModalDireccionSocioNegocioSapComponent } from './components/sap/modal/m
       BusquedaAlmacenStockSapComponent,
       BusquedaTipoOperacionSapComponent,
       BusquedaSerieNumeracionSapComponent,
+      BusquedaEmpleadoVentaSapComponent,
+      BusquedaSocioNegocioSapComponent,
+      BusquedaCampoDefinidaUsuarioSapComponent,
+      BusquedaSubGrupoComponent,
+      BusquedaUnidadMedidaComponent,
+      BusquedaTpoLaminadoComponent,
+      BusquedaColorImpresionComponent,
+      BusquedaTiempoVidaComponent,
+      BusquedaProcesoComponent,
 
       ModalMonedaSapComponent,
       ModalAlmacenSapComponent,
@@ -81,6 +103,7 @@ import { ModalDireccionSocioNegocioSapComponent } from './components/sap/modal/m
       ModalSodimacOvPendienteSapComponent,
       ModalTablaDefinidaUsuarioSapComponent,
       ModalDireccionSocioNegocioSapComponent,
+      ModalArticuloDescripcionComponent,
     ],
     imports: [
       RouterOutlet,
@@ -105,6 +128,7 @@ import { ModalDireccionSocioNegocioSapComponent } from './components/sap/modal/m
       ModalTipoDocumentoComponent,
       ModalSerieDocumentoComponent,
       ModalSodimacOvPendienteComponent,
+      ModalSkuComercialComponent,
 
       BusquedaSedeSapComponent,
       BusquedaAlmacenSapComponent,
@@ -113,6 +137,15 @@ import { ModalDireccionSocioNegocioSapComponent } from './components/sap/modal/m
       BusquedaAlmacenStockSapComponent,
       BusquedaTipoOperacionSapComponent,
       BusquedaSerieNumeracionSapComponent,
+      BusquedaEmpleadoVentaSapComponent,
+      BusquedaSocioNegocioSapComponent,
+      BusquedaCampoDefinidaUsuarioSapComponent,
+      BusquedaSubGrupoComponent,
+      BusquedaUnidadMedidaComponent,
+      BusquedaTpoLaminadoComponent,
+      BusquedaColorImpresionComponent,
+      BusquedaTiempoVidaComponent,
+      BusquedaProcesoComponent,
 
       ModalMonedaSapComponent,
       ModalAlmacenSapComponent,
@@ -126,6 +159,7 @@ import { ModalDireccionSocioNegocioSapComponent } from './components/sap/modal/m
       ModalSodimacOvPendienteSapComponent,
       ModalTablaDefinidaUsuarioSapComponent,
       ModalDireccionSocioNegocioSapComponent,
+      ModalArticuloDescripcionComponent,
     ],
     providers: [ ],
     schemas: [

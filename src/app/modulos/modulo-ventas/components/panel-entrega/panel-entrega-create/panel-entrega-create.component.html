@@ -324,6 +324,51 @@
             <p-tabPanel>
               <ng-template pTemplate = "header">
                 <i class="pi pi-circle-fill"></i>
+                <span>&nbsp;Agencia&nbsp;</span>
+              </ng-template>
+              <form [formGroup]="modeloFormAge">
+                <div class="p-fluid p-formgrid grid">
+                  <div class="col-12">
+                    <p-fieldset legend="Transportista 2">
+                      <div class="p-fluid p-formgrid grid">
+                        <div class="col-12 md:col-12">
+                          <div class="field-checkbox">
+                            <p-checkbox id="float-input-man-transportista" [binary]="true" formControlName="manTransportista2" (onChange)="onChangeTransportista2($event)"></p-checkbox>
+                            <label class="label-custom" for="float-input-man-transportista">Manual</label>
+                          </div>
+                        </div>
+                        <div class="col-12 md:col-4" *ngIf="manTransportista2">
+                          <label class="label-custom" for="float-input-cod-transportista2">Código: </label>
+                          <app-modal-socio-negocio-sap [title]="'Transportistas'" [cardCode]="codAgencia" [cardType] = "'C,S'" [transType] = "'Y'" (eventoAceptar)="onToSelectedAgencia($event)"></app-modal-socio-negocio-sap>
+                        </div>
+                        <div [ngClass]="manTransportista2 === true ? 'col-12 md:col-4' : 'col-12 md:col-6'">
+                          <label class="label-custom" for="float-input-ruc-transportista2">RUC: </label>
+                          <div class="p-inputgroup">
+                            <input id="float-input-ruc-transportista2" type="text" placeholder="RUC" maxlength="15" size="50" formControlName="rucTransportista2" autocomplete="off" pInputText>
+                          </div>
+                        </div>
+                        <div [ngClass]="manTransportista2 === true ? 'col-12 md:col-4' : 'col-12 md:col-6'">
+                          <label class="label-custom" for="float-input-nom-transportista2">Razón social o nombre: </label>
+                          <div class="p-inputgroup">
+                            <input id="float-input-nom-transportista2" type="text" placeholder="Razón social o nombre" maxlength="100" size="50" formControlName="nomTransportista2" autocomplete="off" pInputText>
+                          </div>
+                        </div>
+                        <div class="col-12 md:col-12">
+                          <label class="label-custom" for="float-input-dir-transportista2">Dirección: </label>
+                          <div class="p-inputgroup">
+                            <textarea id="float-input-dir-transportista2" placeholder="Dirección" maxlength="100" rows="2" formControlName="dirTransportista2" pInputText></textarea>
+                          </div>
+                        </div>
+                      </div>
+                    </p-fieldset>
+                  </div>
+                </div>
+              </form>
+            </p-tabPanel>
+
+            <p-tabPanel>
+              <ng-template pTemplate = "header">
+                <i class="pi pi-circle-fill"></i>
                 <span>&nbsp;Transportista&nbsp;</span>
               </ng-template>
               <form [formGroup]="modeloFormTra">
@@ -424,41 +469,6 @@
                               </div>
                             </div>
                         </p-fieldset>
-                      </div>
-                    </p-fieldset>
-                  </div>
-
-                  <div class="col-12">
-                    <p-fieldset legend="Transportista 2">
-                      <div class="p-fluid p-formgrid grid">
-                        <div class="col-12 md:col-12">
-                          <div class="field-checkbox">
-                            <p-checkbox id="float-input-man-transportista" [binary]="true" formControlName="manTransportista2" (onChange)="onChangeTransportista2($event)"></p-checkbox>
-                            <label class="label-custom" for="float-input-man-transportista">Manual</label>
-                          </div>
-                        </div>
-                        <div class="col-12 md:col-4" *ngIf="manTransportista2">
-                          <label class="label-custom" for="float-input-cod-transportista2">Código: </label>
-                          <app-modal-socio-negocio-sap [title]="'Transportistas'" [cardCode]="codAgencia" [cardType] = "'C,S'" [transType] = "'Y'" (eventoAceptar)="onToSelectedAgencia($event)"></app-modal-socio-negocio-sap>
-                        </div>
-                        <div [ngClass]="manTransportista2 === true ? 'col-12 md:col-4' : 'col-12 md:col-6'">
-                          <label class="label-custom" for="float-input-ruc-transportista2">RUC: </label>
-                          <div class="p-inputgroup">
-                            <input id="float-input-ruc-transportista2" type="text" placeholder="RUC" maxlength="15" size="50" formControlName="rucTransportista2" autocomplete="off" pInputText>
-                          </div>
-                        </div>
-                        <div [ngClass]="manTransportista2 === true ? 'col-12 md:col-4' : 'col-12 md:col-6'">
-                          <label class="label-custom" for="float-input-nom-transportista2">Razón social o nombre: </label>
-                          <div class="p-inputgroup">
-                            <input id="float-input-nom-transportista2" type="text" placeholder="Razón social o nombre" maxlength="100" size="50" formControlName="nomTransportista2" autocomplete="off" pInputText>
-                          </div>
-                        </div>
-                        <div class="col-12 md:col-12">
-                          <label class="label-custom" for="float-input-dir-transportista2">Dirección: </label>
-                          <div class="p-inputgroup">
-                            <textarea id="float-input-dir-transportista2" placeholder="Dirección" maxlength="100" rows="2" formControlName="dirTransportista2" pInputText></textarea>
-                          </div>
-                        </div>
                       </div>
                     </p-fieldset>
                   </div>

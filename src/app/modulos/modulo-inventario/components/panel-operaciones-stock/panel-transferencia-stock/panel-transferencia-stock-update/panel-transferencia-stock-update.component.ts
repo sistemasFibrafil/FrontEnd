@@ -702,9 +702,10 @@ export class PanelPanelTransferenciaStockUpdateComponent implements OnInit {
     this.modeloSave.jrnlMemo                  = this.modeloFormPie1.controls['jrnlMemo'].value;
     this.modeloSave.comments                  = this.modeloFormPie1.controls['comments'].value;
 
-    this.modeloSave.idUsuarioUpdate = this.userContextService.getIdUsuario();
-
-    this.modeloSave.linea = [];
+    this.modeloSave.codSede                   = this.userContextService.getIdUsuario();
+    this.modeloSave.isNotRestAlmacen          = this.userContextService.getIsNotRestAlmacen();
+    this.modeloSave.idUsuarioUpdate           = this.userContextService.getIdUsuario();
+    this.modeloSave.linea                     = [];
 
     for (let index = 0; index < this.lectura.length; index++) {
       if(this.lectura[index].itemCode !== '')

@@ -97,7 +97,7 @@
             <span class="p-column-title">Fecha de Producción</span> {{modelo.fecProduccion | date: 'dd/MM/yyyy'}}
           </td>
           <td class="custom-td-2">
-            <button [disabled]="buttonAcces.btnVizualizar" pButton icon="{{globalConstants.icoVizualizar}}" class="{{globalConstants.cStyleButtonSecondary}}" (click)="onToRowSelectView(modelo)"></button>
+            <button [disabled]="buttonAcces.btnVizualizar" pButton icon="{{globalConstants.icoVizualizar}}" class="{{globalConstants.cStyleButtonSuccess}}" (click)="onToRowSelectView(modelo)"></button>
           </td>
         </tr>
       </ng-template>

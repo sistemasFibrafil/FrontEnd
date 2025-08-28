@@ -186,7 +186,6 @@ export class UtilService {
   }
 
   onRedondearDecimalConCero(numero: number, decimales: number): string {
-
     // let numeroRegexp = new RegExp('\\d\\.(\\d){' + decimales + ',}');   // Expresion regular para numeros con un cierto numero de decimales o mas
     // if (numeroRegexp.test(numero)) {         // Ya que el numero tiene el numero de decimales requeridos o mas, se realiza el redondeo
     //     return Number(numero.toFixed(decimales));
@@ -205,7 +204,7 @@ export class UtilService {
     }
 
     if (decimals === 0) {
-      return(numeroArray[0].toString() + '.00');
+      return(numeroArray[0].toString() + '.000');
     }
 
     if (decimals === 1) {

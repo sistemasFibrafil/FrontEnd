@@ -59,7 +59,7 @@ export class PageInicialComponent implements OnInit {
     private facturaVentaService: FacturaVentaService) { }
 
   ngOnInit(): void {
-    //this.onListar();
+    this.onListar();
   }
 
   onListar() {

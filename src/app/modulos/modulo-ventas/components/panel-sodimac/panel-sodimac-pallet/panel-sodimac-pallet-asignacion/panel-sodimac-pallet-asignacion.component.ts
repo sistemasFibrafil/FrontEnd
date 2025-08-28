@@ -91,7 +91,7 @@ export class PanelSodimacPalletAsignacionComponent implements OnInit {
   onBuildColumn() {
     this.columnas =
     [
-      { field: 'line',                header: '#' },
+      { field: 'line2',               header: '#' },
       { field: 'sku',                 header: 'Sku' },
       { field: 'dscription',          header: 'Descripción' },
       { field: 'dscriptionLarga',     header: 'Descripción larga' },
@@ -102,7 +102,7 @@ export class PanelSodimacPalletAsignacionComponent implements OnInit {
 
     this.columnasModal =
     [
-      { field: 'line',                header: '#' },
+      { field: 'line2',               header: '#' },
       { field: 'sku',                 header: 'Sku' },
       { field: 'dscriptionLarga',     header: 'Descripción larga' },
       { field: 'nomLocal',            header: 'Local' },
@@ -218,7 +218,7 @@ export class PanelSodimacPalletAsignacionComponent implements OnInit {
       this.modeloSave.item.push
         ({
           id            : this.detail[index].id,
-          line1          : this.detail[index].line1,
+          line2          : this.detail[index].line2,
           numLocal      : this.detail[index].numLocal,
         });
     }

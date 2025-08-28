@@ -319,7 +319,7 @@ export class GlobalsConstantsForm {
         this.msgInfoDetail = 'Se informo con Éxito...!!!';
 
         // Numero de Filas
-        this.sizePage = 20;
+        this.sizePage = 10;
         this.sizePageModal = 10;
     }
 }

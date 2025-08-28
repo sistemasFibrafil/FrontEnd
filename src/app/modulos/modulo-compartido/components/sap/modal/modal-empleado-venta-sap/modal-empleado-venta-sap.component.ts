@@ -5,7 +5,7 @@ import { GlobalsConstantsForm } from 'src/app/constants/globals-constants-form';
 
 import { IEmpleadoVentaSap } from 'src/app/modulos/modulo-gestion/interfaces/sap/definiciones/general/empleado-venta.interface';
 import { FilterRequestModel } from 'src/app/models/filter-request.model';
-import { EmpleadoVentaSapService } from 'src/app/modulos/modulo-gestion/services/sap/definiciones/general/empleado-venta-sap.service';
+import { SalesEmployeeSapService } from 'src/app/modulos/modulo-gestion/services/sap/definiciones/general/empleado-venta-sap.service';
 
 
 
@@ -37,7 +37,7 @@ export class ModalEmpleadoVentaSapComponent implements OnInit, OnChanges {
   constructor
   (
     private readonly fb: FormBuilder,
-    private empleadoVentaSapService: EmpleadoVentaSapService
+    private SalesEmployeeSapService: SalesEmployeeSapService
   ) { }
 
   ngOnChanges(changes: SimpleChanges): void{
@@ -96,7 +96,7 @@ export class ModalEmpleadoVentaSapComponent implements OnInit, OnChanges {
     this.isDisplay = true;
     this.list = [];
     this.getParams();
-    this.empleadoVentaSapService.getListByFiltro(this.params)
+    this.SalesEmployeeSapService.getListByFiltro(this.params)
     .subscribe({next:(data: IEmpleadoVentaSap[]) =>{
         this.isDisplay = false;
         this.list = data;
@@ -110,7 +110,7 @@ export class ModalEmpleadoVentaSapComponent implements OnInit, OnChanges {
   }
 
   getByCode(slpCode: number) {
-    this.empleadoVentaSapService.getByCode(slpCode)
+    this.SalesEmployeeSapService.getByCode(slpCode)
     .subscribe({next:(value: IEmpleadoVentaSap) =>{
         this.modeloFormVisor.patchValue({
           'slpName': value.slpName

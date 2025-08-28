@@ -243,8 +243,13 @@ export class PanelSodimacOrdenVentaUpdateComponent implements OnInit {
   }
 
   onToSave() {
-    this.isSaving = true;
+    //this.isSaving = true;
     if(!this.onToValidatedSave()) return;
+
+    // Colomos false a todos
+    this.detalle.forEach(linea => {
+      linea.isOriente = false;
+    });
 
     // Colomos true a los registros seleccionados
     for (let linea1 of this.detalleSelected) {
@@ -253,14 +258,6 @@ export class PanelSodimacOrdenVentaUpdateComponent implements OnInit {
         {
           linea2.isOriente = true;
         }
-      });
-    }
-
-    // Si no hay registro seleccionado, todos le volvemos falso
-    if(this.detalleSelected.length === 0)
-    {
-      this.detalle.forEach(linea => {
-        linea.isOriente = false;
       });
     }
 
@@ -273,8 +270,8 @@ export class PanelSodimacOrdenVentaUpdateComponent implements OnInit {
     for (let index = 0; index < this.detalle.length; index++) {
       this.modeloSave.item.push
       ({
-        id                  : 0,
-        line2               : this.detalle[index].line2,
+        id                  : this.detalle[index].id,
+        line1               : this.detalle[index].line1,
         isOriente           : this.detalle[index].isOriente
       });
     }

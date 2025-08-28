@@ -8,13 +8,11 @@ import { LanguageService } from 'src/app/services/language.service';
 import { SwaCustomService } from 'src/app/services/swa-custom.service';
 import { UserContextService } from 'src/app/services/user-context.service';
 
-import { ITransferenciaStock } from 'src/app/modulos/modulo-inventario/interfaces/web/transferencia-stock.interface';
 import { TransferenciaStockCreateModel } from 'src/app/modulos/modulo-inventario/models/web/transferencia-stock.model';
 import { ILecturaCopyToTransferencia, ILecturaCopyToTransferenciaDetalle1, ILecturaCopyToTransferenciaDetalle2 } from 'src/app/modulos/modulo-inventario/interfaces/web/lectura.inteface';
 import { LecturaService } from 'src/app/modulos/modulo-inventario/services/web/lectura.service';
 import { TransferenciaStockService } from 'src/app/modulos/modulo-inventario/services/web/transferencia-stock.service';
 import { SerieNumeracionSapService } from 'src/app/modulos/modulo-gestion/services/sap/inicializacion-sistema/serie-numeracion-sap.service';
-import { CifrarDataService } from 'src/app/services/cifrar-data.service';
 
 
 @Component({
@@ -231,7 +229,6 @@ export class PanelPanelTransferenciaStockCreateComponent implements OnInit {
   }
 
   onSelectedItem(modelo: any) {
-    debugger
     this.detalleSelected = modelo;
     if(this.detalleSelected.itemCode !== ''){
       this.opciones.find(x => x.label == "Borrar línea").visible = true;
@@ -364,7 +361,6 @@ export class PanelPanelTransferenciaStockCreateComponent implements OnInit {
   }
 
   onSelectedArticulo(value: any) {
-
     this.detalleCopy[this.indexArticulo].itemCode = value.itemCode;
     this.detalleCopy[this.indexArticulo].dscription = value.itemName;
     if (this.modeloFormCab3.controls['whsCodeOrigen'].value) {
@@ -410,7 +406,21 @@ export class PanelPanelTransferenciaStockCreateComponent implements OnInit {
   }
 
   onSelectedAlmacenOrigenItem(value: any) {
+    let baseEntry : number = this.detalleCopy[this.indexAlmacenDestino].baseEntry;
+    let baseLine  : number = this.detalleCopy[this.indexAlmacenDestino].baseLine;
+
     this.detalleCopy[this.indexAlmacenOrigen].fromWhsCod = value.whsCode;
+
+    if(this.lecturaCopy.length > 0)
+    {
+      this.lecturaCopy.forEach(x => {
+        if(x.baseEntry === baseEntry && x.baseLine === baseLine)
+        {
+          x.fromWhsCod = value.whsCode;
+        }
+      });
+    }
+
     this.isVisualizarAlmacenOrigen = !this.isVisualizarAlmacenOrigen;
   }
 
@@ -426,7 +436,21 @@ export class PanelPanelTransferenciaStockCreateComponent implements OnInit {
   }
 
   onSelectedAlmacenDestinoItem(value: any) {
+    let baseEntry : number = this.detalleCopy[this.indexAlmacenDestino].baseEntry;
+    let baseLine  : number = this.detalleCopy[this.indexAlmacenDestino].baseLine;
+
     this.detalleCopy[this.indexAlmacenDestino].whsCode = value.whsCode;
+
+    if(this.lecturaCopy.length > 0)
+    {
+      this.lecturaCopy.forEach(x => {
+        if(x.baseEntry === baseEntry && x.baseLine === baseLine)
+        {
+          x.whsCode = value.whsCode;
+        }
+      });
+    }
+
     this.isVisualizarAlmacenDestino = !this.isVisualizarAlmacenDestino;
   }
 
@@ -447,8 +471,8 @@ export class PanelPanelTransferenciaStockCreateComponent implements OnInit {
   }
 
   onSelectedTipoOperacionItem(value: any) {
-    let baseEntry: number = this.detalleCopy[this.indexTipoOperacion].baseEntry;
-    let baseLine: number = this.detalleCopy[this.indexTipoOperacion].baseLine;
+    let baseEntry : number = this.detalleCopy[this.indexTipoOperacion].baseEntry;
+    let baseLine  : number = this.detalleCopy[this.indexTipoOperacion].baseLine;
 
     this.detalleCopy[this.indexTipoOperacion].codTipOperacion = value.code;
     this.detalleCopy[this.indexTipoOperacion].nomTipOperacion = value.name;
@@ -664,7 +688,6 @@ export class PanelPanelTransferenciaStockCreateComponent implements OnInit {
 
   //#region <<< Save >>>
   onValidatedSave(){
-    debugger
     let reg: number = 0;
     const fromWhsCode = this.modeloFormCab3.controls['whsCodeOrigen'].value;
     const toWhsCode = this.modeloFormCab3.controls['whsCodeDestino'].value;
@@ -768,8 +791,11 @@ export class PanelPanelTransferenciaStockCreateComponent implements OnInit {
     this.modeloSave.totKilo                   = this.modeloFormPie1.controls['totKilo'].value;
     this.modeloSave.jrnlMemo                  = this.modeloFormPie1.controls['jrnlMemo'].value;
     this.modeloSave.comments                  = this.modeloFormPie1.controls['comments'].value;
-    this.modeloSave.idUsuarioCreate = this.userContextService.getIdUsuario();
-    this.modeloSave.linea = [];
+
+    this.modeloSave.codSede                   = this.userContextService.getIdUsuario();
+    this.modeloSave.isNotRestAlmacen          = this.userContextService.getIsNotRestAlmacen();
+    this.modeloSave.idUsuarioCreate           = this.userContextService.getIdUsuario();
+    this.modeloSave.linea                     = [];
 
     for (let index = 0; index < this.lecturaCopy.length; index++) {
       if(this.lecturaCopy[index].itemCode !== '')
@@ -797,6 +823,7 @@ export class PanelPanelTransferenciaStockCreateComponent implements OnInit {
         });
       }
 
+      console.log("CREATE :", this.lecturaCopy);
       console.log("CREATE :", this.modeloSave);
     }
 

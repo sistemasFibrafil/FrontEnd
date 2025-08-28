@@ -9,7 +9,7 @@ import { LanguageService } from 'src/app/services/language.service';
 import { SwaCustomService } from 'src/app/services/swa-custom.service';
 import { UserContextService } from 'src/app/services/user-context.service';
 
-import { ISolicitudTraslado, ISolicitudTrasladoDetalle } from 'src/app/modulos/modulo-inventario/interfaces/web/solicitud-traslado.interface';
+import { ISolicitudTrasladoDetalle } from 'src/app/modulos/modulo-inventario/interfaces/web/solicitud-traslado.interface';
 import { SolicitudTrasladoCreateModel } from 'src/app/modulos/modulo-inventario/models/web/solicitud-traslado.model';
 import { SolicitudTrasladoService } from 'src/app/modulos/modulo-inventario/services/web/solicitud-traslado.service';
 
@@ -24,68 +24,59 @@ interface DocStatus {
   styleUrls: ['./panel-solicitud-traslado-create.component.css']
 })
 export class PanelSolicitudTrasladoCreateComponent implements OnInit {
-
   // Titulo del componente
-  titulo = 'Solicitud de Traslado';
+  titulo                        = 'Solicitud de Traslado';
 
-  modeloFormCab1: FormGroup;
-  modeloFormCab2: FormGroup;
-  modeloFormCab3: FormGroup;
-  modeloFormOtr: FormGroup;
-  modeloFormPie1: FormGroup;
-  globalConstants: GlobalsConstantsForm = new GlobalsConstantsForm();
+  modeloFormCab1                : FormGroup;
+  modeloFormCab2                : FormGroup;
+  modeloFormCab3                : FormGroup;
+  modeloFormOtr                 : FormGroup;
+  modeloFormPie1                : FormGroup;
+  globalConstants               : GlobalsConstantsForm = new GlobalsConstantsForm();
 
-  jrnlMemo: string = 'Solicitud de traslado - '
-  docStatus: DocStatus[];
-  docStatusList: SelectItem[];
-  modeloSave: SolicitudTrasladoCreateModel = new SolicitudTrasladoCreateModel();
-
+  jrnlMemo                      : string = 'Solicitud de traslado - '
   // MODAL: Progreso
-  isSaving: boolean = false;
-  isDisplay: boolean = false;
-
+  isSaving                      : boolean = false;
+  isDisplay                     : boolean = false;
   // MODAL: CLiente
-  cardCode: string = '';
-  cntctCode: number = 0;
-
+  cardCode                      : string = '';
+  cntctCode                     : number = 0;
   // MODAL: Almacen
-  whsCodeOrigen: string = '';
-  whsCodeDestino: string = '';
-  itemCodeAlmacen: string = '';
-  demandanteAlmacen: string = 'N';
-  inactiveAlmacen: string = 'N';
-
+  whsCodeOrigen                 : string = '';
+  whsCodeDestino                : string = '';
+  itemCodeAlmacen               : string = '';
+  demandanteAlmacen             : string = 'N';
+  inactiveAlmacen               : string = 'N';
   // MODAL: Tipo de traslado
-  codTipTraslado: string = '';
-
+  codTipTraslado                : string = '';
   // MODAL: Motivo de traslado
-  codMotTraslado: string = '';
-
+  codMotTraslado                : string = '';
   // MODAL: Tipo de salida
-  codTipSalida: string = '';
+  codTipSalida                  : string = '';
+  // MODAL: Empleado de ventas
+  slpCode                       : number = 0;
 
   // DETALLE
-  columnas: any[];
-  opciones: any = [];
-  detalle: ISolicitudTrasladoDetalle[] = [];
-  detalleSelected: ISolicitudTrasladoDetalle;
+  columnas                      : any[];
+  opciones                      : any[];
 
   // MODAL: Artículo
-  itemCode: string = '';
-  indexArticulo: number = 0;
-  isVisualizarArticulo: boolean = false;
-
+  itemCode                      : string = '';
+  indexArticulo                 : number = 0;
+  isVisualizarArticulo          : boolean = false;
   // MODAL: Almacen - Item
-  indexAlmacenOrigen: number = 0;
-  indexAlmacenDestino: number = 0;
-  inactiveAlmacenItem: string = 'N';
-  demandanteAlmacenItem: string = 'Y';
-  isVisualizarAlmacenOrigen: boolean = false;
-  isVisualizarAlmacenDestino: boolean = false;
+  indexAlmacenOrigen            : number = 0;
+  indexAlmacenDestino           : number = 0;
+  inactiveAlmacenItem           : string = 'N';
+  demandanteAlmacenItem         : string = 'Y';
+  isVisualizarAlmacenOrigen     : boolean = false;
+  isVisualizarAlmacenDestino    : boolean = false;
 
-  // MODAL: Empleado de ventas
-  slpCode: number = 0;
-
+  docStatus                     : DocStatus[];
+  docStatusList                 : SelectItem[];
+  detalle                       : ISolicitudTrasladoDetalle[] = [];
+  detalleSelected               : ISolicitudTrasladoDetalle;
+  modeloSave                    : SolicitudTrasladoCreateModel = new SolicitudTrasladoCreateModel();
 
   constructor
   (
@@ -326,6 +317,7 @@ export class PanelSolicitudTrasladoCreateComponent implements OnInit {
   {
     this.isVisualizarAlmacenOrigen = !this.isVisualizarAlmacenOrigen;
   }
+
   onClickCloseAlmacenDestino()
   {
     this.isVisualizarAlmacenDestino = !this.isVisualizarAlmacenDestino;
@@ -426,39 +418,39 @@ export class PanelSolicitudTrasladoCreateComponent implements OnInit {
   save() {
     this.isSaving = true;
     if(!this.onValidatedSave()) return;
-    debugger
 
     // CAB 02: SOCIO NEGOCIO
-    this.modeloSave.cardCode        = this.modeloFormCab1.controls['cardCode'].value;
-    this.modeloSave.cardName        = this.modeloFormCab1.controls['cardName'].value;
+    this.modeloSave.cardCode          = this.modeloFormCab1.controls['cardCode'].value;
+    this.modeloSave.cardName          = this.modeloFormCab1.controls['cardName'].value;
     if (this.modeloFormCab1.controls['cntctCode'].value)
     {
-      this.modeloSave.cntctCode     = this.modeloFormCab1.controls['cntctCode'].value;
+      this.modeloSave.cntctCode       = this.modeloFormCab1.controls['cntctCode'].value;
     }
-    this.modeloSave.address         = this.modeloFormCab1.controls['address'].value;
+    this.modeloSave.address           = this.modeloFormCab1.controls['address'].value;
 
     // CAB 02: SOLICITUD DE TRASLADO
-    this.modeloSave.docDate         = new Date(this.modeloFormCab2.controls['docDate'].value);
-    this.modeloSave.docDueDate      = new Date(this.modeloFormCab2.controls['docDueDate'].value);
-    this.modeloSave.taxDate         = new Date(this.modeloFormCab2.controls['taxDate'].value);
-    this.modeloSave.read            = this.modeloFormCab2.controls['read'].value === true? 'Y' : 'N';
+    this.modeloSave.docDate           = new Date(this.modeloFormCab2.controls['docDate'].value);
+    this.modeloSave.docDueDate        = new Date(this.modeloFormCab2.controls['docDueDate'].value);
+    this.modeloSave.taxDate           = new Date(this.modeloFormCab2.controls['taxDate'].value);
+    this.modeloSave.read              = this.modeloFormCab2.controls['read'].value === true? 'Y' : 'N';
 
     // CAB 03: SOLICITUD DE TRASLADO
-    this.modeloSave.filler          = this.modeloFormCab3.controls['whsCodeOrigen'].value;
-    this.modeloSave.toWhsCode       = this.modeloFormCab3.controls['whsCodeDestino'].value;
+    this.modeloSave.filler            = this.modeloFormCab3.controls['whsCodeOrigen'].value;
+    this.modeloSave.toWhsCode         = this.modeloFormCab3.controls['whsCodeDestino'].value;
     // OTROS
-    this.modeloSave.codTipTraslado  = this.modeloFormOtr.controls['codTipTraslado'].value;
-    this.modeloSave.codMotTraslado  = this.modeloFormOtr.controls['codMotTraslado'].value;
-    this.modeloSave.codTipSalida    = this.modeloFormOtr.controls['codTipSalida'].value;
+    this.modeloSave.codTipTraslado    = this.modeloFormOtr.controls['codTipTraslado'].value;
+    this.modeloSave.codMotTraslado    = this.modeloFormOtr.controls['codMotTraslado'].value;
+    this.modeloSave.codTipSalida      = this.modeloFormOtr.controls['codTipSalida'].value;
 
     // PIE 01: SOLICITUD DE TRASLADO
-    this.modeloSave.slpCode         = this.modeloFormPie1.controls['slpCode'].value;
-    this.modeloSave.jrnlMemo        = this.modeloFormPie1.controls['jrnlMemo'].value;
-    this.modeloSave.comments        = this.modeloFormPie1.controls['comments'].value;
+    this.modeloSave.slpCode           = this.modeloFormPie1.controls['slpCode'].value;
+    this.modeloSave.jrnlMemo          = this.modeloFormPie1.controls['jrnlMemo'].value;
+    this.modeloSave.comments          = this.modeloFormPie1.controls['comments'].value;
 
-    this.modeloSave.idUsuarioCreate = this.userContextService.getIdUsuario();
-
-    this.modeloSave.linea = [];
+    this.modeloSave.codSede           = this.userContextService.getCodSede();
+    this.modeloSave.isNotRestAlmacen  = this.userContextService.getIsNotRestAlmacen();
+    this.modeloSave.idUsuarioCreate   = this.userContextService.getIdUsuario();
+    this.modeloSave.linea             = [];
 
     for (let index = 0; index < this.detalle.length; index++) {
       if(this.detalle[index].itemCode !== '')

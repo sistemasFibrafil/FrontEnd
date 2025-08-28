@@ -1,7 +1,7 @@
 <form [formGroup]="modeloFormVisor">
   <div class="p-inputgroup">
     <input id="float-input-itemcode" type="text" placeholder="Código de artículo" maxlength="50" size="100" formControlName="itemCode" autocomplete="off" pInputText>
-    <button pButton type="button" icon="{{globalConstants.icoBuscar}}" (click)="isVisualizar = true"></button>
+    <button pButton type="button" icon="{{globalConstants.icoBuscar}}" [disabled]="isHabilitarButton" (click)="isVisualizar = true"></button>
   </div>
 </form>
 <p-dialog header="Artículo" [(visible)]="isVisualizar" [modal]="true" [style]="{width: '50vw'}" [maximizable]="true">

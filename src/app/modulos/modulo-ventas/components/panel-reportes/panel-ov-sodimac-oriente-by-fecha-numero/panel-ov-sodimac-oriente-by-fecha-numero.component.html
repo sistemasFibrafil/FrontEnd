@@ -11,7 +11,7 @@
           <div class="col-12 md:col-2">
             <p-calendar formControlName="dat2" placeholder="Seleccionar fecha final" [showButtonBar]="true" [locale]="lenguageService.es" dateFormat="dd/mm/yy" [showIcon]="true"></p-calendar>
           </div>
-          <div class="col-12 md:col-3">
+          <div class="col-12 md:col-8">
             <input id="float-input-text1" type="text" placeholder="Buscar por número o nombre de local" maxlength="100" size="50" pInputText formControlName="text1" autocomplete="off" (keyup.enter)="onToBuscar()">
           </div>
         </div>
@@ -60,7 +60,7 @@
         <ng-template pTemplate="body" let-modelo>
           <tr class="p-selectable-row">
             <td class="custom-td-5">
-              <span class="p-column-title">Número OC</span> {{modelo.numAtCard}}
+              <span class="p-column-title">Número OC</span> {{modelo.numOrdenCompra}}
             </td>
             <td class="custom-td-5">
               <span class="p-column-title">Fecha esperada</span> {{modelo.taxDate | date: 'dd/MM/yyyy'}}

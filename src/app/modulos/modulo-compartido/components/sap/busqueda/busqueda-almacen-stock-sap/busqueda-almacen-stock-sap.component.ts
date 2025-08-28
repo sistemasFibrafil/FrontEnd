@@ -51,7 +51,7 @@ export class BusquedaAlmacenStockSapComponent implements OnInit {
   onListar() {
     this.isDisplay = true;
     this.lista = [];
-    const params: any = { code1: this.whsCode, code2: this.itemCode };
+    const params: any = { cod1: this.whsCode, cod2: this.itemCode };
     this.almacenService.getListByWhsCodeAndItemCode(params)
     .subscribe({next:(data: IArticuloAlmacenSap[]) =>{
         this.isDisplay = false;

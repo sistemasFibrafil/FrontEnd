@@ -6,7 +6,9 @@ export const environment = {
 
 
   // DESARROLLO
-  // url_api_fib : 'http://192.168.1.7:8080/BackEnd/api/',
+  //url_api_fib : 'http://192.168.1.13/BackEndTest/api/',
+
+  //url_api_fib : 'http://192.168.1.7:8080/BackEnd/api/',
   // url_api_seg : 'http://192.168.1.7:8080/SeguridadBackEnd/api/',
 
 

@@ -101,7 +101,7 @@ export class PanelSodimacOrdenVentaListComponent implements OnInit {
 
   opcionesTabla() {
     this.opciones = [
-      { label: 'Editar',      icon: 'pi pi-eye',            command: () => { this.onClickEdit() } },
+      { label: 'Editar',      icon: 'pi pi-pencil',         command: () => { this.onClickEdit() } },
       { label: 'Visualizar',  icon: 'pi pi-eye',            command: () => { this.onClickView() } },
       { label: 'Eliminar',    icon: 'pi pi-trash',          command: () => { this.onClickDelete() } },
     ];

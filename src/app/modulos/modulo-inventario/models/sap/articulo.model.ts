@@ -55,4 +55,22 @@ export class ArticuloSapForSodimacBySkuItemModel {
 }
 
 
+export class MovimientoStokByFechaSedeFindModel {
+  startDate                      : Date;
+  endDate                        : Date;
+  location                       : string;
+  typeMovement                   : string;
+  customer                       : string;
+  item                           : string;
+
+  constructor(){
+      this.startDate            = null;
+      this.endDate              = null;
+      this.location             = '';
+      this.typeMovement         = '';
+      this.customer             = '';
+      this.item                 = '';
+  }
+}
+
 

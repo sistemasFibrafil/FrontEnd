@@ -1,6 +1,6 @@
 import { Router } from '@angular/router';
 import { SelectItem } from 'primeng/api';
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { HttpEventType } from '@angular/common/http';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ButtonAcces } from 'src/app/models/acceso-button.model';
@@ -15,7 +15,6 @@ import { FilterRequestModel } from 'src/app/models/filter-request.model';
 import { ParamCreateTransferenciaModel } from 'src/app/modulos/modulo-inventario/models/web/solicitud-traslado.model';
 import { SolicitudTrasladoService } from 'src/app/modulos/modulo-inventario/services/web/solicitud-traslado.service';
 import { SolicitudTrasladoSapService } from 'src/app/modulos/modulo-inventario/services/sap/solicitud-traslado-sap.Service';
-import { CifrarDataService } from 'src/app/services/cifrar-data.service';
 
 interface DocStatus {
   statusCode  : string,
@@ -44,7 +43,7 @@ export class PanelSolicitdTraladoListComponent implements OnInit {
   isDisplayGenerandoVisor: boolean = false;
 
   columnas: any[];
-  opciones: any = [];
+  opciones: any[];
 
   modeloDelete: ISolicitudTraslado;
   modeloSelected: ISolicitudTraslado;
@@ -90,6 +89,7 @@ export class PanelSolicitdTraladoListComponent implements OnInit {
 
     this.buttonAcces = this.accesoOpcionesService.getObtieneOpciones('app-inv-panel-solicitud-traslado-list');
   }
+
 
   onBuildColumn() {
     this.columnas = [
@@ -281,7 +281,6 @@ export class PanelSolicitdTraladoListComponent implements OnInit {
   {
     this.router.navigate(['/main/modulo-inv/panel-transferencia-stock-create', JSON.stringify(params)]);
   }
-
 
   onClickVisualizar(){
     this.router.navigate(['/main/modulo-inv/panel-solicitud-traslado-view', this.modeloSelected.id]);

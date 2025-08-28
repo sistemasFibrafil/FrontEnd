@@ -101,6 +101,7 @@ export class PersonaUpdateComponent implements OnInit, OnDestroy {
         'numeroDocumento' : new FormControl('', Validators.compose([Validators.required])),
         'numeroTelefono' : new FormControl(''),
         'sede' : new FormControl(null),
+        'isNotRestAlmacen' : new FormControl({value: false, disabled: false}),
         'flgEstado' : new FormControl(true, Validators.compose([Validators.required])),
         'usuario' : new FormControl({value: '', disabled: true}, Validators.compose([Validators.required, Validators.maxLength(20), Validators.minLength(2)])),
         'password' : new FormControl('', Validators.compose([Validators.maxLength(15), Validators.minLength(6)])),
@@ -143,6 +144,7 @@ export class PersonaUpdateComponent implements OnInit, OnDestroy {
       this.modeloForm.controls['numeroDocumento'].setValue(this.modelo.nroDocumento);
       this.modeloForm.controls['numeroTelefono'].setValue(this.modelo.nroTelefono);
       this.modeloForm.controls['sede'].setValue({ label: this.modelo.nomSede, value: this.modelo.codSede });
+      this.modeloForm.controls['isNotRestAlmacen'].setValue(this.modelo.isNotRestAlmacen);
       this.modeloForm.controls['flgEstado'].setValue(this.modelo.flgActivo);
       this.modeloForm.controls['usuario'].setValue(this.modelo.entidadUsuario.usuario);
       this.modeloForm.controls['password'].setValue(this.cifrarDataService.decrypt(this.modelo.entidadUsuario.claveOrigen));
@@ -259,6 +261,7 @@ export class PersonaUpdateComponent implements OnInit, OnDestroy {
       let itemSede = this.modeloForm.controls['sede'].value;
       this.modelo.codSede = itemSede.value;
     }
+    this.modelo.isNotRestAlmacen = this.modeloForm.controls['isNotRestAlmacen'].value;
     this.modelo.flgActivo = this.modeloForm.controls['flgEstado'].value;
     this.modelo.entidadUsuario.imagen = this.modeloForm.controls['foto'].value;
     this.modelo.entidadUsuario.usuario = this.utilService.convertirMayuscula(this.modeloForm.controls['usuario'].value);

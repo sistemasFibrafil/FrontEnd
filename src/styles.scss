@@ -1,23 +1,18 @@
 /* You can add global styles to this file, and also import other style files */
-
 $gutter: 1rem; //for primeflex grid system
 
 /* Layout */
-
 @import "assets/layout/styles/layout/layout.scss";
 
 /* PrimeNG */
-
 @import "../node_modules/primeng/resources/primeng.min.css";
 @import "../node_modules/primeflex/primeflex.scss";
 @import "../node_modules/primeicons/primeicons.css";
 
 /* Code Highlight */
-
 @import "../node_modules/prismjs/themes/prism-coy.css";
 
 /* Quill Text Editor for p-editor */
-
 @import "../node_modules/quill/dist/quill.core.css";
 @import "../node_modules/quill/dist/quill.snow.css";
 .row-new-edit {
@@ -31,9 +26,74 @@ $gutter: 1rem; //for primeflex grid system
 .custom-header {
     text-align: center!important;
 }
+.custom-header-1 {
+  text-align: center!important;
+  width: 1em!important;
+}
+.custom-header-2 {
+  text-align: center!important;
+  width: 2em!important;
+}
+.custom-header-4 {
+  text-align: center!important;
+  width: 4em!important;
+}
+.custom-header-6 {
+  text-align: center!important;
+  width: 6em!important;
+}
+.custom-header-8 {
+  text-align: center!important;
+  width: 8em!important;
+}
+.custom-header-10 {
+  text-align: center!important;
+  width: 10em!important;
+}
+.custom-header-12 {
+  text-align: center!important;
+  width: 12em!important;
+}
+.custom-header-16 {
+  text-align: center!important;
+  width: 16em!important;
+}
+.custom-header-18 {
+  text-align: center!important;
+  width: 18em!important;
+}
+.custom-header-20 {
+  text-align: center!important;
+  width: 20em!important;
+}
+.custom-header-25 {
+  text-align: center!important;
+  width: 25em!important;
+}
+.custom-header-30 {
+  text-align: center!important;
+  width: 30em!important;
+}
+.custom-header-35 {
+  text-align: center!important;
+  width: 35em!important;
+}
+.custom-header-40 {
+  text-align: center!important;
+  width: 40em!important;
+}
+.custom-header-45 {
+  text-align: center!important;
+  width: 45em!important;
+}
+.custom-header-50 {
+  text-align: center!important;
+  width: 50em!important;
+}
 
 .row-total {
     background-color: var(--primary-100) !important;
+    text-align: right!important;
     font-weight: bold !important;
 }
 
@@ -43,80 +103,115 @@ $gutter: 1rem; //for primeflex grid system
 }
 
 .custom-td-1 {
-    text-align: center!important;
+  text-align: left!important;
+  width: 1em!important;
+}
+.custom-td-2 {
+    text-align: left!important;
     width: 2em!important;
 }
-
-.custom-td-2 {
-    text-align: center !important;
+.custom-td-3 {
+    text-align: left !important;
+    width: 3em !important;
+}
+.custom-td-4 {
+    text-align: left !important;
     width: 4em !important;
 }
-
-.custom-td-3 {
-    text-align: center!important;
+.custom-td-5 {
+    text-align: left !important;
+    width: 5em !important;
+}
+.custom-td-6 {
+    text-align: left!important;
     width: 6em!important;
 }
-
-.custom-td-4 {
-    text-align: center!important;
+.custom-td-8 {
+    text-align: left!important;
     width: 8em!important;
 }
-
-.custom-td-5 {
-    text-align: center!important;
-    width: 10em!important;
+.custom-td-9 {
+    text-align: left!important;
+    width: 9em!important;
 }
-
-.custom-td-5-left {
+.custom-td-10 {
     text-align: left!important;
     width: 10em!important;
 }
-
-.custom-td-6 {
-    text-align: center!important;
-    width: 12em!important;
-}
-
-.custom-td-6-left {
+.custom-td-12 {
     text-align: left!important;
     width: 12em!important;
 }
-
-.custom-td-7 {
-  text-align: center!important;
+.custom-td-14 {
+  text-align: left!important;
   width: 14em!important;
 }
-
-.custom-td-8 {
-  text-align: center!important;
+.custom-td-16 {
+  text-align: left!important;
   width: 16em!important;
 }
-
-.custom-td-10 {
-  text-align: center!important;
+.custom-td-17 {
+  text-align: left!important;
+    width: 17em;
+}
+.custom-td-18 {
+  text-align: left!important;
     width: 18em;
+}
+.custom-td-20 {
+  text-align: left!important;
+  width: 20em;
+}
+.custom-td-22 {
+  text-align: left!important;
+  width: 22em;
+}
+.custom-td-24 {
+  text-align: left!important;
+  width: 24em;
+}
+.custom-td-26 {
+  text-align: left!important;
+  width: 26em;
+}
+.custom-td-28 {
+  text-align: left!important;
+  width: 28em;
+}
+.custom-td-30 {
+  text-align: left!important;
+  width: 30em;
 }
 
 .custom-td-10-left {
   text-align: left!important;
+  width: 10em!important;
+}
+.custom-td-12-left {
+    text-align: left!important;
+    width: 12em!important;
+}
+.custom-td-18-left {
+  text-align: left!important;
     width: 18em;
 }
-
-.custom-td-15 {
-  text-align: center!important;
-  width: 20em;
-}
-
-.custom-td-15-left {
+.custom-td-20-left {
   text-align: left!important;
     width: 20em;
+}
+.custom-td-25-left {
+  text-align: left!important;
+    width: 25em;
+}
+.custom-td-30-left {
+  text-align: left!important;
+    width: 30em;
 }
 
 .custom-td-fecha {
     text-align: center!important;
     width: 10em!important;
 }
-
 .custom-td-fecha-larga {
     text-align: center!important;
     width: 12em!important;
@@ -159,4 +254,3 @@ table {
     @include label-estado();
   }
 }
-

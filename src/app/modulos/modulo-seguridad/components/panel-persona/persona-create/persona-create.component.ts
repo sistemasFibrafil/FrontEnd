@@ -93,6 +93,7 @@ export class PersonaCreateComponent implements OnInit, OnDestroy {
         'numeroTelefono' : new FormControl(''),
         'sede' : new FormControl(null),
         'flgEstado' : new FormControl({value: true, disabled: true}, Validators.compose([Validators.required])),
+        'isNotRestAlmacen' : new FormControl({value: false, disabled: false}),
         'usuario' : new FormControl('', Validators.compose([Validators.required, Validators.maxLength(20), Validators.minLength(2)])),
         'password' : new FormControl('', Validators.compose([Validators.maxLength(15), Validators.minLength(4)])),
         'email' : new FormControl('', Validators.compose([Validators.required, Validators.email])),
@@ -219,6 +220,7 @@ export class PersonaCreateComponent implements OnInit, OnDestroy {
       let itemSede = this.modeloForm.controls['sede'].value;
       this.modelo.codSede = itemSede.value;
     }
+    this.modelo.isNotRestAlmacen = this.modeloForm.controls['isNotRestAlmacen'].value;
     this.modelo.flgActivo = this.modeloForm.controls['flgEstado'].value;
 
     this.modelo.entidadUsuario.imagen = this.modeloForm.controls['foto'].value;

@@ -48,6 +48,7 @@ export interface IOrdenVentaSodimacByFiltro {
 export interface IOrdenVentaSodimacConsulta {
   id?                       : number;
   line1?                    : number;
+  line2?                    : number;
 
   docNum?                   : number;
   numOrdenCompra?           : string;

@@ -46,10 +46,11 @@
           [value]="detalle"
           [scrollable]="true"
           scrollDirection="both"
-          scrollHeight="550px"
+          scrollHeight="700px"
           [rowHover]="true"
           [responsive]="true"
           [autoLayout]="true"
+          selectionMode="single"
           [showCurrentPageReport]="true"
           styleClass="{{globalConstants.cStyleTableGridLines}}"
           currentPageReportTemplate="{{globalConstants.currentPageReportTemplate}}">
@@ -58,64 +59,91 @@
             <tr>
               <th style="width: 105px" pFrozenColumn></th>
               <th style="width: 250px" pSortableColumn="cardName" class="custom-header">
-                <p-sortIcon field="cardName"></p-sortIcon> Cliente
+                Cliente
+                <p-sortIcon field="cardName"></p-sortIcon>
+                <p-columnFilter type="text" field="cardName" display="menu" class="ml-auto"></p-columnFilter>
               </th>
               <th style="width: 160px" pSortableColumn="nomTipDocumento" class="custom-header">
-                <p-sortIcon field="nomTipDocumento"></p-sortIcon> Tipo de documento
+                Tipo de documento
+                <p-sortIcon field="nomTipDocumento"></p-sortIcon>
               </th>
-              <th style="width: 110px" pSortableColumn="docNum" class="custom-header">
-                <p-sortIcon field="docNum"></p-sortIcon> Número de pedido
+              <th style="width: 150px" pSortableColumn="docNum" class="custom-header">
+                Número de pedido
+                <p-sortIcon field="docNum"></p-sortIcon>
+                <p-columnFilter type="text" field="docNum" display="menu" class="ml-auto"></p-columnFilter>
               </th>
               <th style="width: 170px" pSortableColumn="docDate" class="custom-header">
-                <p-sortIcon field="docDate"></p-sortIcon> Fecha de contabilización
+                Fecha de contabilización
+                <p-sortIcon field="docDate"></p-sortIcon>
               </th>
               <th style="width: 250px" pSortableColumn="itemCode" class="custom-header">
-                <p-sortIcon field="itemCode"></p-sortIcon> Código de artículo
+                Código de artículo
+                <p-sortIcon field="itemCode"></p-sortIcon>
+                <p-columnFilter type="text" field="itemCode" display="menu" class="ml-auto"></p-columnFilter>
               </th>
               <th style="width: 350px" pSortableColumn="itemName" class="custom-header">
-                <p-sortIcon field="itemName"></p-sortIcon> Nombre de artículo
+                Nombre de artículo
+                <p-sortIcon field="itemName"></p-sortIcon>
+                <p-columnFilter type="text" field="itemName" display="menu" class="ml-auto"></p-columnFilter>
               </th>
               <th style="width: 150px" pSortableColumn="stock" class="custom-header">
-                <p-sortIcon field="stock"></p-sortIcon> Stock
+                Stock
+                <p-sortIcon field="stock"></p-sortIcon>
               </th>
               <th style="width: 150px" pSortableColumn="qtyEarring" class="custom-header">
-                <p-sortIcon field="qtyEarring"></p-sortIcon> Cantidad Pendiente
+                Cantidad Pendiente
+                <p-sortIcon field="qtyEarring"></p-sortIcon>
               </th>
               <th style="width: 150px" pSortableColumn="kgEarring" class="custom-header">
-                <p-sortIcon field="kgEarring"></p-sortIcon> Kg Pendiente
+                Kg Pendiente
+                <p-sortIcon field="kgEarring"></p-sortIcon>
               </th>
               <th style="width: 150px" pSortableColumn="price" class="custom-header">
-                <p-sortIcon field="price"></p-sortIcon> Precio
+                Precio
+                <p-sortIcon field="price"></p-sortIcon>
               </th>
               <th style="width: 150px" pSortableColumn="lineTotEarring" class="custom-header">
-                <p-sortIcon field="lineTotEarring"></p-sortIcon> Importe pendiente
+                Importe pendiente
+                <p-sortIcon field="lineTotEarring"></p-sortIcon>
               </th>
               <th style="width: 200px" pSortableColumn="slpName" class="custom-header">
-                <p-sortIcon field="slpName"></p-sortIcon> Vendedor
+                Vendedor
+                <p-sortIcon field="slpName"></p-sortIcon>
+                <p-columnFilter type="text" field="slpName" display="menu" class="ml-auto"></p-columnFilter>
               </th>
-              <th style="width: 100px" pSortableColumn="nomOriCliente" class="custom-header">
-                <p-sortIcon field="nomOriCliente"></p-sortIcon> Orgien de cliente
+              <th style="width: 150px" pSortableColumn="nomOriCliente" class="custom-header">
+                Origen de cliente
+                <p-sortIcon field="nomOriCliente"></p-sortIcon>
+                <p-columnFilter type="text" field="nomOriCliente" display="menu" class="ml-auto"></p-columnFilter>
               </th>
               <th style="width: 200px" pSortableColumn="nomLinNegocio" class="custom-header">
-                <p-sortIcon field="nomLinNegocio"></p-sortIcon> Línea de negocio
+                Línea de negocio
+                <p-sortIcon field="nomLinNegocio"></p-sortIcon>
+                <p-columnFilter type="text" field="nomLinNegocio" display="menu" class="ml-auto"></p-columnFilter>
               </th>
               <th style="width: 200px" pSortableColumn="nomGpoArticulo" class="custom-header">
-                <p-sortIcon field="nomGpoArticulo"></p-sortIcon> Grupo de artículo
+                Grupo de artículo
+                <p-sortIcon field="nomGpoArticulo"></p-sortIcon>
+                <p-columnFilter type="text" field="nomGpoArticulo" display="menu" class="ml-auto"></p-columnFilter>
+              </th>
+              <th style="width: 200px" pSortableColumn="nomGpoArticulo" class="custom-header">
+                Grupo de artículo
+                <p-sortIcon field="nomConPago"></p-sortIcon>
+                <p-columnFilter type="text" field="nomConPago" display="menu" class="ml-auto"></p-columnFilter>
               </th>
               <th style="width: 150px" pSortableColumn="fecEntFinal" class="custom-header">
-                <p-sortIcon field="fecEntFinal"></p-sortIcon> Fecha de entrega final
+                Fecha de entrega final
+                <p-sortIcon field="fecEntFinal"></p-sortIcon>
               </th>
               <th style="width: 150px" pSortableColumn="fecEntProdProceso" class="custom-header">
-                <p-sortIcon field="fecEntProdProceso"></p-sortIcon> Fecha de entrega de PP
-              </th>
-              <th style="width: 150px" pSortableColumn="total" class="custom-header">
-                <p-sortIcon field="total"></p-sortIcon> Total
+                Fecha de entrega de PP
+                <p-sortIcon field="fecEntProdProceso"></p-sortIcon>
               </th>
             </tr>
           </ng-template>
           <!-- body -->
           <ng-template pTemplate="body" let-modelo let-ri="rowIndex">
-            <tr>
+            <tr [pSelectableRow]="modelo">
               <td style="width: 105px" pFrozenColumn>
                 <p-splitButton icon="pi pi-cog" [model] = "opciones" (onDropdownClick) = "onSelectedItem(modelo)" appendTo = "body">
                 </p-splitButton>
@@ -126,7 +154,7 @@
               <td style="width: 160px">
                 <span class="p-column-title">Tipo de documento: </span> {{modelo.nomTipDocumento}}
               </td>
-              <td style="width: 110px">
+              <td style="width: 150px">
                 <span class="p-column-title">Número de pedido: </span> {{modelo.docNum}}
               </td>
               <td style="width: 170px">
@@ -172,7 +200,7 @@
               <td style="width: 200px; white-space: nowrap; text-overflow: ellipsis; overflow: hidden">
                 <span class="p-column-title">Vendedor: </span> {{modelo.slpName}}
               </td>
-              <td style="width: 100px">
+              <td style="width: 150px">
                 <span class="p-column-title">Origen de Cliente: </span> {{modelo.nomOriCliente}}
               </td>
               <td style="width: 200px">
@@ -180,6 +208,9 @@
               </td>
               <td style="width: 200px">
                 <span class="p-column-title">Grupo de artículo: </span> {{modelo.nomGpoArticulo}}
+              </td>
+              <td style="width: 200px">
+                <span class="p-column-title">Condición de Pago: </span> {{modelo.nomConPago}}
               </td>
               <td style="width: 150px" pEditableColumn>
                 <span class="p-column-title">Fecha de entrega final: </span>
@@ -200,17 +231,6 @@
                   </ng-template>
                   <ng-template pTemplate="output">
                     {{modelo.fecEntProdProceso | date: 'dd/MM/yyyy'}}
-                  </ng-template>
-                </p-cellEditor>
-              </td>
-              <td styleClass="input-number" style="width: 150px" pEditableColumn>
-                <span class="p-column-title">Total: </span>
-                <p-cellEditor>
-                  <ng-template pTemplate="input">
-                    <input id="total" type="text"autocomplete="off" [(ngModel)]="modelo.total" maxlength="9" (ngModelChange)="onChangeTotal(modelo,ri)" pInputText (keypress)="this.utilService.aceptaSoloNumeros($event,modelo.qtyEarring)">
-                  </ng-template>
-                  <ng-template pTemplate="output">
-                    {{modelo.total | number: '.2':'en-EN'}}
                   </ng-template>
                 </p-cellEditor>
               </td>

@@ -7,13 +7,13 @@ import { GestionBancosRoutingModule } from './modulo-gestion-bancos-routing.modu
 
 import { CompartidoModule } from '../modulo-compartido/modulo-compartido.module';
 
-import { PanelCobranzaCarteraVencidaByFechaComponent } from './components/panel-reportes/panel-cobranza-cartera-vencida-by-fecha-corte/panel-cobranza-cartera-vencida-by-fecha-corte.component';
+import { PanelCobranzaCarteraVencidaByFilterComponent } from './components/panel-reportes/panel-cobranza-cartera-vencida-by-filter/panel-cobranza-cartera-vencida-by-filter.component';
 
 
 @NgModule({
     declarations:
     [
-      PanelCobranzaCarteraVencidaByFechaComponent
+      PanelCobranzaCarteraVencidaByFilterComponent
     ],
     imports:
     [

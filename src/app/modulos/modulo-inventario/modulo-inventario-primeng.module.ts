@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 
 // Module PrimeNG
 import { InputTextModule } from 'primeng/inputtext';
-import {InputNumberModule} from 'primeng/inputnumber';
+import { InputNumberModule} from 'primeng/inputnumber';
 import { ButtonModule } from 'primeng/button';
 import { ToastModule } from 'primeng/toast';
 import { TableModule } from 'primeng/table';

@@ -29,7 +29,6 @@ interface DocStatus {
   styleUrls: ['./panel-sop-update.component.css']
 })
 export class PanelSopUpdateComponent implements OnInit, AfterViewInit {
-
   // Titulo del componente
   titulo            = 'S&OP';
 
@@ -37,25 +36,25 @@ export class PanelSopUpdateComponent implements OnInit, AfterViewInit {
   globalConstants   : GlobalsConstantsForm = new GlobalsConstantsForm();
 
   id                : number = 0;
+  // MODAL: Progreso
+  isSaving          : boolean = false;
+  isDeleting        : boolean = false;
+  isDisplay         : boolean = false;
+  // DETALLE
+  columnas          : any[];
+  opciones          : any = [];
 
   docStatus         : DocStatus[];
   listYear          : SelectItem[];
   listMonth         : SelectItem[];
   listWeek          : SelectItem[];
+
   modelo            : ISop;
+  detalle           : ISopDetalle[] = [];
+  detalleSelected   : ISopDetalle;
   modeloSave        : SopUpdateModel = new SopUpdateModel();
   params            : FilterRequestModel = new FilterRequestModel();
 
-  // MODAL: Progreso
-  isSaving          : boolean = false;
-  isDeleting        : boolean = false;
-  isDisplay         : boolean = false;
-
-  // DETALLE
-  columnas          : any[];
-  opciones          : any = [];
-  detalle           : ISopDetalle[] = [];
-  detalleSelected   : ISopDetalle;
 
   constructor
   (
@@ -272,24 +271,6 @@ export class PanelSopUpdateComponent implements OnInit, AfterViewInit {
     this.detalle[index].idUsuarioUpdate = (this.detalle[index].record === 1 ? null : this.userContextService.getIdUsuario());
   }
 
-  onChangeTotal(value: ISopDetalle, index: number)
-  {
-    let total           : number = 0;
-
-    total               = this.utilService.onRedondearDecimal(value.total, 2);
-
-    if(total > value.lineTotEarring)
-    {
-      this.detalle[index].total           = 0;
-      this.swaCustomService.swaMsgInfo('El total no debe ser mayo al importe pendiente.');
-      return;
-    }
-
-    this.detalle[index].total           = total;
-    this.detalle[index].record          = (this.detalle[index].record === 1 ? 1 : 3);
-    this.detalle[index].idUsuarioUpdate = (this.detalle[index].record === 1 ? null : this.userContextService.getIdUsuario());
-  }
-
   getItem = (): ISopDetalle =>
   (
     {
@@ -300,15 +281,19 @@ export class PanelSopUpdateComponent implements OnInit, AfterViewInit {
       order               : this.detalleSelected.order,
       docNum              : this.detalleSelected.docNum,
       docDate             : this.detalleSelected.docDate,
+      codTipDocumento     : this.detalleSelected.codTipDocumento,
       nomTipDocumento     : this.detalleSelected.nomTipDocumento,
       cardCode            : this.detalleSelected.cardCode,
       cardName            : this.detalleSelected.cardName,
+      codOriCliente       : this.detalleSelected.codOriCliente,
       nomOriCliente       : this.detalleSelected.nomOriCliente,
       slpCode             : this.detalleSelected.slpCode,
       slpName             : this.detalleSelected.slpName,
       itemCode            : this.detalleSelected.itemCode,
       itemName            : this.detalleSelected.itemName,
+      codLinNegocio       : this.detalleSelected.codLinNegocio,
       nomLinNegocio       : this.detalleSelected.nomLinNegocio,
+      codGpoArticulo      : this.detalleSelected.codGpoArticulo,
       nomGpoArticulo      : this.detalleSelected.nomGpoArticulo,
       salUnitMsr          : this.detalleSelected.salUnitMsr,
       stock               : this.detalleSelected.stock,
@@ -317,9 +302,10 @@ export class PanelSopUpdateComponent implements OnInit, AfterViewInit {
       kgEarring           : this.detalleSelected.kgEarring,
       price               : this.detalleSelected.price,
       lineTotEarring      : this.detalleSelected.lineTotEarring,
+      codConPago          : this.detalleSelected.codConPago,
+      nomConPago          : this.detalleSelected.nomConPago,
       fecEntFinal         : this.detalleSelected.fecEntFinal,
       fecEntProdProceso   : this.detalleSelected.fecEntProdProceso,
-      total               : this.detalleSelected.total,
       record              : 1,
       idUsuarioCreate     : this.userContextService.getIdUsuario()
     }
@@ -437,15 +423,19 @@ export class PanelSopUpdateComponent implements OnInit, AfterViewInit {
         order               : index + 1,
         docNum              : this.detalle[index].docNum,
         docDate             : this.detalle[index].docDate,
+        codTipDocumento     : this.detalle[index].codTipDocumento,
         nomTipDocumento     : this.detalle[index].nomTipDocumento,
         cardCode            : this.detalle[index].cardCode,
         cardName            : this.detalle[index].cardName,
+        codOriCliente       : this.detalle[index].codOriCliente,
         nomOriCliente       : this.detalle[index].nomOriCliente,
         slpCode             : this.detalle[index].slpCode,
         slpName             : this.detalle[index].slpName,
         itemCode            : this.detalle[index].itemCode,
         itemName            : this.detalle[index].itemName,
+        codLinNegocio       : this.detalle[index].codLinNegocio,
         nomLinNegocio       : this.detalle[index].nomLinNegocio,
+        codGpoArticulo      : this.detalle[index].codGpoArticulo,
         nomGpoArticulo      : this.detalle[index].nomGpoArticulo,
         salUnitMsr          : this.detalle[index].salUnitMsr,
         stock               : this.detalle[index].stock,
@@ -454,9 +444,10 @@ export class PanelSopUpdateComponent implements OnInit, AfterViewInit {
         kgEarring           : this.detalle[index].kgEarring,
         price               : this.detalle[index].price,
         lineTotEarring      : this.detalle[index].lineTotEarring,
+        codConPago          : this.detalle[index].codConPago,
+        nomConPago          : this.detalle[index].nomConPago,
         fecEntFinal         : this.detalle[index].fecEntFinal,
         fecEntProdProceso   : this.detalle[index].fecEntProdProceso,
-        total               : this.detalle[index].total,
         record              : this.detalle[index].record,
         idUsuarioCreate     : this.detalle[index].idUsuarioCreate,
         idUsuarioUpdate     : this.detalle[index].idUsuarioUpdate,
