@@ -449,26 +449,13 @@ export class PanelSkuComercialCreateComponent implements OnInit {
     let print         = '';
     let printColCode  = '';
 
-    if (this.modeloForm.controls['u_Laminate'].value) {
-      let itemLaminate      = this.modeloForm.controls['u_Laminate'].value;
-      laminate              = itemLaminate.value;
+    const laminateControl = this.modeloForm.get('u_Laminate');
+    if (laminateControl?.value) {
+      laminate = laminateControl.value.value;
     }
-    if (this.modeloForm.controls['u_LamTypCode'].value) {
-      let itemLamTypCode    = this.modeloForm.controls['u_LamTypCode'].value;
-      lamTypCode            = itemLamTypCode.value;
-    }
-    if (this.modeloForm.controls['u_Linner'].value) {
-      let itemLinner        = this.modeloForm.controls['u_Linner'].value;
-      linner                = itemLinner.value;
-    }
-    linnWeight              = Number(this.modeloForm.controls['u_LinnWeight'].value);
-    if (this.modeloForm.controls['u_Print'].value) {
-      let itemPrint         = this.modeloForm.controls['u_Print'].value;
-      print                 = itemPrint.value;
-    }
-    if (this.modeloForm.controls['u_PrintColCode'].value) {
-      let itemPrintColCode  = this.modeloForm.controls['u_PrintColCode'].value;
-      printColCode          = itemPrintColCode.value;
+    const lamTypCodeControl = this.modeloForm.get('u_LamTypCode');
+    if (lamTypCodeControl?.value) {
+      lamTypCode = lamTypCodeControl.value.value;
     }
 
     if(laminate === 'Y' && lamTypCode == '')
@@ -477,6 +464,12 @@ export class PanelSkuComercialCreateComponent implements OnInit {
       this.swaCustomService.swaMsgInfo('Seleccione el tipo laminado.');
       return false;
     }
+
+    const linnerControl = this.modeloForm.get('u_Linner');
+    if (linnerControl?.value) {
+      laminate = linnerControl.value.value;
+    }
+    linnWeight  = Number(this.modeloForm.controls['u_LinnWeight'].value);
 
     if(linner === 'Y' && linnWeight == 0)
     {
@@ -485,11 +478,13 @@ export class PanelSkuComercialCreateComponent implements OnInit {
       return false;
     }
 
-    if(laminate === 'Y' && lamTypCode == '')
-    {
-      this.isSaving = false;
-      this.swaCustomService.swaMsgInfo('Seleccione el tipo laminado.');
-      return false;
+    const printControl = this.modeloForm.get('u_Print');
+    if (printControl?.value) {
+      print = printControl.value.value;
+    }
+    const printColCodeControl = this.modeloForm.get('u_PrintColCode');
+    if (printColCodeControl?.value) {
+      printColCode = printColCodeControl.value.value;
     }
 
     if(print === 'Y' && printColCode == '')
@@ -505,8 +500,6 @@ export class PanelSkuComercialCreateComponent implements OnInit {
   save() {
     this.isSaving = true;
     if(!this.onValidatedSave()) return;
-
-    debugger
 
     this.modeloSave = this.modeloForm.getRawValue();
 
@@ -567,17 +560,34 @@ export class PanelSkuComercialCreateComponent implements OnInit {
       this.modeloSave.u_UvByMonCode = uvByMonCodeControl.value.value;
     }
 
-    debugger
-
     this.oSKCService.setCreate(this.modeloSave)
-    .subscribe({ next: (data:any)=>{
+    .subscribe({ next: () => {
         this.isSaving = false;
         this.swaCustomService.swaMsgExito(null);
         this.onClickBack();
       },
       error:(e)=>{
         this.isSaving = false;
-        this.swaCustomService.swaMsgError(e.error.resultadoDescripcion);
+        if (e.error && e.error.errors) {
+          let allErrors = [];
+          Object.values(e.error.errors).forEach(errorArray => {
+            if (Array.isArray(errorArray)) {
+              allErrors = allErrors.concat(errorArray);
+            }
+          });
+
+          if (allErrors.length > 0) {
+            this.swaCustomService.swaMsgError(allErrors.join('<br>'));
+          } else if (e.error.title) {
+            this.swaCustomService.swaMsgError(e.error.title);
+          } else {
+            this.swaCustomService.swaMsgError('Ocurrió un error de validación.');
+          }
+        } else if (e.error && e.error.resultadoDescripcion) {
+          this.swaCustomService.swaMsgError(e.error.resultadoDescripcion);
+        } else {
+          this.swaCustomService.swaMsgError('Ocurrió un error inesperado.');
+        }
       }
     });
   }

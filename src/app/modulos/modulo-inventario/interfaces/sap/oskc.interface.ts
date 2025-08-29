@@ -15,10 +15,12 @@ export interface IOSKC {
   u_ItemName        : string;
   u_CardCode        : string;
   u_CardName        : string;
-  u_UnitMsrCode     : string;
   u_UnitMsrName     : string;
   u_Quantity        : number;
+  u_UnitMsrCode     : string;
   u_Wide            : number;
+  u_UnitCode        : number;
+  u_UnitName        : string;
   u_Long            : number;
   u_GrMtSq          : number;
   u_ItemWeight      : number;
@@ -34,6 +36,7 @@ export interface IOSKC {
   u_Print           : string;
   u_PrintName       : string;
   u_PrintColCode    : string;
+  u_Fuelle          : string;
   u_PrintColName    : string;
   u_UvByMonCode     : string;
   u_UvByMonName     : string;

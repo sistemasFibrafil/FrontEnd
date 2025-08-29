@@ -74,6 +74,7 @@ export class OSKCUpdateModel {
   u_UnitMsrCode     : string;
   u_Quantity        : number;
   u_Wide            : number;
+  u_UnitCode        : number;
   u_Long            : number;
   u_GrMtSq          : number;
   u_ItemWeight      : number;
@@ -84,11 +85,11 @@ export class OSKCUpdateModel {
   u_LinnWeight      : number;
   u_Print           : string;
   u_PrintColCode    : string;
+  u_Fuelle          : string;
   u_UvByMonCode     : string;
   u_PrjMonVol       : number;
   u_Price           : number;
   u_Observations    : string;
-  u_Attachments     : string[];
 
 
   constructor(){
@@ -119,7 +120,6 @@ export class OSKCUpdateModel {
       this.u_PrjMonVol      = 0;
       this.u_Price          = 0;
       this.u_Observations   = '';
-      this.u_Attachments    = [];
   }
 }
 

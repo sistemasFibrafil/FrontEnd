@@ -224,15 +224,21 @@
                     </div>
 
                     <div class="col-12 md:col-3">
-                      <label class="label-custom" for="float-input-prjMonVol">Volumenes proyectados mensuales </label>
+                      <label class="label-custom" for="float-input-prjMonVol">Volumenes proyectados mensuales </label><span class="label" style="font-weight: bold; color:red">*</span>
                       <div class="p-inputgroup">
                         <input id="float-input-prjMonVol" class="custom-td-numero" type="text" placeholder="Volumenes proyectados mensuales" maxlength="9" size="50" formControlName="u_PrjMonVol" autocomplete="off" [(ngModel)]="prjMonVol" (blur)="blurPrjMonVol()" pInputText (keypress)="this.utilService.aceptaSoloNumeros($event,prjMonVol)">
                       </div>
+                      <div *ngIf="modeloForm.controls['u_PrjMonVol'].errors && modeloForm.controls['u_PrjMonVol'].dirty">
+                        <p-message severity="error" text="Los volumenes proyectados mensuales requerido" *ngIf="modeloForm.controls['u_PrjMonVol'].errors['required']"></p-message>
+                      </div>
                     </div>
                     <div class="col-12 md:col-3">
-                      <label class="label-custom" for="float-input-price">Precio de venta x kg </label>
+                      <label class="label-custom" for="float-input-price">Precio de venta x kg </label><span class="label" style="font-weight: bold; color:red">*</span>
                       <div class="p-inputgroup">
                         <input id="float-input-price" class="custom-td-numero" type="text" placeholder="Precio de venta x kg" maxlength="9" size="50" formControlName="u_Price" autocomplete="off" [(ngModel)]="price" (blur)="blurPrice()" pInputText (keypress)="this.utilService.aceptaSoloNumeros($event,price)">
+                      </div>
+                      <div *ngIf="modeloForm.controls['u_Price'].errors && modeloForm.controls['u_Price'].dirty">
+                        <p-message severity="error" text="El precio de venta x kg requerido" *ngIf="modeloForm.controls['u_Price'].errors['required']"></p-message>
                       </div>
                     </div>
                     <div class="col-12 md:col-6">

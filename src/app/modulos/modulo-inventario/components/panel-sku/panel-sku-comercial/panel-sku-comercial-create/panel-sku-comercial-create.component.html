@@ -29,7 +29,7 @@
                   <p-message severity="error" text="El status es requerido" *ngIf="modeloForm.controls['u_Status'].errors['required']"></p-message>
                 </div>
               </div>
-              <div class="col-12 md:col-2">
+              <div class="field col-12 md:col-2 mb-2">
                 <label class="label-custom" for="float-input-docDate">Fecha </label><span class="label" style="font-weight: bold; color:red">*</span>
                 <div class="p-inputgroup">
                   <p-calendar id="float-calendar-docDate" placeholder="Fecha" formControlName="u_DocDate" [showButtonBar]="true" [locale]="lenguageService.es" dateFormat="dd/mm/yy" [showIcon]="true"></p-calendar>
@@ -55,7 +55,7 @@
               <div class="col-12">
                 <p-fieldset legend="SKU BASE" class="fieldset-custom">
                   <div class="p-formgrid grid">
-                    <div class="col-12 md:col-2">
+                    <div class="field col-12 md:col-2 mb-2">
                       <label class="label-custom" for="float-input-itemCodeBase">Código de artículo </label>
                       <app-modal-articulo-sap [itemCode]="itemCode" [artInv]="'Y'" [artVen]="'Y'" [artCom]="'Y'" (eventoAceptar)="onSelectedArticulo($event)"></app-modal-articulo-sap>
                     </div>
@@ -85,7 +85,7 @@
                       <p-message severity="error" text="El subgrupo de artículo es requerido" *ngIf="modeloForm.controls['u_ItmsSGrpCod'].errors['required']"></p-message>
                     </div>
                   </div>
-                  <div class="col-12 md:col-6">
+                  <div class="field col-12 md:col-6 mb-2">
                     <label class="label-custom" for="float-input-itemName">Descripción de artículo </label><span class="label" style="font-weight: bold; color:red">*</span>
                     <div class="p-inputgroup">
                       <input id="float-input-itemName" type="text" placeholder="Ingrese la descripción del artículo" maxlength="100" size="50" formControlName="u_ItemName" autocomplete="off" required pInputText>
@@ -238,7 +238,7 @@
                       <p-message severity="error" text="El precio de venta x kg requerido" *ngIf="modeloForm.controls['u_Price'].errors['required']"></p-message>
                     </div>
                   </div>
-                  <div class="col-12 md:col-6">
+                  <div class="field col-12 md:col-6 mb-2">
                     <label class="label-custom" for="float-input-observations">Observaciones </label>
                     <div class="p-inputgroup">
                       <textarea formControlName="u_Observations" autocomplete="off" placeholder="Ingrese las observaciones" maxlength="254" rows="2" pInputText></textarea>
@@ -255,10 +255,10 @@
 
     <p-footer>
       <div class="grid p-fluid">
-        <div class="col-12 md:col-2">
+        <div class="field col-12 md:col-2 mb-2">
           <button pButton type="submit" [disabled]="!modeloForm.valid" label="{{globalConstants.cGrabar}}" icon="{{globalConstants.icoGrabar}}" (click)="onClickSave()"></button>
         </div>
-        <div class="col-12 md:col-2">
+        <div class="field col-12 md:col-2 mb-2">
           <button pButton type="button" label="{{globalConstants.cRegresar}}" icon="{{globalConstants.icoRegresar}}" (click)="onClickBack()" class="{{globalConstants.cStyleButtonDanger}}"></button>
         </div>
       </div>

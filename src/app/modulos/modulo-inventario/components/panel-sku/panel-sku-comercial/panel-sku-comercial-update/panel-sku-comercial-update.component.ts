@@ -28,6 +28,8 @@ import { ICampoDefnidoUsuario } from 'src/app/modulos/modulo-gestion/interfaces/
 import { IUnidadMedida } from 'src/app/modulos/modulo-gestion/interfaces/sap/definiciones/inventario/unidad-medidad.interface';
 import { GrupoArticuloService } from 'src/app/modulos/modulo-gestion/services/sap/definiciones/inventario/grupo-articulo-sap.service';
 import { FileUploadService } from 'src/app/services/file-upload.service';
+import { ILongitudAncho } from 'src/app/modulos/modulo-gestion/interfaces/sap/definiciones/inventario/longitud-ancho.interface';
+import { LongitudAnchoService } from 'src/app/modulos/modulo-gestion/services/sap/definiciones/inventario/longitud-ancho.service';
 
 interface Valor {
   code  : string,
@@ -101,6 +103,7 @@ export class PanelSkuComercialUpdateComponent implements OnInit {
     private unidadMedidaService: UnidadMedidaService,
     private tipoLaminadoService: TipoLaminadoService,
     private grupoArticuloService: GrupoArticuloService,
+    private longitudAnchoService: LongitudAnchoService,
     private colorImpresionService: ColorImpresionService,
     private SalesEmployeeSapService: SalesEmployeeSapService,
     private subGrupoArticuloService: SubGrupoArticuloService,
@@ -116,6 +119,7 @@ export class PanelSkuComercialUpdateComponent implements OnInit {
     this.getListGrupoArticulo();
     this.getListSubgrupoArticulo();
     this.getListUnidadMedida();
+    this.getListLongitudAncho();
     this.getListColor();
     this.getListTipoLaminado();
     this.getListColorImpresion();
@@ -160,8 +164,7 @@ export class PanelSkuComercialUpdateComponent implements OnInit {
       'u_UvByMonCode'   : new FormControl({ value: '',  disabled: false }, Validators.compose([Validators.required])),
       'u_PrjMonVol'     : new FormControl({ value: '0', disabled: false }, Validators.compose([Validators.required])),
       'u_Price'         : new FormControl({ value: '0', disabled: false }, Validators.compose([Validators.required])),
-      'u_Observations'  : new FormControl({ value: '',  disabled: false }),
-      'u_Attachments'   : new FormControl({ value: [], disabled: false }),
+      'u_Observations'  : new FormControl({ value: '',  disabled: false })
     });
   }
 
@@ -190,6 +193,7 @@ export class PanelSkuComercialUpdateComponent implements OnInit {
     this.modeloForm.controls['u_Laminate'].setValue({ label: item.label, value: item.value });
     this.modeloForm.controls['u_Linner'].setValue({ label: item.label, value: item.value });
     this.modeloForm.controls['u_Print'].setValue({ label: item.label, value: item.value });
+    this.modeloForm.controls['u_Fuelle'].setValue({ label: item.label, value: item.value });
   }
 
   getListOslp() {
@@ -264,6 +268,22 @@ export class PanelSkuComercialUpdateComponent implements OnInit {
         this.unidadMedidaList = [];
         for (let item of data) {
           this.unidadMedidaList.push({ label: item.name, value: item.code });
+        }
+        this.isDisplay = false;
+      },error:(e)=>{
+        this.isDisplay = false;
+        this.swaCustomService.swaMsgError(e.error.resultadoDescripcion);
+      }
+    });
+  }
+
+  getListLongitudAncho() {
+    this.isDisplay = true;
+    this.longitudAnchoService.getList()
+    .subscribe({next:(data: ILongitudAncho[]) =>{
+        this.largoAnchoList = [];
+        for (let item of data) {
+          this.largoAnchoList.push({ label: item.unitName, value: item.unitCode });
         }
         this.isDisplay = false;
       },error:(e)=>{
@@ -465,6 +485,10 @@ export class PanelSkuComercialUpdateComponent implements OnInit {
 
     this.modeloForm.controls['u_Quantity'].setValue( this.utilService.onRedondearDecimalConCero(value.u_Quantity,3) );
     this.modeloForm.controls['u_Wide'].setValue( this.utilService.onRedondearDecimalConCero(value.u_Wide,3) );
+    if(value.u_UnitCode !== undefined && value.u_UnitCode !== null && value.u_UnitCode !== 0)
+    {
+      this.modeloForm.controls['u_UnitCode'].setValue({ label: value.u_UnitName, value: value.u_UnitCode });
+    }
     this.modeloForm.controls['u_Long'].setValue( this.utilService.onRedondearDecimalConCero(value.u_Long,3) );
     this.modeloForm.controls['u_GrMtSq'].setValue( this.utilService.onRedondearDecimalConCero(value.u_GrMtSq,3) );
     this.modeloForm.controls['u_ItemWeight'].setValue( this.utilService.onRedondearDecimalConCero(value.u_ItemWeight,3) );
@@ -531,28 +555,13 @@ export class PanelSkuComercialUpdateComponent implements OnInit {
     let print         = '';
     let printColCode  = '';
 
-    debugger
-
-    if (this.modeloForm.controls['u_Laminate'].value) {
-      let itemLaminate      = this.modeloForm.controls['u_Laminate'].value;
-      laminate              = itemLaminate.value;
+    const laminateControl = this.modeloForm.get('u_Laminate');
+    if (laminateControl?.value) {
+      laminate = laminateControl.value.value;
     }
-    if (this.modeloForm.controls['u_LamTypCode'].value) {
-      let itemLamTypCode    = this.modeloForm.controls['u_LamTypCode'].value;
-      lamTypCode            = itemLamTypCode.value;
-    }
-    if (this.modeloForm.controls['u_Linner'].value) {
-      let itemLinner        = this.modeloForm.controls['u_Linner'].value;
-      linner                = itemLinner.value;
-    }
-    linnWeight              = Number(this.modeloForm.controls['u_LinnWeight'].value);
-    if (this.modeloForm.controls['u_Print'].value) {
-      let itemPrint         = this.modeloForm.controls['u_Print'].value;
-      print                 = itemPrint.value;
-    }
-    if (this.modeloForm.controls['u_PrintColCode'].value) {
-      let itemPrintColCode  = this.modeloForm.controls['u_PrintColCode'].value;
-      printColCode          = itemPrintColCode.value;
+    const lamTypCodeControl = this.modeloForm.get('u_LamTypCode');
+    if (lamTypCodeControl?.value) {
+      lamTypCode = lamTypCodeControl.value.value;
     }
 
     if(laminate === 'Y' && lamTypCode == '')
@@ -561,6 +570,12 @@ export class PanelSkuComercialUpdateComponent implements OnInit {
       this.swaCustomService.swaMsgInfo('Seleccione el tipo laminado.');
       return false;
     }
+
+    const linnerControl = this.modeloForm.get('u_Linner');
+    if (linnerControl?.value) {
+      laminate = linnerControl.value.value;
+    }
+    linnWeight  = Number(this.modeloForm.controls['u_LinnWeight'].value);
 
     if(linner === 'Y' && linnWeight == 0)
     {
@@ -569,11 +584,13 @@ export class PanelSkuComercialUpdateComponent implements OnInit {
       return false;
     }
 
-    if(laminate === 'Y' && lamTypCode == '')
-    {
-      this.isSaving = false;
-      this.swaCustomService.swaMsgInfo('Seleccione el tipo laminado.');
-      return false;
+    const printControl = this.modeloForm.get('u_Print');
+    if (printControl?.value) {
+      print = printControl.value.value;
+    }
+    const printColCodeControl = this.modeloForm.get('u_PrintColCode');
+    if (printColCodeControl?.value) {
+      printColCode = printColCodeControl.value.value;
     }
 
     if(print === 'Y' && printColCode == '')
@@ -590,105 +607,97 @@ export class PanelSkuComercialUpdateComponent implements OnInit {
     this.isSaving = true;
     if(!this.onValidatedSave()) return;
 
-    // Validar archivos antes de guardar
-    if (!this.validateFiles()) {
-      this.isSaving = false;
-      return;
-    }
+    debugger
 
-    this.modeloSave.code                = this.modeloForm.controls['u_Number'].value;
-    this.modeloSave.u_Number            = this.modeloForm.controls['u_Number'].value;
+    this.modeloSave = this.modeloForm.getRawValue();
+    this.modeloSave.code = this.modeloForm.controls['u_Number'].value;
 
-    if (this.modeloForm.controls['u_SlpCode'].value) {
-      let itemSlpCode                   = this.modeloForm.controls['u_SlpCode'].value;
-      this.modeloSave.u_SlpCode         = itemSlpCode.value;
+    const slpCodeControl = this.modeloForm.get('u_SlpCode');
+    if (slpCodeControl?.value) {
+      this.modeloSave.u_SlpCode = slpCodeControl.value.value;
     }
-    if (this.modeloForm.controls['u_Status'].value) {
-      let itemStatus                    = this.modeloForm.controls['u_Status'].value;
-      this.modeloSave.u_Status          = itemStatus.value;
+    const statusControl = this.modeloForm.get('u_Status');
+    if (statusControl?.value) {
+      this.modeloSave.u_Status = statusControl.value.value;
     }
-
-    this.modeloSave.u_DocDate           = new Date(this.modeloForm.controls['u_DocDate'].value);
-    this.modeloSave.u_CardCode          = this.modeloForm.controls['u_CardCode'].value;
-    this.modeloSave.u_ItemCodeBase      = this.modeloForm.controls['u_ItemCodeBase'].value;
-
-    if (this.modeloForm.controls['u_ItmsGrpCod'].value) {
-      let itemItmsGrpCod               = this.modeloForm.controls['u_ItmsGrpCod'].value;
-      this.modeloSave.u_ItmsGrpCod     = itemItmsGrpCod.value;
+    const itmsGrpCodControl = this.modeloForm.get('u_ItmsGrpCod');
+    if (itmsGrpCodControl?.value) {
+      this.modeloSave.u_ItmsGrpCod = itmsGrpCodControl.value.value;
     }
-    if (this.modeloForm.controls['u_ItmsSGrpCod'].value) {
-      let itemItmsSGrpCod               = this.modeloForm.controls['u_ItmsSGrpCod'].value;
-      this.modeloSave.u_ItmsSGrpCod     = itemItmsSGrpCod.value;
+    const itmsSGrpCodControl = this.modeloForm.get('u_ItmsSGrpCod');
+    if (itmsSGrpCodControl?.value) {
+      this.modeloSave.u_ItmsSGrpCod = itmsSGrpCodControl.value.value;
     }
-
-    this.modeloSave.u_ItemName          = this.modeloForm.controls['u_ItemName'].value;
-
-    if (this.modeloForm.controls['u_UnitMsrCode'].value) {
-      let itemUnitMsrCode               = this.modeloForm.controls['u_UnitMsrCode'].value;
-      this.modeloSave.u_UnitMsrCode     = itemUnitMsrCode.value;
+    const unitMsrCodControl = this.modeloForm.get('u_UnitMsrCode');
+    if (unitMsrCodControl?.value) {
+      this.modeloSave.u_UnitMsrCode = unitMsrCodControl.value.value;
     }
-
-    this.modeloSave.u_Quantity          = Number(this.modeloForm.controls['u_Quantity'].value);
-    this.modeloSave.u_Wide              = Number(this.modeloForm.controls['u_Wide'].value);
-    this.modeloSave.u_Long              = Number(this.modeloForm.controls['u_Long'].value);
-    this.modeloSave.u_GrMtSq            = Number(this.modeloForm.controls['u_GrMtSq'].value);
-    this.modeloSave.u_ItemWeight        = Number(this.modeloForm.controls['u_ItemWeight'].value);
-
-    if (this.modeloForm.controls['u_ColorCode'].value) {
-      let itemColorCode                 = this.modeloForm.controls['u_ColorCode'].value;
-      this.modeloSave.u_ColorCode       = itemColorCode.value;
+    const unitCodeControl = this.modeloForm.get('u_UnitCode');
+    if (unitCodeControl?.value) {
+      this.modeloSave.u_UnitCode = unitCodeControl.value.value;
     }
-    if (this.modeloForm.controls['u_Laminate'].value) {
-      let itemLaminate                  = this.modeloForm.controls['u_Laminate'].value;
-      this.modeloSave.u_Laminate        = itemLaminate.value;
+    const colorCodeControl = this.modeloForm.get('u_ColorCode');
+    if (colorCodeControl?.value) {
+      this.modeloSave.u_ColorCode = colorCodeControl.value.value;
     }
-    if (this.modeloForm.controls['u_LamTypCode'].value) {
-      let itemLamTypCode                = this.modeloForm.controls['u_LamTypCode'].value;
-      this.modeloSave.u_LamTypCode      = itemLamTypCode.value;
+    const laminateControl = this.modeloForm.get('u_Laminate');
+    if (laminateControl?.value) {
+      this.modeloSave.u_Laminate = laminateControl.value.value;
     }
-
-    if (this.modeloForm.controls['u_Linner'].value) {
-      let itemLinner                    = this.modeloForm.controls['u_Linner'].value;
-      this.modeloSave.u_Linner          = itemLinner.value;
+    const lamTypCodeControl = this.modeloForm.get('u_LamTypCode');
+    if (lamTypCodeControl?.value) {
+      this.modeloSave.u_LamTypCode = lamTypCodeControl.value.value;
     }
-
-    this.modeloSave.u_LinnWeight        = Number(this.modeloForm.controls['u_LinnWeight'].value);
-
-    if (this.modeloForm.controls['u_Print'].value) {
-      let itemPrint                     = this.modeloForm.controls['u_Print'].value;
-      this.modeloSave.u_Print           = itemPrint.value;
+    const linnerControl = this.modeloForm.get('u_Linner');
+    if (linnerControl?.value) {
+      this.modeloSave.u_Linner = linnerControl.value.value;
     }
-    if (this.modeloForm.controls['u_PrintColCode'].value) {
-      let itemPrintColCode              = this.modeloForm.controls['u_PrintColCode'].value;
-      this.modeloSave.u_PrintColCode    = itemPrintColCode.value;
+    const printControl = this.modeloForm.get('u_Print');
+    if (printControl?.value) {
+      this.modeloSave.u_Print = printControl.value.value;
     }
-    if (this.modeloForm.controls['u_UvByMonCode'].value) {
-      let itemUvByMonCode              = this.modeloForm.controls['u_UvByMonCode'].value;
-      this.modeloSave.u_UvByMonCode    = itemUvByMonCode.value;
+    const printColCodeControl = this.modeloForm.get('u_PrintColCode');
+    if (printColCodeControl?.value) {
+      this.modeloSave.u_PrintColCode = printColCodeControl.value.value;
     }
-
-    this.modeloSave.u_PrjMonVol         = Number(this.modeloForm.controls['u_PrjMonVol'].value);
-    this.modeloSave.u_Price             = Number(this.modeloForm.controls['u_Price'].value);
-    this.modeloSave.u_Observations      = this.modeloForm.controls['u_Observations'].value;
-
-    // Procesar archivos adjuntos si existen
-    if (this.uploadedFiles.length > 0) {
-      this.processAttachmentsAndSave();
-    } else {
-      this.saveToServer();
+    const fuelleControl = this.modeloForm.get('u_Fuelle');
+    if (fuelleControl?.value) {
+      this.modeloSave.u_Fuelle = fuelleControl.value.value;
     }
-
+    const uvByMonCodeControl = this.modeloForm.get('u_UvByMonCode');
+    if (uvByMonCodeControl?.value) {
+      this.modeloSave.u_UvByMonCode = uvByMonCodeControl.value.value;
+    }
 
 
     this.oSKCService.setUpdate(this.modeloSave)
-    .subscribe({ next: (data:any)=>{
+    .subscribe({ next: () => {
         this.isSaving = false;
         this.swaCustomService.swaMsgExito(null);
         this.onClickBack();
       },
       error:(e)=>{
         this.isSaving = false;
-        this.swaCustomService.swaMsgError(e.error.resultadoDescripcion);
+        if (e.error && e.error.errors) {
+          let allErrors = [];
+          Object.values(e.error.errors).forEach(errorArray => {
+            if (Array.isArray(errorArray)) {
+              allErrors = allErrors.concat(errorArray);
+            }
+          });
+
+          if (allErrors.length > 0) {
+            this.swaCustomService.swaMsgError(allErrors.join('<br>'));
+          } else if (e.error.title) {
+            this.swaCustomService.swaMsgError(e.error.title);
+          } else {
+            this.swaCustomService.swaMsgError('Ocurrió un error de validación.');
+          }
+        } else if (e.error && e.error.resultadoDescripcion) {
+          this.swaCustomService.swaMsgError(e.error.resultadoDescripcion);
+        } else {
+          this.swaCustomService.swaMsgError('Ocurrió un error inesperado.');
+        }
       }
     });
   }
@@ -706,116 +715,7 @@ export class PanelSkuComercialUpdateComponent implements OnInit {
   }
   //#endregion
 
-
   onClickBack() {
     this.router.navigate(['/main/modulo-inv/panel-sku-comercial-list']);
   }
-
-  //#region <<< CONTROL DE ARCHIVOS >>>
-
-  onUpload(event: any) {
-    console.log('Archivos cargados:', event.files);
-    this.uploadedFiles = event.files;
-
-    // Actualizar el formulario con los archivos
-    this.modeloForm.patchValue({
-      'u_Attachments': this.uploadedFiles
-    });
-
-    this.swaCustomService.swaMsgExito(`Se cargaron ${event.files.length} archivo(s) correctamente.`);
-  }
-
-  onSelect(event: any) {
-    console.log('Archivo seleccionado:', event.files);
-  }
-
-  onRemove(event: any) {
-    console.log('Archivo removido:', event.file);
-
-    // Remover archivo de la lista
-    const index = this.uploadedFiles.findIndex(file => file.name === event.file.name);
-    if (index > -1) {
-      this.uploadedFiles.splice(index, 1);
-
-      // Actualizar el formulario
-      this.modeloForm.patchValue({
-        'u_Attachments': this.uploadedFiles
-      });
-    }
-
-    this.swaCustomService.swaMsgInfo('Archivo removido correctamente.');
-  }
-
-  onClear() {
-    this.uploadedFiles = [];
-    this.modeloForm.patchValue({
-      'u_Attachments': []
-    });
-    this.swaCustomService.swaMsgInfo('Todos los archivos han sido removidos.');
-  }
-
-  onError(event: any) {
-    console.error('Error al cargar archivo:', event);
-    this.swaCustomService.swaMsgError('Error al cargar el archivo. Verifique el tamaño y tipo de archivo.');
-  }
-
-      // Método para validar archivos antes de guardar
-  validateFiles(): boolean {
-    if (this.uploadedFiles.length === 0) {
-      return true; // No hay archivos, es válido
-    }
-
-    const acceptedTypes = this.acceptedFileTypes.split(',');
-
-    for (let file of this.uploadedFiles) {
-      const validation = this.fileUploadService.validateFile(file, this.maxFileSize, acceptedTypes);
-
-      if (!validation.valid) {
-        this.swaCustomService.swaMsgError(validation.message);
-        return false;
-      }
-    }
-
-    return true;
-  }
-
-    // Método para procesar archivos adjuntos y guardar
-  processAttachmentsAndSave() {
-    // Convertir archivos a Base64 para almacenamiento
-    const filePromises = this.uploadedFiles.map(file =>
-      this.fileUploadService.fileToBase64(file)
-    );
-
-    Promise.all(filePromises).then(base64Files => {
-      console.log('Archivos procesados:', base64Files);
-
-      // Agregar los archivos al modelo para guardar
-      this.modeloSave.u_Attachments = base64Files;
-
-      // Continuar con el guardado
-      this.saveToServer();
-    }).catch(error => {
-      console.error('Error procesando archivos:', error);
-      this.swaCustomService.swaMsgError('Error al procesar los archivos adjuntos.');
-      this.isSaving = false;
-    });
-  }
-
-  // Método para guardar en el servidor
-  saveToServer() {
-    this.oSKCService.setUpdate(this.modeloSave)
-    .subscribe({
-      next: (data:any)=>{
-        this.isSaving = false;
-        this.swaCustomService.swaMsgExito(null);
-        this.onClickBack();
-      },
-      error:(e)=>{
-        this.isSaving = false;
-        this.swaCustomService.swaMsgError(e.error.resultadoDescripcion);
-      }
-    });
-  }
-
-  //#endregion
 }
