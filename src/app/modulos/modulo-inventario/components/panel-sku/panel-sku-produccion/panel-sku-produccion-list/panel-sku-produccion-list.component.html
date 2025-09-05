@@ -107,21 +107,3 @@
 <!-- MODAL: Proceso -->
 <app-panel-obtener [isDisplay] = "isDisplay"></app-panel-obtener>
 <app-panel-eliminar [isDisplay] = "isDeleting" ></app-panel-eliminar>
-
-
-<p-dialog *ngIf="isDisplayGenerandoVisor" header="Generando visor" [(visible)]="isDisplayGenerandoVisor" [closable]="false" [modal]="true" [style]="{width: '50vw'}" [autoZIndex] [draggable]="false" [resizable]="false">
-  Generando visor del registro seleccionado...!!!
-  <div class="ui-g ui-fluid">
-    <div class="ui-g-12">
-      <p-progressBar mode="indeterminate" [style]="{'height': '6px'}"></p-progressBar>
-    </div>
-  </div>
-</p-dialog>
-
-<p-dialog *ngIf="isDisplayVisor" header="FORMATO DE REGISTRO" [(visible)]="isDisplayVisor" [modal]="true" [style]="{width: '80vw'}" [autoZIndex] [maximizable]="true">
-  <div class="ui-g ui-fluid">
-    <div class="ui-g-12">
-      <app-modal-visor-pdf [isFile]="isDataBlob"></app-modal-visor-pdf>
-    </div>
-  </div>
-</p-dialog>

@@ -101,7 +101,7 @@
                     <div class="col-12 md:col-3">
                       <label class="label-custom" for="float-input-quantity">Cantidad </label><span class="label" style="font-weight: bold; color:red">*</span>
                       <div class="p-inputgroup">
-                        <input id="float-input-quantity" class="custom-td-numero" type="text" placeholder="Cantidad" maxlength="9" size="50" formControlName="u_Quantity" autocomplete="off" [(ngModel)]="quantity" (blur)="blurQuantity()" pInputText (keypress)="this.utilService.aceptaSoloNumeros($event,quantity)">
+                        <input id="float-input-quantity" class="custom-td-numero" type="text" placeholder="Cantidad" maxlength="9" size="50" formControlName="u_Quantity" autocomplete="off" (blur)="blurQuantity()" pInputText (keypress)="this.utilService.aceptaSoloNumeros($event, modeloForm.get('u_Quantity')?.value)">
                       </div>
                       <div *ngIf="modeloForm.controls['u_Quantity'].errors && modeloForm.controls['u_Quantity'].dirty">
                         <p-message severity="error" text="La cantidad es requerida" *ngIf="modeloForm.controls['u_Quantity'].errors['required']"></p-message>
@@ -117,7 +117,7 @@
                     <div class="col-12 md:col-3">
                       <label class="label-custom" for="float-input-wide">Ancho </label><span class="label" style="font-weight: bold; color:red">*</span>
                       <div class="p-inputgroup">
-                        <input id="float-input-wide" class="custom-td-numero" type="text" placeholder="Ancho" maxlength="9" size="50" formControlName="u_Wide" autocomplete="off" [(ngModel)]="wide" (blur)="blurWide()" pInputText (keypress)="this.utilService.aceptaSoloNumeros($event,wide)">
+                        <input id="float-input-wide" class="custom-td-numero" type="text" placeholder="Ancho" maxlength="9" size="50" formControlName="u_Wide" autocomplete="off" (blur)="blurWide()" pInputText (keypress)="this.utilService.aceptaSoloNumeros($event, modeloForm.get('u_Wide')?.value)">
                       </div>
                       <div *ngIf="modeloForm.controls['u_Wide'].errors && modeloForm.controls['u_Wide'].dirty">
                         <p-message severity="error" text="El ancho es requerido" *ngIf="modeloForm.controls['u_Wide'].errors['required']"></p-message>
@@ -134,7 +134,7 @@
                     <div class="col-12 md:col-3">
                       <label class="label-custom" for="float-input-long">Largo (mts) </label><span class="label" style="font-weight: bold; color:red">*</span>
                       <div class="p-inputgroup">
-                        <input id="float-input-long" class="custom-td-numero" type="text" placeholder="Largo (mts)" maxlength="9" size="50" formControlName="u_Long" autocomplete="off" [(ngModel)]="long" (blur)="blurLong()" pInputText (keypress)="this.utilService.aceptaSoloNumeros($event,long)">
+                        <input id="float-input-long" class="custom-td-numero" type="text" placeholder="Largo (mts)" maxlength="9" size="50" formControlName="u_Long" autocomplete="off" (blur)="blurLong()" pInputText (keypress)="this.utilService.aceptaSoloNumeros($event, modeloForm.get('u_Long')?.value)">
                       </div>
                       <div *ngIf="modeloForm.controls['u_Long'].errors && modeloForm.controls['u_Long'].dirty">
                         <p-message severity="error" text="El largo es requerido" *ngIf="modeloForm.controls['u_Long'].errors['required']"></p-message>
@@ -143,7 +143,7 @@
                     <div class="col-12 md:col-3">
                       <label class="label-custom" for="float-input-grMtSq">GR/M2 </label><span class="label" style="font-weight: bold; color:red">*</span>
                       <div class="p-inputgroup">
-                        <input id="float-input-grMtSq" class="custom-td-numero" type="text" placeholder="GM/M2" maxlength="9" size="50" formControlName="u_GrMtSq" autocomplete="off" [(ngModel)]="grMtSq" (blur)="blurGrMtSq()" pInputText (keypress)="this.utilService.aceptaSoloNumeros($event,grMtSq)">
+                        <input id="float-input-grMtSq" class="custom-td-numero" type="text" placeholder="GM/M2" maxlength="9" size="50" formControlName="u_GrMtSq" autocomplete="off" (blur)="blurGrMtSq()" pInputText (keypress)="this.utilService.aceptaSoloNumeros($event, modeloForm.get('u_GrMtSq')?.value)">
                       </div>
                       <div *ngIf="modeloForm.controls['u_GrMtSq'].errors && modeloForm.controls['u_GrMtSq'].dirty">
                         <p-message severity="error" text="El GR/M2 es requerido" *ngIf="modeloForm.controls['u_GrMtSq'].errors['required']"></p-message>
@@ -152,7 +152,7 @@
                     <div class="col-12 md:col-3">
                       <label class="label-custom" for="float-input-itemWeight">Peso ítem (Kg) </label><span class="label" style="font-weight: bold; color:red">*</span>
                       <div class="p-inputgroup">
-                        <input id="float-input-itemWeight" class="custom-td-numero" type="text" placeholder="Peso ítem (Kg)" maxlength="9" size="50" formControlName="u_ItemWeight" autocomplete="off" [(ngModel)]="itemWeight" (blur)="blurItemWeight()" pInputText (keypress)="this.utilService.aceptaSoloNumeros($event,itemWeight)">
+                        <input id="float-input-itemWeight" class="custom-td-numero" type="text" placeholder="Peso ítem (Kg)" maxlength="9" size="50" formControlName="u_ItemWeight" autocomplete="off" (blur)="blurItemWeight()" pInputText (keypress)="this.utilService.aceptaSoloNumeros($event, modeloForm.get('u_ItemWeight')?.value)">
                       </div>
                       <div *ngIf="modeloForm.controls['u_ItemWeight'].errors && modeloForm.controls['u_ItemWeight'].dirty">
                         <p-message severity="error" text="El peso ítem es requerido" *ngIf="modeloForm.controls['u_ItemWeight'].errors['required']"></p-message>
@@ -190,7 +190,7 @@
                     <div class="col-12 md:col-3">
                       <label class="label-custom" for="float-input-linnWeight">Peso Linner </label>
                       <div class="p-inputgroup">
-                        <input id="float-input-linnWeight" class="custom-td-numero" type="text" placeholder="Peso Linner" maxlength="9" size="50" formControlName="u_LinnWeight" autocomplete="off" [(ngModel)]="linnWeight" (blur)="blurLinnWeight()" pInputText (keypress)="this.utilService.aceptaSoloNumeros($event,linnWeight)">
+                        <input id="float-input-linnWeight" class="custom-td-numero" type="text" placeholder="Peso Linner" maxlength="9" size="50" formControlName="u_LinnWeight" autocomplete="off" (blur)="blurLinnWeight()" pInputText (keypress)="this.utilService.aceptaSoloNumeros($event, modeloForm.get('u_LinnWeight')?.value)">
                       </div>
                     </div>
 
@@ -226,7 +226,7 @@
                     <div class="col-12 md:col-3">
                       <label class="label-custom" for="float-input-prjMonVol">Volumenes proyectados mensuales </label><span class="label" style="font-weight: bold; color:red">*</span>
                       <div class="p-inputgroup">
-                        <input id="float-input-prjMonVol" class="custom-td-numero" type="text" placeholder="Volumenes proyectados mensuales" maxlength="9" size="50" formControlName="u_PrjMonVol" autocomplete="off" [(ngModel)]="prjMonVol" (blur)="blurPrjMonVol()" pInputText (keypress)="this.utilService.aceptaSoloNumeros($event,prjMonVol)">
+                        <input id="float-input-prjMonVol" class="custom-td-numero" type="text" placeholder="Volumenes proyectados mensuales" maxlength="9" size="50" formControlName="u_PrjMonVol" autocomplete="off" (blur)="blurPrjMonVol()" pInputText (keypress)="this.utilService.aceptaSoloNumeros($event, modeloForm.get('u_PrjMonVol')?.value)">
                       </div>
                       <div *ngIf="modeloForm.controls['u_PrjMonVol'].errors && modeloForm.controls['u_PrjMonVol'].dirty">
                         <p-message severity="error" text="Los volumenes proyectados mensuales requerido" *ngIf="modeloForm.controls['u_PrjMonVol'].errors['required']"></p-message>
@@ -235,7 +235,7 @@
                     <div class="col-12 md:col-3">
                       <label class="label-custom" for="float-input-price">Precio de venta x kg </label><span class="label" style="font-weight: bold; color:red">*</span>
                       <div class="p-inputgroup">
-                        <input id="float-input-price" class="custom-td-numero" type="text" placeholder="Precio de venta x kg" maxlength="9" size="50" formControlName="u_Price" autocomplete="off" [(ngModel)]="price" (blur)="blurPrice()" pInputText (keypress)="this.utilService.aceptaSoloNumeros($event,price)">
+                        <input id="float-input-price" class="custom-td-numero" type="text" placeholder="Precio de venta x kg" maxlength="9" size="50" formControlName="u_Price" autocomplete="off"  (blur)="blurPrice()" pInputText (keypress)="this.utilService.aceptaSoloNumeros($event, modeloForm.get('u_Price')?.value)">
                       </div>
                       <div *ngIf="modeloForm.controls['u_Price'].errors && modeloForm.controls['u_Price'].dirty">
                         <p-message severity="error" text="El precio de venta x kg requerido" *ngIf="modeloForm.controls['u_Price'].errors['required']"></p-message>

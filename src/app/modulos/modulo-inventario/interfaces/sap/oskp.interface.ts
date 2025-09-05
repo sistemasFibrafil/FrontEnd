@@ -23,20 +23,15 @@ export interface IOSKP {
   u_AprByExc      : string;
   u_Observations  : string;
   u_ItemCode      : string;
-  line1           : ISKP1[];
-  line2           : ISKP2[];
+  line            : ISKP1[];
 }
 
 export interface ISKP1 {
   lineId          : number
   u_ProcessCode   : string;
   u_ProcessName   : string;
-  u_Percentage    : number;
-}
-
-export interface ISKP2 {
-  lineId          : number
+  u_Percentage1   : number;
   u_ItemCode      : string;
   u_ItemName      : string;
-  u_Percentage    : number;
+  u_Percentage2   : number;
 }

@@ -23,9 +23,9 @@
 }
 
 
-
 @media screen and (max-width: 960px) {
   :host ::ng-deep .p-datatable-tbody > tr > td {
+      white-space: nowrap;
       width: 100% !important;
       align-items: center;
       justify-content: space-between;

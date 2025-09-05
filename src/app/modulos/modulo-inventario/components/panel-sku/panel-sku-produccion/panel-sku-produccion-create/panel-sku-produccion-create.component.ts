@@ -1,17 +1,17 @@
 import { Router } from '@angular/router';
 import { Component, OnInit } from '@angular/core';
-import { FormGroup, FormBuilder, FormControl, Validators } from '@angular/forms';
+import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { GlobalsConstantsForm } from 'src/app/constants/globals-constants-form';
 import { LayoutComponent } from 'src/app/layout/layout.component';
 import { UtilService } from 'src/app/services/util.service';
 import { LanguageService } from 'src/app/services/language.service';
 import { SwaCustomService } from 'src/app/services/swa-custom.service';
 import { UserContextService } from 'src/app/services/user-context.service';
-
-import { ISKP1, ISKP2 } from 'src/app/modulos/modulo-inventario/interfaces/sap/oskp.interface';
+import { ISKP1 } from 'src/app/modulos/modulo-inventario/interfaces/sap/oskp.interface';
 import { OSKPCreateModel } from 'src/app/modulos/modulo-inventario/models/sap/oskp.model';
 import { OSKPService } from 'src/app/modulos/modulo-inventario/services/sap/oskp.service';
-
+import { finalize } from 'rxjs';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-inv-panel-sku-produccion-create',
@@ -20,164 +20,138 @@ import { OSKPService } from 'src/app/modulos/modulo-inventario/services/sap/oskp
 })
 export class PanelSkuProduccionCreateComponent implements OnInit {
   // Titulo del componente
-  titulo                        = 'SKU producción';
+  titulo = 'SKU producción';
 
-  modeloFormDatCom              : FormGroup;
-  modeloFormDatPrd              : FormGroup;
-  modeloFormFacPrd              : FormGroup;
-  modeloFormFacCal              : FormGroup;
-  modeloFormCostDet             : FormGroup;
-  globalConstants               : GlobalsConstantsForm = new GlobalsConstantsForm();
+  modeloFormDatCom: FormGroup;
+  modeloFormDatPrd: FormGroup;
+  modeloFormFacPrd: FormGroup;
+  modeloFormFacCal: FormGroup;
+  modeloFormCostDet: FormGroup;
+  globalConstants: GlobalsConstantsForm = new GlobalsConstantsForm();
 
   // MODAL: Progreso
-  isSaving                      : boolean = false;
-  isDisplay                     : boolean = false;
+  isSaving = false;
+  isDisplay = false;
   // MODAL: CLiente
-  number                        : string = '';
-  rollWeight                    : number = 0;
+  number = '';
+  rollWeight = 0;
 
   // DETALLE
-  columnas1                     : any[];
-  columnas2                     : any[];
-  opciones1                     : any[];
-  opciones2                     : any[];
+  columns: any[];
+  opciones: any[];
 
   // MODAL: Artículo
-  indexArticulo                 : number = 0;
-  indexProceso                  : number = 0;
-  isVisualizarArticulo          : boolean = false;
-  isVisualizarProceso           : boolean = false;
+  indexArticulo = 0;
+  indexProceso = 0;
+  isVisualizarArticulo = false;
+  isVisualizarProceso = false;
 
-  detalle1                      : ISKP1[] = [];
-  detalle2                      : ISKP2[] = [];
-  detalleSelected1              : ISKP1;
-  detalleSelected2              : ISKP2;
-  modeloSave                    : OSKPCreateModel = new OSKPCreateModel();
+  detalle: ISKP1[] = [];
+  detalleSelected: ISKP1;
+  modeloSave: OSKPCreateModel = new OSKPCreateModel();
 
-  constructor
-  (
-    private router: Router,
-    private fb: FormBuilder,
-    public app: LayoutComponent,
-    public lenguageService: LanguageService,
-    private userContextService: UserContextService,
-    public readonly utilService: UtilService,
-    private readonly swaCustomService: SwaCustomService,
-    private oSKPService: OSKPService,
-  ) {}
+  constructor(
+    private router                    : Router,
+    private fb                        : FormBuilder,
+    public app                        : LayoutComponent,
+    private datePipe                  : DatePipe,
+    public lenguageService            : LanguageService,
+    public readonly utilService       : UtilService,
+    private readonly swaCustomService : SwaCustomService,
+    private oSKPService               : OSKPService,
+  ) { }
 
   ngOnInit() {
     this.onBuildForm();
+    this.blurRollWeight();
     this.onBuildColumn();
     this.opcionesTabla();
-    setTimeout(() => {
-      this.blurRollWeight();
-    }, 500);
   }
+
   onBuildForm() {
-    this.modeloFormDatCom = this.fb.group(
-    {
-      'u_Number'        : new FormControl({ value: '', disabled: true  }, Validators.compose([Validators.required])),
-      'u_ItemCode'      : new FormControl({ value: '', disabled: false }, Validators.compose([Validators.required])),
-      'u_ItemName'      : new FormControl({ value: '', disabled: true  }),
-      'u_CardCode'      : new FormControl({ value: '', disabled: true  }),
-      'u_CardName'      : new FormControl({ value: '', disabled: true  }),
-    });
-    this.modeloFormDatPrd = this.fb.group(
-    {
-      'u_PrdStrDate'    : new FormControl<Date | null>(null, { validators: [Validators.required], nonNullable: false }),
-      'u_PrdEndDate'    : new FormControl<Date | null>(null, { validators: [Validators.required], nonNullable: false }),
-      'u_PrdEndHour'    : new FormControl<Date | null>(null, { validators: [Validators.required], nonNullable: false }),
-      'u_RollWeight'    : new FormControl('0'),
-      'u_PrdForDetail'  : new FormControl({ value: '', disabled: false }),
-      'u_PrdPresBale'   : new FormControl({ value: '', disabled: false }),
-    });
-    this.modeloFormFacPrd = this.fb.group(
-    {
-      'u_PrdFeaYes'     : new FormControl({ value: '', disabled: false }),
-      'u_PrdFeaNo'      : new FormControl({ value: '', disabled: false }),
-      'u_PrdFeaObs'     : new FormControl({ value: '', disabled: false }),
-    });
-    this.modeloFormFacCal = this.fb.group(
-    {
-      'u_FeaQuaInd'     : new FormControl({ value: '', disabled: false }),
-      'u_FeaQuaJus'     : new FormControl({ value: '', disabled: false }),
-    });
-    this.modeloFormCostDet = this.fb.group(
-    {
-      'u_CosStrDate'    : new FormControl(null),
-      'u_CosEndDate'    : new FormControl(null),
-      'u_CosEndHour'    : new FormControl(null),
-      'u_CosDetail'     : new FormControl({ value: '', disabled: false }),
+    this.modeloFormDatCom = this.fb.group({
+      u_Number: [{ value: '', disabled: true }, Validators.required],
+      u_ItemCode: ['', Validators.required],
+      u_ItemName: [{ value: '', disabled: true }],
+      u_CardCode: [{ value: '', disabled: true }],
+      u_CardName: [{ value: '', disabled: true }],
     });
 
-    this.addLine1();
-    this.addLine2();
+    this.modeloFormDatPrd = this.fb.group({
+      u_PrdStrDate: [null, Validators.required],
+      u_PrdEndDate: [null, Validators.required],
+      u_PrdEndHour: [null, Validators.required],
+      u_RollWeight: [this.utilService.onRedondearDecimalConCero(this.rollWeight, 3)],
+      u_PrdForDetail: [''],
+      u_PrdPresBale: [''],
+    });
+
+    this.modeloFormFacPrd = this.fb.group({
+      u_PrdFeaYes: [''],
+      u_PrdFeaNo: [''],
+      u_PrdFeaObs: [''],
+    });
+
+    this.modeloFormFacCal = this.fb.group({
+      u_FeaQuaInd: [''],
+      u_FeaQuaJus: [''],
+    });
+
+    this.modeloFormCostDet = this.fb.group({
+      u_CosStrDate: [null],
+      u_CosEndDate: [null],
+      u_CosEndHour: [null],
+      u_CosDetail: [''],
+    });
+
+    this.addLine();
   }
 
   onBuildColumn() {
-    this.columnas1 =
-    [
-      { field: 'u_processName',     header: 'PROCESO' },
-      { field: 'u_DiscScrap',       header: '% DE SCRAP' },
-    ];
-    this.columnas2 =
-    [
-      { field: 'u_ItemCode',        header: 'CÓDIGO' },
-      { field: 'u_ItemName',        header: 'DESCRIPCIÓN' },
-      { field: 'u_Porcentaje',      header: 'PORCENTAJE' },
+    this.columns = [
+      { field: 'u_processName', header: 'PROCESO' },
+      { field: 'u_Percentage1', header: '% DE SCRAP' },
+      { field: 'u_ItemCode', header: 'CÓDIGO' },
+      { field: 'u_ItemName', header: 'DESCRIPCIÓN' },
+      { field: 'u_Percentage2', header: 'PORCENTAJE' },
     ];
   }
 
   opcionesTabla() {
-    this.opciones1 = [
-      { label: 'Añadir línea',      icon: 'pi pi-pencil',      command: () => { this.onClickAddLine1() } },
-      { label: 'Borrar línea',      icon: 'pi pi-times',       command: () => { this.onClickDelete1() } },
-    ];
-
-    this.opciones2 = [
-      { label: 'Añadir línea',      icon: 'pi pi-pencil',      command: () => { this.onClickAddLine2() } },
-      { label: 'Borrar línea',      icon: 'pi pi-times',       command: () => { this.onClickDelete2() } },
-    ];
+    this.opciones =
+      [
+        { label: 'Añadir línea', icon: 'pi pi-pencil', command: () => { this.onClickAddLine(); } },
+        { label: 'Borrar línea', icon: 'pi pi-times', command: () => { this.onClickDelete(); } }
+      ];
   }
 
-  onSelectedItem1(modelo: ISKP1) {
-    this.detalleSelected1 = modelo;
-    if(this.detalle1.filter(x => x.u_ProcessCode === '').length === 0){
-      this.opciones1.find(x => x.label == "Añadir línea").visible = true;
-    } else {
-      this.opciones1.find(x => x.label == "Añadir línea").visible = false;
+  onSelectedItem(modelo: ISKP1) {
+    this.detalleSelected = modelo;
+    const anadirLineaOption = this.opciones.find(x => x.label === 'Añadir línea');
+    if (anadirLineaOption) {
+      anadirLineaOption.visible = this.detalle.every(x => x.u_ItemCode !== '');
     }
-    if(this.detalle1.length > 0){
-      this.opciones1.find(x => x.label == "Borrar línea").visible = true;
-    } else {
-      this.opciones1.find(x => x.label == "Borrar línea").visible = false;
-    }
-  }
 
-  onSelectedItem2(modelo: ISKP2) {
-    this.detalleSelected2 = modelo;
-    if(this.detalle2.filter(x => x.u_ItemCode === '').length === 0){
-      this.opciones2.find(x => x.label == "Añadir línea").visible = true;
-    } else {
-      this.opciones2.find(x => x.label == "Añadir línea").visible = false;
-    }
-    if(this.detalle2.length > 0){
-      this.opciones2.find(x => x.label == "Borrar línea").visible = true;
-    } else {
-      this.opciones2.find(x => x.label == "Borrar línea").visible = false;
+    const borrarLineaOption = this.opciones.find(x => x.label === 'Borrar línea');
+    if (borrarLineaOption) {
+      borrarLineaOption.visible = this.detalle.length > 0;
     }
   }
 
   onSelectedSKC(value: any) {
     this.number = value.u_Number;
-    this.modeloFormDatCom.patchValue({ 'u_Number': value.u_Number, 'u_ItemName': value.u_ItemName, 'u_CardCode': value.u_CardCode, 'u_CardName': value.u_CardName });
+    this.modeloFormDatCom.patchValue({ u_Number: value.u_Number, u_ItemName: value.u_ItemName, u_CardCode: value.u_CardCode, u_CardName: value.u_CardName });
   }
 
-  blurRollWeight(){
-    var rollWeight = this.utilService.onRedondearDecimalConCero(this.rollWeight,3);
-    this.modeloFormDatPrd.patchValue({ 'u_RollWeight': rollWeight });
+  private formatNumericFormControl(controlName: string, precision: number = 3) {
+    const control = this.modeloFormDatPrd.get(controlName);
+    if (control) {
+      const formattedValue = this.utilService.onRedondearDecimalConCero(Number(control.value) || 0, precision);
+      control.setValue(formattedValue, { emitEvent: false });
+    }
   }
+
+  blurRollWeight() { this.formatNumericFormControl('u_RollWeight'); }
 
   //#region <<< DETALLE >>>
   onOpenProceso(index: number) {
@@ -186,13 +160,12 @@ export class PanelSkuProduccionCreateComponent implements OnInit {
   }
 
   onSelectedProceso(value: any) {
-    this.detalle1[this.indexProceso].u_ProcessCode = value.code;
-    this.detalle1[this.indexProceso].u_ProcessName = value.name;
+    this.detalle[this.indexProceso].u_ProcessCode = value.code;
+    this.detalle[this.indexProceso].u_ProcessName = value.name;
     this.isVisualizarProceso = !this.isVisualizarProceso;
   }
 
-  onClickCloseProceso()
-  {
+  onClickCloseProceso() {
     this.isVisualizarProceso = !this.isVisualizarProceso;
   }
 
@@ -202,98 +175,70 @@ export class PanelSkuProduccionCreateComponent implements OnInit {
   }
 
   onSelectedArticulo(value: any) {
-    this.detalle2[this.indexArticulo].u_ItemCode = value.itemCode;
-    this.detalle2[this.indexArticulo].u_ItemName = value.itemName;
+    this.detalle[this.indexArticulo].u_ItemCode = value.itemCode;
+    this.detalle[this.indexArticulo].u_ItemName = value.itemName;
     this.isVisualizarArticulo = !this.isVisualizarArticulo;
   }
 
-  onClickCloseArticulo()
-  {
+  onClickCloseArticulo() {
     this.isVisualizarArticulo = !this.isVisualizarArticulo;
   }
 
-  addLine1()
-  {
-    this.detalle1.push({lineId: 0, u_ProcessCode: '', u_ProcessName: '', u_Percentage: 0 });
+  addLine() {
+    this.detalle.push({ lineId: 0, u_ProcessCode: '', u_ProcessName: '', u_Percentage1: 0, u_ItemCode: '', u_ItemName: '', u_Percentage2: 0 });
   }
 
-  addLine2()
-  {
-    this.detalle2.push({lineId: 0, u_ItemCode: '', u_ItemName: '', u_Percentage: 0 });
+  onClickAddLine() {
+    this.addLine();
   }
 
-  onClickAddLine1()
-  {
-    this.addLine1();
-  }
-
-  onClickAddLine2()
-  {
-    this.addLine2();
-  }
-
-  onClickDelete1()
-  {
-    let index = this.detalle1.indexOf(this.detalleSelected1);
-    this.detalle1.splice(+index, 1);
-    if(this.detalle1.length === 0) this.addLine1();
-  }
-
-  onClickDelete2()
-  {
-    let index = this.detalle2.indexOf(this.detalleSelected2);
-    this.detalle2.splice(+index, 1);
-
-    if(this.detalle2.length === 0) this.addLine2();
+  onClickDelete() {
+    const index = this.detalle.indexOf(this.detalleSelected);
+    this.detalle.splice(index, 1);
+    if (this.detalle.length === 0) {
+      this.addLine();
+    }
   }
   //#endregion
 
 
   //#region <<< SAVE >>>
-  onValidatedSave(){
-    const number = this.modeloFormDatCom.controls['u_Number'].value;
-    const itemCode = this.modeloFormDatCom.controls['u_ItemCode'].value;
+  onValidatedSave() {
+    const { u_Number, u_ItemCode } = this.modeloFormDatCom.getRawValue();
 
-    if(number ==="")
-    {
+    if (!u_Number) {
       this.isSaving = false;
       this.swaCustomService.swaMsgInfo('Seleccione el SKU comercial.');
       return false;
     }
 
-    if(itemCode ==="")
-    {
+    if (!u_ItemCode) {
       this.isSaving = false;
       this.swaCustomService.swaMsgInfo('Ingrese el código de artículo.');
       return false;
     }
 
-    for (let index = 0; index < this.detalle1.length; index++) {
-      if(this.detalle1[index].u_ProcessCode == "")
-      {
+    for (const [index, detailLine] of this.detalle.entries()) {
+      if (!detailLine.u_ProcessCode) {
         this.isSaving = false;
-        this.swaCustomService.swaMsgInfo('Seleccione el <b>proceso</b> en la pestaña <b>Datos de producción</b>. Línea: ' + (index + 1).toString());
+        this.swaCustomService.swaMsgInfo(`Seleccione el <b>proceso</b>. Línea: ${index + 1}`);
         return false;
       }
-      if(this.detalle1[index].u_Percentage == 0)
-      {
+      if (detailLine.u_Percentage1 === 0) {
         this.isSaving = false;
-        this.swaCustomService.swaMsgInfo('Ingrese el <b>porcentaje</b> de proceso en la pestaña <b>Datos de producción</b>. Línea: ' + (index + 1).toString());
+        this.swaCustomService.swaMsgInfo(`Ingrese el <b>porcentaje de Scrap</b>. Línea: ${index + 1}`);
         return false;
       }
-    }
 
-    for (let index = 0; index < this.detalle2.length; index++) {
-      if(this.detalle2[index].u_ItemCode == "")
-      {
+      if (!detailLine.u_ItemCode) {
         this.isSaving = false;
-        this.swaCustomService.swaMsgInfo('Seleccione la <b>materia prima</b> en la pestaña <b>Datos de producción</b>. Línea: ' + (index + 1).toString());
+        this.swaCustomService.swaMsgInfo(`Seleccione el <b>producto</b>. Línea: ${index + 1}`);
         return false;
       }
-      if(this.detalle2[index].u_Percentage == 0)
-      {
+
+      if (detailLine.u_Percentage2 === 0) {
         this.isSaving = false;
-        this.swaCustomService.swaMsgInfo('Ingrese el <b>porcentaje</b> de marteria prima en la pestaña <b>Datos de producción</b>. Línea: ' + (index + 1).toString());
+        this.swaCustomService.swaMsgInfo(`Ingrese el <b>porcentaje</b>. Línea: ${index + 1}`);
         return false;
       }
     }
@@ -301,62 +246,48 @@ export class PanelSkuProduccionCreateComponent implements OnInit {
     return true;
   }
 
-  save() {
+    save() {
     this.isSaving = true;
-    if(!this.onValidatedSave()) return;
+    if (!this.onValidatedSave()) { return; }
 
-    debugger
+    const formValues = {
+      ...this.modeloFormDatCom.getRawValue(),
+      ...this.modeloFormDatPrd.getRawValue(),
+      ...this.modeloFormFacPrd.getRawValue(),
+      ...this.modeloFormFacCal.getRawValue(),
+      ...this.modeloFormCostDet.getRawValue()
+    };
 
-    this.modeloSave.u_Number          = this.modeloFormDatCom.controls['u_Number'].value;
-    this.modeloSave.u_ItemCode        = this.modeloFormDatCom.controls['u_ItemCode'].value;
+    this.modeloSave = {
+      ...formValues,
+      u_PrdStrDate: new Date(formValues.u_PrdStrDate),
+      u_PrdEndDate: new Date(formValues.u_PrdEndDate),
+      u_PrdEndHour: this.datePipe.transform(formValues.u_PrdEndHour, 'yyyy-MM-ddTHH:mm:ss'),
+      u_CosStrDate: formValues.u_CosStrDate ? new Date(formValues.u_CosStrDate) : null,
+      u_CosEndDate: formValues.u_CosEndDate ? new Date(formValues.u_CosEndDate) : null,
+      u_CosEndHour: this.datePipe.transform(formValues.u_CosEndHour, 'yyyy-MM-ddTHH:mm:ss'),
+      line: this.detalle.map(({ u_ProcessCode, u_Percentage1, u_ItemCode, u_Percentage2 }) => ({
+        u_ProcessCode,
+        u_Percentage1,
+        u_ItemCode,
+        u_Percentage2
+      }))
+    };
 
-    this.modeloSave.u_PrdStrDate      = new Date(this.modeloFormDatPrd.controls['u_PrdStrDate'].value);
-    this.modeloSave.u_PrdEndDate      = new Date(this.modeloFormDatPrd.controls['u_PrdEndDate'].value);
-    this.modeloSave.u_PrdEndHour      = new Date(this.modeloFormDatPrd.controls['u_PrdEndHour'].value);
-    this.modeloSave.u_RollWeight      = this.modeloFormDatPrd.controls['u_RollWeight'].value;
-    this.modeloSave.u_PrdForDetail    = this.modeloFormDatPrd.controls['u_PrdForDetail'].value;
-    this.modeloSave.u_PrdPresBale     = this.modeloFormDatPrd.controls['u_PrdPresBale'].value;
-
-    this.modeloSave.u_PrdFeaYes       = this.modeloFormFacPrd.controls['u_PrdFeaYes'].value;
-    this.modeloSave.u_PrdFeaNo        = this.modeloFormFacPrd.controls['u_PrdFeaNo'].value;
-    this.modeloSave.u_PrdFeaObs       = this.modeloFormFacPrd.controls['u_PrdFeaObs'].value;
-
-    this.modeloSave.u_FeaQuaInd       = this.modeloFormFacCal.controls['u_FeaQuaInd'].value;
-    this.modeloSave.u_FeaQuaJus       = this.modeloFormFacCal.controls['u_FeaQuaJus'].value;
-
-    this.modeloSave.u_CosStrDate      = this.modeloFormCostDet.controls['u_CosStrDate'].value === null ? null : new Date(this.modeloFormCostDet.controls['u_CosStrDate'].value);
-    this.modeloSave.u_CosEndDate      = this.modeloFormCostDet.controls['u_CosEndDate'].value === null ? null : new Date(this.modeloFormCostDet.controls['u_CosEndDate'].value);
-    this.modeloSave.u_CosEndHour      = this.modeloFormCostDet.controls['u_CosEndHour'].value === null ? null : new Date(this.modeloFormCostDet.controls['u_CosEndHour'].value);
-    this.modeloSave.u_CosDetail       = this.modeloFormCostDet.controls['u_CosDetail'].value;
-
-    this.modeloSave.line1 = [];
-    this.modeloSave.line2 = [];
-
-    for (let index = 0; index < this.detalle1.length; index++) {
-      this.modeloSave.line1.push
-      ({
-        u_ProcessCode       : this.detalle1[index].u_ProcessCode,
-        u_Percentage        : this.detalle1[index].u_Percentage
-      });
-    }
-
-    for (let index = 0; index < this.detalle2.length; index++) {
-      this.modeloSave.line2.push
-      ({
-        u_ItemCode          : this.detalle2[index].u_ItemCode,
-        u_Percentage        : this.detalle2[index].u_Percentage
-      });
-    }
-
-    this.oSKPService.setCreate(this.modeloSave)
-    .subscribe({ next: (data:any)=>{
-        this.isSaving = false;
+    this.oSKPService.setCreate(this.modeloSave).pipe(
+      finalize(() => { this.isSaving = false; })
+    ).subscribe({
+      next: () => {
         this.swaCustomService.swaMsgExito(null);
         this.onClickBack();
       },
       error:(e)=>{
-        this.isSaving = false;
-        this.swaCustomService.swaMsgError(e.error.resultadoDescripcion);
+        if (e.error?.errors) {
+          const allErrors = Object.values(e.error.errors).flat();
+          this.swaCustomService.swaMsgError(allErrors.length > 0 ? allErrors.join('<br>') : (e.error.title || 'Ocurrió un error de validación.'));
+        } else {
+          this.swaCustomService.swaMsgError(e.error?.resultadoDescripcion || 'Ocurrió un error inesperado.');
+        }
       }
     });
   }

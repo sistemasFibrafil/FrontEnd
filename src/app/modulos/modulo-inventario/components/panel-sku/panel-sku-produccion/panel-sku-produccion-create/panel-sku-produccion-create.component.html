@@ -79,7 +79,7 @@
                 <div class="col-12 md:col-2">
                   <label class="label-custom" for="float-input-rollWeight">Peso del rollo </label>
                   <div class="p-inputgroup">
-                    <input id="float-input-rollWeight" class="custom-td-numero" type="text" placeholder="Peso del rollo" maxlength="9" size="50" formControlName="u_RollWeight" autocomplete="off" [(ngModel)]="rollWeight" (blur)="blurRollWeight()" pInputText (keypress)="this.utilService.aceptaSoloNumeros($event,rollWeight)">
+                    <input id="float-input-rollWeight" class="custom-td-numero" type="text" placeholder="Peso del rollo" maxlength="9" size="50" formControlName="u_RollWeight" autocomplete="off" (blur)="blurRollWeight()" pInputText (keypress)="this.utilService.aceptaSoloNumeros($event, modeloFormDatPrd.get('u_RollWeight')?.value)">
                   </div>
                 </div>
               </div>
@@ -99,122 +99,72 @@
               </div>
             </form>
 
-            <p-tabView styleClass="tabview-custom">
-              <p-tabPanel>
-                <ng-template pTemplate = "header">
-                  <i class="pi pi-circle-fill"></i>
-                  <span>&nbsp;Proceso&nbsp;</span>
-                </ng-template>
-                <p-table
-                  [value]="detalle1"
-                  [columns]="columnas1"
-                  dataKey="line"
-                  editMode="row"
-                  [rowHover]="true"
-                  [autoLayout]="true"
-                  [responsive]="true"
-                  [showCurrentPageReport]="true"
-                  styleClass="{{globalConstants.cStyleTableGridLines}}"
-                  currentPageReportTemplate="{{globalConstants.currentPageReportTemplate}}">
-                  <!-- Header -->
-                  <ng-template pTemplate="header" let-columns>
-                    <tr>
-                      <th class="custom-header"></th>
-                      <th *ngFor="let col of columns" class="custom-header">
-                        {{col.header}}
-                      </th>
-                    </tr>
-                  </ng-template>
-                  <!-- body -->
-                  <ng-template pTemplate="body" let-modelo let-ri="rowIndex">
-                    <tr>
-                      <td class="custom-td-2">
-                        <p-splitButton icon="pi pi-cog" [model] = "opciones1" (onDropdownClick) = "onSelectedItem1(modelo)" appendTo = "body">
-                        </p-splitButton>
-                      </td>
-                      <td class="p-fluid">
-                        <span class="p-column-title">PROCESO: </span><i class="pi pi-search" (click)="onOpenProceso(ri)"></i> {{modelo.u_ProcessName}}
-                      </td>
-                      <td class="custom-td-numero" pEditableColumn>
-                        <span class="p-column-title">% DE SCRAP: </span>
-                        <p-cellEditor>
-                          <ng-template pTemplate="input">
-                            <input id="percentage" type="text"autocomplete="off" [(ngModel)]="modelo.u_Percentage" maxlength="9" pInputText (keypress)="this.utilService.aceptaSoloNumeros($event,modelo.u_Percentage)">
-                          </ng-template>
-                          <ng-template pTemplate="output">
-                            {{modelo.u_Percentage | number: '.3':'en-EN'}}
-                          </ng-template>
-                        </p-cellEditor>
-                      </td>
-                    </tr>
-                  </ng-template>
-                  <ng-template pTemplate="emptymessage">
-                    <tr>
-                      <td colspan="2">{{globalConstants.currentTableEmptyMessage}}</td>
-                    </tr>
-                  </ng-template>
-                </p-table>
-              </p-tabPanel>
-
-              <p-tabPanel>
-                <ng-template pTemplate = "header">
-                  <i class="pi pi-circle-fill"></i>
-                  <span>&nbsp;Materia prima&nbsp;</span>
-                </ng-template>
-                <p-table
-                  [value]="detalle2"
-                  [columns]="columnas2"
-                  dataKey="line"
-                  editMode="row"
-                  [rowHover]="true"
-                  [autoLayout]="true"
-                  [responsive]="true"
-                  [showCurrentPageReport]="true"
-                  styleClass="{{globalConstants.cStyleTableGridLines}}"
-                  currentPageReportTemplate="{{globalConstants.currentPageReportTemplate}}">
-                  <!-- Header -->
-                  <ng-template pTemplate="header" let-columns>
-                    <tr>
-                      <th class="custom-header"></th>
-                      <th *ngFor="let col of columns" class="custom-header">
-                        {{col.header}}
-                      </th>
-                    </tr>
-                  </ng-template>
-                  <!-- body -->
-                  <ng-template pTemplate="body" let-modelo let-ri="rowIndex">
-                    <tr>
-                      <td class="custom-td-2">
-                        <p-splitButton icon="pi pi-cog" [model] = "opciones2" (onDropdownClick) = "onSelectedItem2(modelo)" appendTo = "body">
-                        </p-splitButton>
-                      </td>
-                      <td class="p-fluid">
-                        <span class="p-column-title">CÓDIGO: </span><i class="pi pi-search" (click)="onOpenArticulo(ri)"></i> {{modelo.u_ItemCode}}
-                      </td>
-                      <td class="p-fluid">
-                        <span class="p-column-title">DESCRIPCIÓN: </span> {{modelo.u_ItemName}}
-                      </td>
-                      <td class="custom-td-numero" pEditableColumn>
-                        <span class="p-column-title">% DE SCRAP: </span>
-                        <p-cellEditor>
-                          <ng-template pTemplate="input">
-                            <input id="porcentaje" type="text"autocomplete="off" [(ngModel)]="modelo.u_Percentage" maxlength="9" pInputText (keypress)="this.utilService.aceptaSoloNumeros($event,modelo.u_Percentage)">
-                          </ng-template>
-                          <ng-template pTemplate="output">
-                            {{modelo.u_Percentage | number: '.3':'en-EN'}}
-                          </ng-template>
-                        </p-cellEditor>
-                      </td>
-                    </tr>
-                  </ng-template>
-                  <ng-template pTemplate="emptymessage">
-                    <tr>
-                      <td colspan="3">{{globalConstants.currentTableEmptyMessage}}</td>
-                    </tr>
-                  </ng-template>
-                </p-table>
-              </p-tabPanel>
-            </p-tabView>
+            <p-table
+              [value]="detalle"
+              [columns]="columns"
+              dataKey="line"
+              editMode="row"
+              [rowHover]="true"
+              [autoLayout]="true"
+              [responsive]="true"
+              [showCurrentPageReport]="true"
+              styleClass="{{globalConstants.cStyleTableGridLines}}"
+              currentPageReportTemplate="{{globalConstants.currentPageReportTemplate}}">
+              <!-- Header -->
+              <ng-template pTemplate="header" let-columns>
+                <tr>
+                  <th class="custom-header"></th>
+                  <th *ngFor="let col of columns" class="custom-header">
+                    {{col.header}}
+                  </th>
+                </tr>
+              </ng-template>
+              <!-- body -->
+              <ng-template pTemplate="body" let-modelo let-ri="rowIndex">
+                <tr>
+                  <td class="custom-td-2">
+                    <p-splitButton icon="pi pi-cog" [model] = "opciones" (onDropdownClick) = "onSelectedItem(modelo)" appendTo = "body">
+                    </p-splitButton>
+                  </td>
+                  <td class="p-fluid">
+                    <span class="p-column-title">PROCESO: </span><i class="pi pi-search" (click)="onOpenProceso(ri)"></i> {{modelo.u_ProcessName}}
+                  </td>
+                  <td class="custom-td-numero" pEditableColumn>
+                    <span class="p-column-title">% DE SCRAP: </span>
+                    <p-cellEditor>
+                      <ng-template pTemplate="input">
+                        <input id="percentage1" type="text"autocomplete="off" [(ngModel)]="modelo.u_Percentage1" maxlength="9" pInputText (keypress)="this.utilService.aceptaSoloNumeros($event,modelo.u_Percentage1)">
+                      </ng-template>
+                      <ng-template pTemplate="output">
+                        {{modelo.u_Percentage1 | number: '.3':'en-EN'}}
+                      </ng-template>
+                    </p-cellEditor>
+                  </td>
+                  <td class="p-fluid">
+                    <span class="p-column-title">CÓDIGO: </span><i class="pi pi-search" (click)="onOpenArticulo(ri)"></i> {{modelo.u_ItemCode}}
+                  </td>
+                  <td class="p-fluid">
+                    <span class="p-column-title">DESCRIPCIÓN: </span> {{modelo.u_ItemName}}
+                  </td>
+                  <td class="custom-td-numero" pEditableColumn>
+                    <span class="p-column-title">% DE SCRAP: </span>
+                    <p-cellEditor>
+                      <ng-template pTemplate="input">
+                        <input id="porcentaje2" type="text"autocomplete="off" [(ngModel)]="modelo.u_Percentage2" maxlength="9" pInputText (keypress)="this.utilService.aceptaSoloNumeros($event,modelo.u_Percentage2)">
+                      </ng-template>
+                      <ng-template pTemplate="output">
+                        {{modelo.u_Percentage2 | number: '.3':'en-EN'}}
+                      </ng-template>
+                    </p-cellEditor>
+                  </td>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="emptymessage">
+                <tr>
+                  <td colspan="6">{{globalConstants.currentTableEmptyMessage}}</td>
+                </tr>
+              </ng-template>
+            </p-table>
           </p-tabPanel>
 
           <p-tabPanel>
@@ -231,7 +181,7 @@
                   </div>
                 </div>
                 <div class="col-12 md:col-4">
-                  <label class="label-custom" for="float-input-prdFeaNo">Si </label>
+                  <label class="label-custom" for="float-input-prdFeaNo">No </label>
                   <div class="p-inputgroup">
                     <textarea formControlName="u_PrdFeaNo" autocomplete="off" placeholder="No" maxlength="254" rows="2" pInputText></textarea>
                   </div>
@@ -312,7 +262,7 @@
     <p-footer>
       <div class="grid p-fluid">
         <div class="col-12 md:col-2">
-          <button pButton type="submit" [disabled]="!modeloFormDatCom.valid || !modeloFormDatPrd.valid || !modeloFormCostDet.valid" label="{{globalConstants.cGrabar}}" icon="{{globalConstants.icoGrabar}}" (click)="onClickSave()"></button>
+          <button pButton type="submit" [disabled]="!modeloFormDatCom.valid || !modeloFormDatPrd.valid" label="{{globalConstants.cGrabar}}" icon="{{globalConstants.icoGrabar}}" (click)="onClickSave()"></button>
         </div>
         <div class="col-12 md:col-2">
           <button pButton type="button" label="{{globalConstants.cRegresar}}" icon="{{globalConstants.icoRegresar}}" (click)="onClickBack()" class="{{globalConstants.cStyleButtonDanger}}"></button>

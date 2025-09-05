@@ -19,8 +19,7 @@ export class OSKPCreateModel {
   u_AprByExc      : string;
   u_Observations  : string;
   u_ItemCode      : string;
-  line1           : ISKP1CreateModel[];
-  line2           : ISKP2CreateModel[];
+  line            : ISKP1CreateModel[];
 
   constructor(){
       this.u_Number         = '';
@@ -42,32 +41,25 @@ export class OSKPCreateModel {
       this.u_AprByExc       = '';
       this.u_Observations   = '';
       this.u_ItemCode       = '';
-      this.line1            = [];
-      this.line2            = [];
+      this.line             = [];
   }
 }
 
 export class ISKP1CreateModel {
   u_ProcessCode     : string;
   u_ProcessName?    : string;
-  u_Percentage      : number;
+  u_Percentage1     : number;
+  u_ItemCode        : string;
+  u_ItemName?       : string;
+  u_Percentage2     : number;
 
   constructor(){
       this.u_ProcessCode    = null;
       this.u_ProcessName    = null;
-      this.u_Percentage     = 0;
-  }
-}
-
-export class ISKP2CreateModel {
-  u_ItemCode      : string;
-  u_ItemName?     : string;
-  u_Percentage    : number;
-
-  constructor(){
-      this.u_ItemCode     = null;
-      this.u_ItemName     = null;
-      this.u_Percentage   = 0;
+      this.u_Percentage1    = 0;
+      this.u_ItemCode       = null;
+      this.u_ItemName       = null;
+      this.u_Percentage2    = 0;
   }
 }
 
@@ -94,8 +86,8 @@ export class OSKPUpdateModel {
   u_AprByExc      : string;
   u_Observations  : string;
   u_ItemCode      : string;
-  line1           : ISKP1UpdateModel[];
-  line2           : ISKP2UpdateModel[];
+  line            : ISKP1UpdateModel[];
+
 
   constructor(){
       this.docEntry         = 0;
@@ -118,8 +110,7 @@ export class OSKPUpdateModel {
       this.u_AprByExc       = '';
       this.u_Observations   = '';
       this.u_ItemCode       = '';
-      this.line1            = [];
-      this.line2            = [];
+      this.line             = [];
   }
 }
 
@@ -127,27 +118,19 @@ export class ISKP1UpdateModel {
   lineId            : number
   u_ProcessCode     : string;
   u_ProcessName?    : string;
-  u_Percentage      : number;
+  u_Percentage1     : number;
+  u_ItemCode        : string;
+  u_ItemName?       : string;
+  u_Percentage2     : number;
 
   constructor(){
       this.lineId           = 0;
       this.u_ProcessCode    = null;
       this.u_ProcessName    = null;
-      this.u_Percentage     = 0;
-  }
-}
-
-export class ISKP2UpdateModel {
-  lineId            : number
-  u_ItemCode        : string;
-  u_ItemName?       : string;
-  u_Percentage      : number;
-
-  constructor(){
-      this.lineId           = 0;
+      this.u_Percentage1    = 0;
       this.u_ItemCode       = null;
       this.u_ItemName       = null;
-      this.u_Percentage     = 0;
+      this.u_Percentage2    = 0;
   }
 }
 
