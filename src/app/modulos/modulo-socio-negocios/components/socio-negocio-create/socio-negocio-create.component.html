@@ -176,7 +176,7 @@
                                <td pEditableColumn>
                                   <p-cellEditor>
                                       <ng-template pTemplate="input">
-                                          <p-dropdown [options]="mapDistritos[addr.state + '_' + addr.county] || []" [(ngModel)]="addr.city" (onChange)="onDistritoChange(addr)" [ngModelOptions]="{standalone: true}" [filter]="true" filterBy="label" optionLabel="label" optionValue="value" appendTo="body" style="width: 100%"></p-dropdown>
+                                          <p-dropdown [options]="mapDistritos[addr.state + '_' + addr.county] || []" [(ngModel)]="addr.city" (onChange)="onDistritoChange(addr)" [ngModelOptions]="{standalone: true}" [filter]="true" filterBy="label" optionLabel="label" optionValue="label" appendTo="body" style="width: 100%"></p-dropdown>
                                       </ng-template>
                                       <ng-template pTemplate="output">
                                           {{addr.city}}

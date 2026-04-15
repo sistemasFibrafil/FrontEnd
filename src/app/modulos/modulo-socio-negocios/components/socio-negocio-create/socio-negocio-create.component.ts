@@ -306,14 +306,10 @@ export class SocioNegocioCreateComponent implements OnInit, OnDestroy {
       const key = `${addr.state}_${addr.county}`;
       const distritos = this.mapDistritos[key];
       if (distritos) {
-        const item = distritos.find(x => x.value === addr.city);
+        // Ahora buscamos por LABEL (Nombre) porque el dropdown asigna el label a addr.city
+        const item = distritos.find(x => x.label === addr.city);
         if (item) {
-          addr.glbLocNum = item.value; // El valor guardado en city es el Code
-          // Para que el UI muestre el nombre en el output, city debería guardar el Code
-          // Pero SAP suele guardar el nombre en City. 
-          // Ajuste: glbLocNum guarda el code, city guarda el Label (nombre)
-          addr.glbLocNum = item.value;
-          addr.city = item.label;
+          addr.glbLocNum = item.value; // Guardamos el Código en glbLocNum
         }
       }
     }

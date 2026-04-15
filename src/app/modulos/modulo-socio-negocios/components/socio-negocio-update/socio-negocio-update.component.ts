@@ -368,10 +368,9 @@ export class SocioNegocioUpdateComponent implements OnInit, OnDestroy {
       const key = `${addr.state}_${addr.county}`;
       const distritos = this.mapDistritos[key];
       if (distritos) {
-        const item = distritos.find(x => x.value === addr.city || x.label === addr.city);
+        const item = distritos.find(x => x.label === addr.city);
         if (item) {
           addr.glbLocNum = item.value;
-          addr.city = item.label;
         }
       }
     }
