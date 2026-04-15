@@ -54,7 +54,7 @@ const routes: Routes = [
         canActivate: [AuthGuard]
       },
       {
-        path: 'modulo-soc',
+        path: 'modulo-socio-negocio',
         data: { breadcrumb: 'Socio de Negocios' },
         loadChildren: () => import('./modulos/modulo-socio-negocios/modulo-socio-negocios.module').then(m => m.SocioNegociosModule),
         canActivate: [AuthGuard]

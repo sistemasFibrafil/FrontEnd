@@ -264,12 +264,21 @@ export class UtilService {
   }
 
   convertirMayuscula(data: string): string {
-    data = data === null ? '': data;
+    data = data === null ? '' : data;
     data = data === undefined ? '' : data;
 
     let mayus = data.toUpperCase();
 
     return mayus;
+  }
+
+  eliminarTildes(texto: string): string {
+    if (!texto) return '';
+    return texto
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, "")
+      .toUpperCase()
+      .trim();
   }
 
   goFindRegistroPorCode(data: SelectItem[], find: any): SelectItem {
