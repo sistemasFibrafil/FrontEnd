@@ -1,0 +1,169 @@
+<div class="card card-w-title">
+  <p-panel header="Visualización de {{titulo}}">
+      <p-progressBar *ngIf="isloading" mode="indeterminate" [style]="{'height': '6px'}"></p-progressBar>
+      <div class="grid p-fluid">
+          <div class="col-12">
+              <form [formGroup]="modeloForm">
+                  <div class="p-formgrid grid">
+                      <div class="col-12 md:col-4">
+                          <label class="label-custom" for="float-input-cardCode">Código SN </label>
+                          <div class="p-inputgroup">
+                              <span class="ui-inputgroup-addon"><i class="fa fa-id-card"></i></span>
+                              <input id="float-input-cardCode" type="text" formControlName="cardCode" pInputText>
+                          </div>
+                      </div>
+                      <div class="col-12 md:col-4">
+                          <label class="label-custom" for="float-input-licTradNum">RUC / Documento </label>
+                          <div class="p-inputgroup">
+                              <span class="ui-inputgroup-addon"><i class="fa fa-file-text"></i></span>
+                              <input id="float-input-licTradNum" type="text" formControlName="licTradNum" pInputText>
+                          </div>
+                      </div>
+                      <div class="col-12 md:col-4">
+                        <label class="label-custom" for="float-input-cardType">Tipo SN </label>
+                        <p-dropdown id="float-input-cardType" [options]="listTiposSocio" class="ui dropdown-item-text" formControlName="cardType" [showClear]="false" [filter]="true" filterBy="label"></p-dropdown>
+                      </div>
+
+                      <div class="col-12 md:col-8">
+                          <label class="label-custom" for="float-input-cardName">Nombre / Razón Social </label>
+                          <div class="p-inputgroup">
+                              <span class="ui-inputgroup-addon"><i class="fa fa-building"></i></span>
+                              <input id="float-input-cardName" type="text" formControlName="cardName" pInputText>
+                          </div>
+                      </div>
+                      <div class="col-12 md:col-4">
+                          <label class="label-custom" for="float-input-groupCode">Código de Grupo </label>
+                          <p-dropdown id="float-input-groupCode" [options]="listGruposSocio" class="ui dropdown-item-text" formControlName="groupCode" [showClear]="false" [filter]="true" filterBy="label"></p-dropdown>
+                      </div>
+                      
+                      <div class="col-12 md:col-4">
+                        <label class="label-custom" for="float-input-phone">Nro Telefono </label>
+                        <div class="p-inputgroup">
+                          <span class="ui-inputgroup-addon"><i class="fa fa-mobile"></i></span>
+                          <input id="float-input-phone" type="text" formControlName="phone1" pInputText>
+                        </div>
+                      </div>
+                      <div class="col-12 md:col-4">
+                        <label class="label-custom" for="float-input-emailAddress">Email </label>
+                        <div class="p-inputgroup">
+                          <span class="ui-inputgroup-addon"><i class="fa fa-envelope"></i></span>
+                          <input id="float-input-emailAddress" type="email" pInputText formControlName="emailAddress">
+                        </div>
+                      </div>
+                      <div class="col-12 md:col-4">
+                        <label class="label-custom" for="float-input-currency">Moneda </label>
+                        <p-dropdown id="float-input-currency" [options]="listMonedas" class="ui dropdown-item-text" formControlName="currency" [showClear]="false" [filter]="true" filterBy="label"></p-dropdown>
+                      </div>
+
+                      <div class="col-12 md:col-4">
+                       <label class="label-custom" for="float-input-u_BPP_BPTP">Tipo de Persona </label>
+                       <p-dropdown id="float-input-u_BPP_BPTP" [options]="listTiposPersona" class="ui dropdown-item-text" formControlName="u_BPP_BPTP" [showClear]="false" [filter]="true" filterBy="label"></p-dropdown>
+                     </div>
+                     <div class="col-12 md:col-4">
+                       <label class="label-custom" for="float-input-u_BPP_BPTD">Tipo de Documento </label>
+                       <p-dropdown id="float-input-u_BPP_BPTD" [options]="listTiposDocumento" class="ui dropdown-item-text" formControlName="u_BPP_BPTD" [showClear]="false" [filter]="true" filterBy="label"></p-dropdown>
+                     </div>
+                      <div class="col-12 md:col-4">
+                        <label class="label-custom" for="float-input-groupNum">Condición de Pago </label>
+                        <p-dropdown id="float-input-groupNum" [options]="listCondicionesPago" class="ui dropdown-item-text" formControlName="groupNum" [showClear]="false" [filter]="true" filterBy="label"></p-dropdown>
+                      </div>
+                      <div class="col-12 md:col-4">
+                        <label class="label-custom" for="float-input-slpCode">Vendedor </label>
+                        <p-dropdown id="float-input-slpCode" [options]="listVendedores" class="ui dropdown-item-text" formControlName="slpCode" [showClear]="false" [filter]="true" filterBy="label"></p-dropdown>
+                      </div>
+                     <div class="col-12 md:col-4">
+                       <label class="label-custom" for="float-input-creditLine">Límite de Crédito </label>
+                       <div class="p-inputgroup">
+                         <span class="ui-inputgroup-addon"><i class="fa fa-money"></i></span>
+                         <input id="float-input-creditLine" type="number" formControlName="creditLine" pInputText>
+                       </div>
+                     </div>
+                     <div class="col-12 md:col-4">
+                       <label class="label-custom" for="float-input-cellular">Nro Celular </label>
+                       <div class="p-inputgroup">
+                         <span class="ui-inputgroup-addon"><i class="fa fa-phone"></i></span>
+                         <input id="float-input-cellular" type="text" formControlName="cellular" pInputText>
+                       </div>
+                     </div>
+                     <div class="col-12 md:col-12">
+                       <label class="label-custom" for="float-input-notes">Notas </label>
+                       <div class="p-inputgroup">
+                         <span class="ui-inputgroup-addon"><i class="fa fa-comment"></i></span>
+                         <textarea id="float-input-notes" pInputTextarea formControlName="notes" [rows]="3"></textarea>
+                       </div>
+                     </div>
+
+                  </div>
+              </form>
+          </div>
+      </div>
+
+          <p-tabView>
+              <p-tabPanel>
+                  <ng-template pTemplate="header">
+                      <i class="pi pi-circle-fill" style="color: #ff814e"></i>
+                      <span>&nbsp;Direcciones&nbsp;</span>
+                  </ng-template>
+                  <p-table [value]="modelo.addresses" [responsive]="true" [autoLayout]="true">
+                      <ng-template pTemplate="header">
+                          <tr>
+                              <th class="custom-header">Nombre Dir.</th>
+                              <th class="custom-header">Tipo (B/S)</th>
+                              <th class="custom-header">País</th>
+                              <th class="custom-header">Dpto.</th>
+                              <th class="custom-header">Provincia</th>
+                              <th class="custom-header">Distrito</th>
+                              <th class="custom-header">Ubigeo (Código)</th>
+                              <th class="custom-header">Calle</th>
+                          </tr>
+                  </ng-template>
+                  <ng-template pTemplate="body" let-addr>
+                      <tr>
+                          <td>{{addr.address || addr.addressName}}</td>
+                          <td>{{(addr.adresType || addr.addressType) === 'B' ? 'Factura' : 'Guía'}}</td>
+                          <td>{{addr.country}}</td>
+                          <td>{{addr.state}}</td>
+                          <td>{{addr.county}}</td>
+                          <td>{{addr.city}}</td>
+                          <td>{{addr.glbLocNum}}</td>
+                          <td>{{addr.street}}</td>
+                      </tr>
+                  </ng-template>
+              </p-table>
+              </p-tabPanel>
+              
+              <p-tabPanel>
+                  <ng-template pTemplate="header">
+                      <i class="pi pi-circle-fill" style="color: #607d8b"></i>
+                      <span>&nbsp;Contactos&nbsp;</span>
+                  </ng-template>
+                  <p-table [value]="modelo.contactEmployees" [responsive]="true" [autoLayout]="true">
+                      <ng-template pTemplate="header">
+                          <tr>
+                              <th class="custom-header">ID Contacto (Name)</th>
+                          <th class="custom-header">Nombres</th>
+                          <th class="custom-header">Apellidos</th>
+                          <th class="custom-header">E-Mail</th>
+                      </tr>
+                  </ng-template>
+                  <ng-template pTemplate="body" let-contact>
+                      <tr>
+                          <td>{{contact.name}}</td>
+                          <td>{{contact.firstName}}</td>
+                          <td>{{contact.lastName}}</td>
+                          <td>{{contact.e_Mail}}</td>
+                      </tr>
+                  </ng-template>
+              </p-table>
+          </p-tabPanel>
+      </p-tabView>
+
+      <p-footer>
+          <div class="grid p-fluid">
+              <div class="col-12 md:col-12">
+                  <button pButton type="button" label="{{globalConstants.cRegresar}}" icon="{{globalConstants.icoRegresar}}" (click)="back()" class="{{globalConstants.cStyleButtonDanger}}"></button>
+              </div>
+          </div>
+      </p-footer>
+  </p-panel>
+</div>
